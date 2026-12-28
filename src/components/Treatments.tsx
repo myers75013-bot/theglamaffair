@@ -5,10 +5,11 @@ import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
-export function Treatments() {
+export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily }) {
   const { openFindNearby } = useFindNearby()
-  const [family, setFamily] = useState<TreatmentFamily | 'all'>('all')
-  const visible = treatments.filter((treatment) => family === 'all' || treatment.family === family)
+  const [family, setFamily] = useState<TreatmentFamily | 'all'>(lockedFamily ?? 'all')
+  const activeFamily = lockedFamily ?? family
+  const visible = treatments.filter((treatment) => activeFamily === 'all' || treatment.family === activeFamily)
   const groups = TREATMENT_FAMILIES.filter((entry) => entry.id !== 'all').map((entry) => ({
     ...entry,
     items: visible.filter((treatment) => treatment.family === entry.id),
@@ -26,19 +27,21 @@ export function Treatments() {
         </p>
       </div>
 
-      <div className="chip-row family-row" role="group" aria-label="Filter treatments by type">
-        {TREATMENT_FAMILIES.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className={family === option.id ? 'chip is-active' : 'chip'}
-            aria-pressed={family === option.id}
-            onClick={() => setFamily(option.id)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      {!lockedFamily && (
+        <div className="chip-row family-row" role="group" aria-label="Filter treatments by type">
+          {TREATMENT_FAMILIES.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className={family === option.id ? 'chip is-active' : 'chip'}
+              aria-pressed={family === option.id}
+              onClick={() => setFamily(option.id)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <p className="inline-disclosure">
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you book or buy
@@ -101,10 +104,10 @@ export function Treatments() {
                       >
                         Find Nearby
                       </button>
-                      <a className="btn btn-ghost" href={`/#centers/${treatment.id}`}>
+                      <a className="btn btn-ghost" href={`/treatment-centers/?treatment=${treatment.id}`}>
                         Treatment centers
                       </a>
-                      <a className="btn btn-ghost" href="/#doctors">
+                      <a className="btn btn-ghost" href="/doctors/">
                         Doctors
                       </a>
                     </div>

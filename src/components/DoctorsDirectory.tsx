@@ -3,7 +3,7 @@ import { treatmentCenters } from '../data/centers'
 import { directoryProviders } from '../data/providers'
 import { countryName } from '../data/regions'
 import { treatments } from '../data/treatments'
-import { DirectoryFilters, readDirectoryHash, type DirectoryFilterState } from './DirectoryFilters'
+import { DirectoryFilters, readDirectoryQuery, type DirectoryFilterState } from './DirectoryFilters'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 function treatmentLabel(id: string): string {
@@ -20,7 +20,7 @@ export function DoctorsDirectory() {
 
   useEffect(() => {
     const sync = () => {
-      const doctorId = readDirectoryHash('doctors')
+      const doctorId = readDirectoryQuery('doctor')
       if (doctorId === 'all') return
       setFocusId(doctorId)
       const doctor = directoryProviders.find((provider) => provider.id === doctorId)
@@ -32,8 +32,8 @@ export function DoctorsDirectory() {
       })
     }
     sync()
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
   }, [])
 
   const cities = useMemo(() => {
@@ -108,7 +108,7 @@ export function DoctorsDirectory() {
                     {centers.map((center, index) => (
                       <span key={center.id}>
                         {index > 0 ? ', ' : ''}
-                        <a href="/#centers">{center.name}</a>
+                        <a href="/treatment-centers/">{center.name}</a>
                       </span>
                     ))}
                   </p>

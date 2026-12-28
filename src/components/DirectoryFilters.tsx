@@ -61,8 +61,8 @@ export function DirectoryFilters({
   )
 }
 
-export function readDirectoryHash(prefix: 'centers' | 'doctors'): string {
-  const hash = window.location.hash.replace(/^#\/?/, '')
-  const match = hash.match(new RegExp(`^${prefix}/([a-z0-9-]+)$`))
-  return match?.[1] ?? 'all'
+export function readDirectoryQuery(key: 'treatment' | 'doctor'): string {
+  if (typeof window === 'undefined') return 'all'
+  const value = new URLSearchParams(window.location.search).get(key) ?? ''
+  return /^[a-z0-9-]+$/.test(value) ? value : 'all'
 }

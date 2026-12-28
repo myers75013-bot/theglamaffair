@@ -17,7 +17,11 @@ export function Footer() {
           <p className="script-line">Never Settle for Ordinary.</p>
         </div>
       </div>
-      <nav className="footer-links" aria-label="Legal and contact">
+      <nav className="footer-links" aria-label="Site, legal, and contact">
+        <a href="/about/">About</a>
+        <a href="/medical-grade-skincare/">Skincare</a>
+        <a href="/treatments/">Treatments</a>
+        <a href="/guides/">Guides</a>
         <a href={legalHref('privacy')}>Privacy Policy</a>
         <a href={legalHref('terms')}>Terms of Service</a>
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>

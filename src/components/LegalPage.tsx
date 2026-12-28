@@ -5,7 +5,7 @@ export function LegalPage({ view }: { view: LegalView }) {
   return (
     <article className="legal-page">
       <p className="eyebrow">{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</p>
-      <h1>{view === 'privacy' ? 'How this site handles information' : 'Terms for using this site'}</h1>
+      <h1>{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</h1>
       <p className="legal-updated">Last updated December 28, 2026</p>
       {view === 'privacy' ? <PrivacyCopy /> : <TermsCopy />}
       <p className="legal-switch">

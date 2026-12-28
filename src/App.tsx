@@ -1,42 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { AboutPage } from './components/AboutPage'
+import { Breadcrumbs } from './components/Breadcrumbs'
+import { DoctorsDirectory } from './components/DoctorsDirectory'
 import { Footer } from './components/Footer'
+import { GuidePage } from './components/GuidePage'
 import { Guides } from './components/Guides'
 import { Header } from './components/Header'
+import { HomePage } from './components/HomePage'
 import { LegalPage } from './components/LegalPage'
-import { Monogram } from './components/Monogram'
+import { NotFound } from './components/NotFound'
 import { Partner } from './components/Partner'
 import { Quiz } from './components/Quiz'
 import { Shop } from './components/Shop'
-import { DoctorsDirectory } from './components/DoctorsDirectory'
 import { TreatmentCenters } from './components/TreatmentCenters'
 import { Treatments } from './components/Treatments'
 import { FindNearbyProvider } from './context/FindNearbyContext'
-import { readLegalView, type LegalView } from './lib/legalRoute'
+import { normalizePath, seoForPath } from './data/seo'
+import { legacyHashTarget } from './lib/legacyHash'
+import type { TreatmentFamily } from './data/affiliates'
 
-export default function App() {
-  const [legalView, setLegalView] = useState<LegalView | null>(() =>
-    typeof window === 'undefined' ? null : readLegalView(),
-  )
+function familyForPath(path: string): TreatmentFamily | undefined {
+  if (path === '/treatments/laser/') return 'lasers'
+  if (path === '/treatments/prp/') return 'prp'
+  if (path === '/treatments/injectables/') return 'injectables'
+  return undefined
+}
+
+export default function App({ url }: { url?: string }) {
+  const path = normalizePath(url ?? (typeof window === 'undefined' ? '/' : window.location.pathname))
+  const route = seoForPath(path)
 
   useEffect(() => {
-    const sync = () => {
-      const next = readLegalView()
-      setLegalView(next)
-      document.title = next === 'privacy'
-        ? 'Privacy Policy · The Glam Affair Luxury'
-        : next === 'terms'
-          ? 'Terms of Service · The Glam Affair Luxury'
-          : 'The Glam Affair Luxury'
-      if (next) window.scrollTo(0, 0)
-    }
-    sync()
-    window.addEventListener('hashchange', sync)
-    window.addEventListener('popstate', sync)
-    return () => {
-      window.removeEventListener('hashchange', sync)
-      window.removeEventListener('popstate', sync)
-    }
+    const target = legacyHashTarget(window.location.hash)
+    if (!target) return
+    const current = `${window.location.pathname}${window.location.search}`
+    if (current === target || `${normalizePath(window.location.pathname)}` === target) return
+    window.location.replace(target)
   }, [])
+
+  useEffect(() => {
+    if (route) document.title = route.title
+  }, [route])
 
   return (
     <FindNearbyProvider>
@@ -45,50 +49,85 @@ export default function App() {
       </a>
       <Header />
       <main id="main">
-        {legalView ? (
-          <LegalPage view={legalView} />
-        ) : (
+        {route && route.path !== '/' && <Breadcrumbs items={route.breadcrumbs} />}
+        {path === '/' && <HomePage />}
+        {path === '/medical-grade-skincare/' && (
           <>
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <Monogram className="hero-mark" title="The Glam Affair GA monogram" />
-            <h1 className="hero-kicker">The Glam Affair</h1>
-            <p className="hero-rule">
-              <span className="hairline" aria-hidden="true" />
-              Luxury Aesthetics
-              <span className="hairline" aria-hidden="true" />
-            </p>
-            <p className="script-line">Never Settle for Ordinary.</p>
-            <p className="hero-lede">
-              A regimen finder and curated edit of medical-grade facial care, written for skin that
-              expects both results and restraint.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-gold" href="#regimen">
-                Start the regimen quiz
-              </a>
-              <a className="btn btn-ghost" href="#shop">
-                Browse the curated shop
-              </a>
-            </div>
-          </div>
-          <figure className="hero-atelier">
-            <img
-              src="/images/atelier.jpg"
-              alt="Reception of The Glam Affair Luxury, with a black marble wall, gold GA monogram, fluted ivory desk, and blush velvet chairs"
-            />
-          </figure>
-        </section>
-
-        <Quiz />
-        <Shop />
-        <Treatments />
-        <TreatmentCenters />
-        <DoctorsDirectory />
-        <Guides />
-        <Partner />
+            <header className="page-intro">
+              <p className="eyebrow">The curated shop</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <Shop />
           </>
         )}
+        {path === '/regimen-finder/' && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">Interactive finder</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <Quiz />
+          </>
+        )}
+        {(path === '/treatments/' || familyForPath(path)) && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">In the treatment room</p>
+              <h1>{route?.h1}</h1>
+              <p>
+                <a href="/treatments/laser/">Laser treatments</a>
+                {' · '}
+                <a href="/treatments/prp/">PRP treatments</a>
+                {' · '}
+                <a href="/treatments/injectables/">Injectables and fillers</a>
+                {' · '}
+                <a href="/treatment-centers/">Treatment centers</a>
+              </p>
+            </header>
+            <Treatments family={familyForPath(path)} />
+          </>
+        )}
+        {path === '/treatment-centers/' && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">International directory</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <TreatmentCenters />
+          </>
+        )}
+        {path === '/doctors/' && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">Verified credentials</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <DoctorsDirectory />
+          </>
+        )}
+        {path === '/guides/' && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">The journal</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <Guides heading="All editorial guides" />
+          </>
+        )}
+        {route?.guideSlug && <GuidePage slug={route.guideSlug} />}
+        {path === '/partner/' && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">Clinics and practices</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <Partner />
+          </>
+        )}
+        {path === '/about/' && <AboutPage />}
+        {path === '/privacy/' && <LegalPage view="privacy" />}
+        {path === '/terms/' && <LegalPage view="terms" />}
+        {!route && <NotFound />}
       </main>
       <Footer />
     </FindNearbyProvider>

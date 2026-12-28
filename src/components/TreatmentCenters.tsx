@@ -4,7 +4,7 @@ import { directoryProviders } from '../data/providers'
 import { countryName } from '../data/regions'
 import { treatments } from '../data/treatments'
 import { telHref } from '../lib/nearby'
-import { DirectoryFilters, readDirectoryHash, type DirectoryFilterState } from './DirectoryFilters'
+import { DirectoryFilters, readDirectoryQuery, type DirectoryFilterState } from './DirectoryFilters'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 function treatmentLabel(id: string): string {
@@ -12,23 +12,16 @@ function treatmentLabel(id: string): string {
 }
 
 export function TreatmentCenters() {
-  const [filters, setFilters] = useState<DirectoryFilterState>(() => ({
+  const [filters, setFilters] = useState<DirectoryFilterState>({
     countryCode: 'all',
     city: 'all',
-    treatmentId: typeof window === 'undefined' ? 'all' : readDirectoryHash('centers'),
-  }))
+    treatmentId: 'all',
+  })
 
   useEffect(() => {
-    const sync = () => {
-      const treatmentId = readDirectoryHash('centers')
-      if (treatmentId !== 'all') {
-        setFilters((current) => ({ ...current, treatmentId }))
-        document.getElementById('centers')?.scrollIntoView({ block: 'start' })
-      }
-    }
-    sync()
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    const treatmentId = readDirectoryQuery('treatment')
+    if (treatmentId === 'all') return
+    setFilters((current) => ({ ...current, treatmentId }))
   }, [])
 
   const cities = useMemo(() => {
@@ -99,7 +92,7 @@ export function TreatmentCenters() {
                     {doctors.map((doctor, index) => (
                       <span key={doctor.id}>
                         {index > 0 ? ', ' : ''}
-                        <a href={`/#doctors/${doctor.id}`}>{doctor.name}</a>
+                        <a href={`/doctors/?doctor=${doctor.id}`}>{doctor.name}</a>
                       </span>
                     ))}
                   </p>

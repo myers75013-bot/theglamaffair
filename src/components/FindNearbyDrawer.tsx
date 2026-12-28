@@ -378,6 +378,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
 }
 
 function readSavedPlace(): GeoPoint | null {
+  if (typeof sessionStorage === 'undefined') return null
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY)
     if (!raw) return null

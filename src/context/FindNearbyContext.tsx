@@ -1,7 +1,10 @@
-import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
-import { FindNearbyDrawer } from '../components/FindNearbyDrawer'
+import { lazy, Suspense, useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { FindTarget } from '../lib/findTarget'
 import { FindNearbyContext } from './findNearby'
+
+const FindNearbyDrawer = lazy(() =>
+  import('../components/FindNearbyDrawer').then((module) => ({ default: module.FindNearbyDrawer })),
+)
 
 export function FindNearbyProvider({ children }: { children: ReactNode }) {
   const [target, setTarget] = useState<FindTarget | null>(null)
@@ -22,7 +25,11 @@ export function FindNearbyProvider({ children }: { children: ReactNode }) {
   return (
     <FindNearbyContext.Provider value={value}>
       {children}
-      {target && <FindNearbyDrawer target={target} onClose={closeFindNearby} />}
+      {target && (
+        <Suspense fallback={null}>
+          <FindNearbyDrawer target={target} onClose={closeFindNearby} />
+        </Suspense>
+      )}
     </FindNearbyContext.Provider>
   )
 }

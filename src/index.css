@@ -1001,6 +1001,62 @@ legend {
   margin: 0;
 }
 
+.page-intro,
+.breadcrumbs {
+  width: min(1180px, calc(100% - 32px));
+  margin: 28px auto 0;
+}
+
+.page-intro h1,
+.guide-page h1,
+.about-page h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  margin: 8px 0 12px;
+}
+
+.page-intro a,
+.breadcrumbs a,
+.guide-index-link a,
+.guide-more a {
+  color: var(--gold-soft);
+}
+
+.breadcrumbs ol,
+.guide-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 14px;
+  color: var(--gold);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.guide-hero {
+  width: 100%;
+  height: auto;
+  margin: 18px 0;
+}
+
+.guide-page section,
+.about-page .legal-copy {
+  margin-top: 18px;
+}
+
 .site-footer {
   padding: 48px 0 36px;
   border-top: 1px solid var(--line);
@@ -1067,7 +1123,8 @@ legend {
 
   .product-grid,
   .directory-grid,
-  .directory-filters {
+  .directory-filters,
+  .hub-grid {
     grid-template-columns: 1fr;
   }
 

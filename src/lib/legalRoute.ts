@@ -1,13 +1,11 @@
 export type LegalView = 'privacy' | 'terms'
 
 export function legalHref(view: LegalView): string {
-  return `/#/${view}`
+  return `/${view}/`
 }
 
-export function readLegalView(): LegalView | null {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  const hash = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '')
-  if (hash === 'privacy' || hash === 'terms') return hash
+export function readLegalView(pathname = ''): LegalView | null {
+  const path = pathname.replace(/\/+$/, '') || '/'
   if (path === '/privacy' || path === '/terms') return path.slice(1) as LegalView
   return null
 }
