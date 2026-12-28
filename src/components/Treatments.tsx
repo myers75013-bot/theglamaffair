@@ -3,6 +3,7 @@ import { TREATMENT_FAMILIES, familyLabel, getItem, outboundUrl, type TreatmentFa
 import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
+import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 export function Treatments() {
   const { openFindNearby } = useFindNearby()
@@ -15,6 +16,7 @@ export function Treatments() {
 
   return (
     <section className="section section-cream" id="treatments">
+      <MedicalDisclaimer />
       <div className="section-heading">
         <p className="eyebrow">In the treatment room</p>
         <h2>Aesthetic treatments, then the recovery edit</h2>

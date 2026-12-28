@@ -27,6 +27,13 @@ function PrivacyCopy() {
         does with information when you browse, use Find Nearby, or write to us.
       </p>
 
+      <h2>Who we are</h2>
+      <p>
+        This site is operated by The Glam Affair Luxury, owned by Jennifer Michelle Myers, 1314 W
+        McDermott Dr Ste 106-138, Allen, TX 75013. Privacy questions and requests:{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+      </p>
+
       <h2>Find Nearby and third-party map services</h2>
       <p>
         Find Nearby looks up a place and nearby clinics only when you ask it to. Depending on what
@@ -74,6 +81,19 @@ function PrivacyCopy() {
         clear site data for this page in the browser.
       </p>
 
+      <h2>Hosting and technical data</h2>
+      <p>
+        Our hosting and security providers (including Render and Cloudflare) may process standard
+        technical information such as IP address, browser type, and request time to deliver and
+        protect the site. We do not use advertising or analytics trackers.
+      </p>
+
+      <h2>Email</h2>
+      <p>
+        If you write to us, we use your message and contact details only to respond and keep ordinary
+        business records.
+      </p>
+
       <h2>Affiliate links and merchant sites</h2>
       <p>
         Product, treatment, and booking buttons may be affiliate links. If you follow one, you leave
@@ -89,6 +109,29 @@ function PrivacyCopy() {
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. What you send is handled as ordinary email.
       </p>
 
+      <h2>Children</h2>
+      <p>
+        This site is intended for adults and is not directed to children under 13. We do not
+        knowingly collect children's personal data.
+      </p>
+
+      <h2>Your privacy rights</h2>
+      <p>
+        Depending on where you live, including under the Texas Data Privacy and Security Act, you
+        may have the right to confirm whether we process your personal data, access it, correct it,
+        delete it, obtain a portable copy, and opt out of the sale of personal data, targeted
+        advertising, or certain profiling. We do not sell personal data, including precise
+        geolocation data, and we do not use it for targeted advertising. Location details you enter
+        in Find Nearby are sent directly from your browser to the third-party map services listed
+        above and are kept only in your browser session. To make a request, email{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. We will respond within 45 days. If we decline
+        a request, you may appeal by replying to our decision, and you may contact the Texas
+        Attorney General.
+      </p>
+
+      <h2>Changes</h2>
+      <p>We will post any updates to this policy on this page with a revised date.</p>
+
       <h2>Contact</h2>
       <p>
         For privacy questions, write to{' '}
@@ -102,15 +145,30 @@ function TermsCopy() {
   return (
     <div className="legal-copy">
       <p>
-        These terms cover use of The Glam Affair Luxury, including the regimen finder, curated shop,
-        treatment edit, and Find Nearby.
+        These terms cover use of The Glam Affair Luxury, owned by Jennifer Michelle Myers, including
+        the regimen finder, curated shop, treatment edit, and Find Nearby.
       </p>
 
-      <h2>Editorial information, not medical care</h2>
+      <h2>Medical &amp; Skincare Disclaimer</h2>
       <p>
-        Product notes, regimen suggestions, and treatment descriptions are editorial. They are not
-        medical advice, a diagnosis, or a substitute for care from a licensed clinician. Confirm
-        products and procedures with your provider, especially after an aesthetic treatment.
+        The Glam Affair Luxury provides editorial and informational content only. Our Skin Regimen
+        Finder, product notes, guides, and treatment and aftercare descriptions — including
+        references to retinoids, acids, neuromodulators such as Botox Cosmetic and Xeomin, and
+        dermal fillers such as Juvéderm — are not medical, dermatological, or professional advice,
+        diagnosis, or treatment, and do not create a provider-patient relationship. Individual
+        results and suitability vary. Always consult a licensed dermatologist or qualified clinician
+        before starting medical-grade actives, and follow your treating provider's instructions
+        before, during, and after any aesthetic procedure. If you experience an adverse reaction,
+        seek medical care promptly.
+      </p>
+
+      <h2>Trademarks &amp; Non-Affiliation</h2>
+      <p>
+        Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®,
+        LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, and Juvéderm® are
+        trademarks of their respective owners. The Glam Affair Luxury is an independent editorial
+        and affiliate publisher. Brand, product, and clinic names are used for identification only
+        and do not imply endorsement, sponsorship, or affiliation unless expressly stated.
       </p>
 
       <h2>Affiliate links and third-party sites</h2>
@@ -134,6 +192,68 @@ function TermsCopy() {
         A featured-placement request opens your email app so you can write to{' '}
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. Sending the form on this page does not by
         itself deliver a message to a server inbox.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>
+        You agree not to misuse the site, interfere with its operation, attempt unauthorized access,
+        scrape it at a scale that burdens the service, or use it for unlawful purposes.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The site's original text, design, monogram, and branding belong to The Glam Affair Luxury.
+        You may not copy or republish them without permission, except for personal, non-commercial
+        use.
+      </p>
+
+      <h2>No warranty</h2>
+      <p>
+        The site and its content are provided "as is" and "as available," without warranties of any
+        kind, express or implied, including accuracy, completeness, merchantability, or fitness for a
+        particular purpose. Third-party listings, prices, and availability may change without notice.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        To the fullest extent permitted by law, The Glam Affair Luxury and its owner are not liable
+        for any indirect, incidental, special, consequential, or punitive damages, or for any injury
+        or loss arising from your use of the site, reliance on its content, or dealings with
+        third-party brands, clinics, or websites.
+      </p>
+
+      <h2>Indemnity</h2>
+      <p>
+        You agree to indemnify The Glam Affair Luxury against claims arising from your misuse of the
+        site or violation of these terms.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>
+        These terms are governed by the laws of the State of Texas, without regard to conflict-of-law
+        rules. Any dispute will be brought exclusively in the state or federal courts located in
+        Collin County, Texas.
+      </p>
+
+      <h2>Copyright complaints (DMCA)</h2>
+      <p>
+        If you believe content on this site infringes your copyright, send a written notice to our
+        designated agent with: (1) your physical or electronic signature; (2) identification of the
+        copyrighted work; (3) identification and location of the material claimed to infringe; (4)
+        your name, address, telephone number, and email; (5) a statement that you have a good-faith
+        belief the use is not authorized by the copyright owner, its agent, or the law; and (6) a
+        statement, under penalty of perjury, that the information is accurate and that you are the
+        copyright owner or authorized to act for the owner. Send notices to: DMCA Agent, The Glam
+        Affair Luxury, 1314 W McDermott Dr Ste 106-138, Allen, TX 75013, or{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. If your material was removed and you believe
+        this was a mistake, you may send a counter-notice with the information required by 17 U.S.C.
+        § 512(g).
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We may update these terms by posting a revised version with a new date. Continued use of the
+        site means you accept the updated terms.
       </p>
 
       <h2>Contact</h2>

@@ -104,7 +104,7 @@ export function Shop() {
 
       <p className="inline-disclosure">
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you purchase through
-        links on this page, at no extra cost to you. Buttons open the brand or clinic page.
+        links on this page, at no extra cost to you. Links may open a brand, clinic, or affiliate partner page.
       </p>
 
       {items.length === 0 ? (

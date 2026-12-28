@@ -3,6 +3,7 @@ import { CONCERNS, SKIN_TYPES, outboundUrl, type Concern, type SkinType } from '
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
+import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 const steps = ['Skin type', 'Primary concern', 'Routine'] as const
 
@@ -85,6 +86,7 @@ export function Quiz() {
 
   return (
     <section className="section section-cream" id="regimen">
+      <MedicalDisclaimer />
       <div className="section-heading">
         <p className="eyebrow">Interactive finder</p>
         <h2>Skin Regimen Finder</h2>
