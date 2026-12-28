@@ -1,7 +1,7 @@
 import {
   categoryLabel,
   familyLabel,
-  outboundUrl,
+  productUrl,
   type CatalogItem,
   type TreatmentFamily,
 } from '../data/affiliates'
@@ -29,7 +29,7 @@ export function targetFromCatalog(item: CatalogItem): FindTarget {
     brand: item.brand,
     categoryLabel: item.family ? familyLabel(item.family) : categoryLabel(item.category),
     priceLabel: item.priceLabel,
-    officialUrl: outboundUrl(item),
+    officialUrl: productUrl(item),
     ctaLabel: item.ctaLabel,
     kind: item.kind,
     family: item.family,

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CONCERNS, SKIN_TYPES, outboundUrl, type Concern, type SkinType } from '../data/affiliates'
+import { CONCERNS, SKIN_TYPES, productUrl, type Concern, type SkinType } from '../data/affiliates'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
@@ -41,7 +41,7 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
             <div className="card-actions">
               <a
                 className="btn btn-gold"
-                href={outboundUrl(step.product)}
+                href={productUrl(step.product)}
                 target="_blank"
                 rel="sponsored noopener noreferrer"
               >

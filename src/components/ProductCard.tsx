@@ -1,4 +1,4 @@
-import { categoryLabel, familyLabel, outboundUrl, type CatalogItem } from '../data/affiliates'
+import { categoryLabel, familyLabel, productUrl, type CatalogItem } from '../data/affiliates'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
 import { ProductVisual } from './ProductVisual'
@@ -30,7 +30,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         ))}
       </ul>
       <div className="card-actions">
-        <a className="btn btn-gold" href={outboundUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
+        <a className="btn btn-gold" href={productUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
           {item.ctaLabel}
         </a>
         <button className="btn btn-ghost" type="button" onClick={(event) => openFindNearby(target, event.currentTarget)}>

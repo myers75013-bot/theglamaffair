@@ -7,6 +7,7 @@
  *    site works today.
  * 2. After approval, paste the tracking URL into `affiliateUrl` for that item.
  *    Use the full https link the network gives you. Do not shorten it here.
+ *    Le Mieux products use the approved Shopify discount links with code GLAMAFFAIR.
  * 3. Keep `officialUrl` filled in. It is the fallback if a tracking link is
  *    removed or mistyped.
  * 4. Prices are typical U.S. retail figures published by the brand at the
@@ -281,7 +282,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Oligopeptide-225", "Hyaluronic acid", "Galactomyces ferment filtrate", "Niacinamide"],
     why: "Hydration and peptide support sit well under richer creams, including on skin that cannot yet take retinol.",
     officialUrl: "https://lemieuxskincare.com/products/tgf-b-booster",
-    affiliateUrl: '',
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/tgf-b-booster",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -300,7 +301,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Zinc acetate", "Magnesium", "Potassium", "Amino acids"],
     why: "A calm mist is an easy recovery step after sun, sweat, or an in-office treatment, when richer actives should wait.",
     officialUrl: "https://lemieuxskincare.com/products/iso-cell-recovery-solution",
-    affiliateUrl: '',
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/iso-cell-recovery-solution",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -803,7 +804,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Palmitoyl tripeptide-5", "Ceramides", "Hyaluronic acids", "Apple stem cells"],
     why: "Dry, mature skin often wants peptide firming with cushion, rather than another drying active.",
     officialUrl: "https://lemieuxskincare.com/products/collagen-peptide-serum",
-    affiliateUrl: '',
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/collagen-peptide-serum",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -822,7 +823,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Acetyl hexapeptide-8", "Ginseng extract", "Cupuaçu butter"],
     why: "A lighter-priced eye step makes it easier to keep the orbital area in a daily anti-aging routine.",
     officialUrl: "https://lemieuxskincare.com/products/eye-wrinkle-corrector",
-    affiliateUrl: '',
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/eye-wrinkle-corrector",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -1191,7 +1192,7 @@ function asHttpsUrl(value: string): string | undefined {
 }
 
 /** Prefer a pasted affiliate URL; otherwise use the official page. https only. */
-export function outboundUrl(item: CatalogItem): string {
+export function productUrl(item: CatalogItem): string {
   return asHttpsUrl(item.affiliateUrl) ?? asHttpsUrl(item.officialUrl) ?? 'https://theglamaffair.com/'
 }
 

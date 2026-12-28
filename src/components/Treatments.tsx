@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TREATMENT_FAMILIES, familyLabel, getItem, outboundUrl, type TreatmentFamily } from '../data/affiliates'
+import { TREATMENT_FAMILIES, familyLabel, getItem, productUrl, type TreatmentFamily } from '../data/affiliates'
 import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
@@ -78,7 +78,7 @@ export function Treatments() {
                         const product = getItem(id)
                         return (
                           <li key={id}>
-                            <a href={outboundUrl(product)} target="_blank" rel="sponsored noopener noreferrer">
+                            <a href={productUrl(product)} target="_blank" rel="sponsored noopener noreferrer">
                               {product.brand} {product.name}
                             </a>
                           </li>
