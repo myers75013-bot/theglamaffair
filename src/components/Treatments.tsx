@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { TREATMENT_FAMILIES, familyLabel, getItem, outboundUrl, type TreatmentFamily } from '../data/affiliates'
 import { treatmentUrl, treatments } from '../data/treatments'
+import { useFindNearby } from '../context/findNearby'
+import { targetFromTreatment } from '../lib/findTarget'
 
 export function Treatments() {
+  const { openFindNearby } = useFindNearby()
   const [family, setFamily] = useState<TreatmentFamily | 'all'>('all')
   const visible = treatments.filter((treatment) => family === 'all' || treatment.family === family)
   const groups = TREATMENT_FAMILIES.filter((entry) => entry.id !== 'all').map((entry) => ({
@@ -47,8 +50,17 @@ export function Treatments() {
             group.items.length === 0 ? null : (
               <section key={group.id} className="treatment-group" aria-labelledby={`treatment-${group.id}`}>
                 <h3 id={`treatment-${group.id}`}>{group.label}</h3>
-                {group.items.map((treatment) => (
-                  <article key={treatment.id} className="treatment-card">
+                {group.items.map((treatment) => {
+                  const target = targetFromTreatment(treatment)
+                  return (
+                  <article
+                    key={treatment.id}
+                    className="treatment-card is-selectable"
+                    onClick={(event) => {
+                      if ((event.target as HTMLElement).closest('a, button')) return
+                      openFindNearby(target, event.currentTarget)
+                    }}
+                  >
                     <p className="eyebrow">{familyLabel(treatment.family)}</p>
                     <h4>{treatment.name}</h4>
                     <p>{treatment.summary}</p>
@@ -66,16 +78,26 @@ export function Treatments() {
                         )
                       })}
                     </ul>
-                    <a
-                      className="btn btn-gold"
-                      href={treatmentUrl(treatment)}
-                      target="_blank"
-                      rel="sponsored noopener noreferrer"
-                    >
-                      {treatment.ctaLabel}
-                    </a>
+                    <div className="card-actions">
+                      <a
+                        className="btn btn-gold"
+                        href={treatmentUrl(treatment)}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        {treatment.ctaLabel}
+                      </a>
+                      <button
+                        className="btn btn-ghost"
+                        type="button"
+                        onClick={(event) => openFindNearby(target, event.currentTarget)}
+                      >
+                        Find Nearby
+                      </button>
+                    </div>
                   </article>
-                ))}
+                  )
+                })}
               </section>
             ),
           )}

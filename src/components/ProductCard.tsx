@@ -1,8 +1,19 @@
 import { categoryLabel, familyLabel, outboundUrl, type CatalogItem } from '../data/affiliates'
+import { useFindNearby } from '../context/findNearby'
+import { targetFromCatalog } from '../lib/findTarget'
 
 export function ProductCard({ item }: { item: CatalogItem }) {
+  const { openFindNearby } = useFindNearby()
+  const target = targetFromCatalog(item)
+
   return (
-    <article className="product-card">
+    <article
+      className="product-card is-selectable"
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest('a, button')) return
+        openFindNearby(target, event.currentTarget)
+      }}
+    >
       <div className="product-vessel" aria-hidden="true">
         <span>{item.brand.slice(0, 1)}</span>
       </div>
@@ -18,9 +29,14 @@ export function ProductCard({ item }: { item: CatalogItem }) {
           <li key={active}>{active}</li>
         ))}
       </ul>
-      <a className="btn btn-gold" href={outboundUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
-        {item.ctaLabel}
-      </a>
+      <div className="card-actions">
+        <a className="btn btn-gold" href={outboundUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
+          {item.ctaLabel}
+        </a>
+        <button className="btn btn-ghost" type="button" onClick={(event) => openFindNearby(target, event.currentTarget)}>
+          Find Nearby
+        </button>
+      </div>
     </article>
   )
 }

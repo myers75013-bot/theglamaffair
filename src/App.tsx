@@ -6,10 +6,11 @@ import { Partner } from './components/Partner'
 import { Quiz } from './components/Quiz'
 import { Shop } from './components/Shop'
 import { Treatments } from './components/Treatments'
+import { FindNearbyProvider } from './context/FindNearbyContext'
 
 export default function App() {
   return (
-    <>
+    <FindNearbyProvider>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -53,6 +54,6 @@ export default function App() {
         <Partner />
       </main>
       <Footer />
-    </>
+    </FindNearbyProvider>
   )
 }

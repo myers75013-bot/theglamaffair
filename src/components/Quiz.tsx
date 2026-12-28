@@ -1,16 +1,29 @@
 import { useMemo, useState } from 'react'
 import { CONCERNS, SKIN_TYPES, outboundUrl, type Concern, type SkinType } from '../data/affiliates'
+import { useFindNearby } from '../context/findNearby'
+import { targetFromCatalog } from '../lib/findTarget'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
 
 const steps = ['Skin type', 'Primary concern', 'Routine'] as const
 
 function StepList({ title, steps: regimenSteps }: { title: string; steps: RegimenStep[] }) {
+  const { openFindNearby } = useFindNearby()
+
   return (
     <div className="regimen-column">
       <h3>{title}</h3>
       <ol>
-        {regimenSteps.map((step) => (
-          <li key={`${title}-${step.order}`}>
+        {regimenSteps.map((step) => {
+          const target = targetFromCatalog(step.product)
+          return (
+          <li
+            key={`${title}-${step.order}`}
+            className="is-selectable"
+            onClick={(event) => {
+              if ((event.target as HTMLElement).closest('a, button')) return
+              openFindNearby(target, event.currentTarget)
+            }}
+          >
             <p className="step-kicker">
               Step {step.order} · {step.name}
             </p>
@@ -21,16 +34,26 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
               <strong>Actives:</strong> {step.product.actives.join(', ')}
             </p>
             <p>{step.why}</p>
-            <a
-              className="btn btn-gold"
-              href={outboundUrl(step.product)}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-            >
-              Shop Now
-            </a>
+            <div className="card-actions">
+              <a
+                className="btn btn-gold"
+                href={outboundUrl(step.product)}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+              >
+                Shop Now
+              </a>
+              <button
+                className="btn btn-ghost"
+                type="button"
+                onClick={(event) => openFindNearby(target, event.currentTarget)}
+              >
+                Find Nearby
+              </button>
+            </div>
           </li>
-        ))}
+          )
+        })}
       </ol>
     </div>
   )

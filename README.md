@@ -10,6 +10,10 @@ All products and outbound URLs live in `src/data/affiliates.ts`. Treatment booki
 - After a program approves you, paste the full https tracking URL into `affiliateUrl` for that item.
 - Keep `officialUrl` filled in as the fallback.
 
+## Find Nearby
+
+Every product card, treatment card, and regimen recommendation can open a Find Nearby drawer. Search uses the browser Geolocation API, Zippopotam.us for U.S. ZIP codes, OpenStreetMap Nominatim for city lookup, and the OpenStreetMap Overpass API for nearby clinics. No paid map keys are required. If live clinic search is thin or unavailable, the drawer still offers a Google Maps search and the brand’s official locator when one exists.
+
 ## Local development
 
 ```bash
