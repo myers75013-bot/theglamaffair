@@ -2,16 +2,19 @@ import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { GeoPoint } from '../lib/geo'
-import { formatDistance, type NearbyProvider } from '../lib/nearby'
+import type { CuratedNearbyItem } from '../lib/curatedNearby'
+import { formatDistance, type DistanceUnit, type NearbyProvider } from '../lib/nearby'
 
 interface NearbyMapProps {
   origin: GeoPoint
   providers: NearbyProvider[]
+  curated: CuratedNearbyItem[]
+  unit: DistanceUnit
   selectedId: string | null
   onSelect: (id: string) => void
 }
 
-export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMapProps) {
+export function NearbyMap({ origin, providers, curated, unit, selectedId, onSelect }: NearbyMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
   const markersRef = useRef<Map<string, L.Marker>>(new Map())
@@ -19,6 +22,7 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
   const onSelectRef = useRef(onSelect)
   const selectedIdRef = useRef(selectedId)
   const providersRef = useRef(providers)
+  const curatedRef = useRef(curated)
   const originRef = useRef(origin)
 
   useEffect(() => {
@@ -28,8 +32,9 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
   useEffect(() => {
     selectedIdRef.current = selectedId
     providersRef.current = providers
+    curatedRef.current = curated
     originRef.current = origin
-  }, [origin, providers, selectedId])
+  }, [origin, providers, curated, selectedId])
 
   useEffect(() => {
     const container = containerRef.current
@@ -64,13 +69,13 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
       if (mapRef.current !== map) return
       map.invalidateSize()
       if (!selectedIdRef.current) {
-        fitProviderBounds(map, originRef.current, providersRef.current)
-        separateOverlappingPins(map, originRef.current, providersRef.current, markersRef.current)
+        fitProviderBounds(map, originRef.current, [...providersRef.current, ...curatedRef.current])
+        separateOverlappingPins(map, originRef.current, [...providersRef.current, ...curatedRef.current], markersRef.current)
       }
     }
     const onZoomEnd = () => {
       if (mapRef.current !== map) return
-      separateOverlappingPins(map, originRef.current, providersRef.current, markersRef.current)
+      separateOverlappingPins(map, originRef.current, [...providersRef.current, ...curatedRef.current], markersRef.current)
     }
     map.on('zoomend', onZoomEnd)
     const frame = window.requestAnimationFrame(resize)
@@ -109,14 +114,35 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
     for (const marker of markersRef.current.values()) marker.remove()
     markersRef.current.clear()
 
+    curated.forEach((item) => {
+      const marker = L.marker([item.lat, item.lon], {
+        icon: curatedIcon(item.kind, selectedIdRef.current === item.id),
+        zIndexOffset: 420,
+        title: `${item.name}, ${formatDistance(item.distanceMi, unit)}`,
+      })
+      marker.bindPopup(
+        `<strong>${escapeHtml(item.name)}</strong><br>Curated · ${formatDistance(item.distanceMi, unit)}`,
+        {
+          autoPan: true,
+          autoPanPaddingTopLeft: [18, 18],
+          autoPanPaddingBottomRight: [18, 28],
+          maxWidth: 220,
+          offset: [0, -8],
+        },
+      )
+      marker.on('click', () => onSelectRef.current(item.id))
+      marker.addTo(map)
+      markersRef.current.set(item.id, marker)
+    })
+
     providers.forEach((provider, index) => {
       const marker = L.marker([provider.lat, provider.lon], {
         icon: pinIcon(index + 1, selectedIdRef.current === provider.id),
         zIndexOffset: 240,
-        title: `${provider.name}, ${formatDistance(provider.distanceMi)}`,
+        title: `${provider.name}, ${formatDistance(provider.distanceMi, unit)}`,
       })
       marker.bindPopup(
-        `<strong>${escapeHtml(provider.name)}</strong><br>${formatDistance(provider.distanceMi)}`,
+        `<strong>${escapeHtml(provider.name)}</strong><br>${formatDistance(provider.distanceMi, unit)}`,
         {
           autoPan: true,
           autoPanPaddingTopLeft: [18, 18],
@@ -134,17 +160,24 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
       if (mapRef.current !== map) return
       map.invalidateSize()
       if (!selectedIdRef.current) {
-        fitProviderBounds(map, origin, providers)
-        separateOverlappingPins(map, origin, providers, markersRef.current)
+        fitProviderBounds(map, origin, [...providers, ...curated])
+        separateOverlappingPins(map, origin, [...providers, ...curated], markersRef.current)
       }
     })
 
     return () => window.cancelAnimationFrame(frame)
-  }, [origin, providers])
+  }, [origin, providers, curated, unit])
 
   useEffect(() => {
     const map = mapRef.current
     if (!map) return
+
+    curated.forEach((item) => {
+      const marker = markersRef.current.get(item.id)
+      if (!marker) return
+      marker.setIcon(curatedIcon(item.kind, selectedId === item.id))
+      marker.setZIndexOffset(selectedId === item.id ? 760 : 420)
+    })
 
     providers.forEach((provider, index) => {
       const marker = markersRef.current.get(provider.id)
@@ -154,7 +187,7 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
     })
 
     if (!selectedId) return
-    const provider = providers.find((entry) => entry.id === selectedId)
+    const provider = [...providers, ...curated].find((entry) => entry.id === selectedId)
     const marker = markersRef.current.get(selectedId)
     if (!provider || !marker) return
 
@@ -164,12 +197,16 @@ export function NearbyMap({ origin, providers, selectedId, onSelect }: NearbyMap
       marker.openPopup()
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [providers, selectedId])
+  }, [providers, curated, selectedId])
 
   return <div ref={containerRef} className="nearby-map" role="presentation" />
 }
 
-function fitProviderBounds(map: L.Map, origin: GeoPoint, providers: NearbyProvider[]) {
+function fitProviderBounds(
+  map: L.Map,
+  origin: GeoPoint,
+  providers: Array<{ lat: number; lon: number }>,
+) {
   const size = map.getSize()
   if (size.x < 40 || size.y < 40) {
     map.setView([origin.lat, origin.lon], 12)
@@ -209,7 +246,7 @@ function zoomToShowMiles(map: L.Map, origin: GeoPoint, miles: number, pixels: nu
 function separateOverlappingPins(
   map: L.Map,
   origin: GeoPoint,
-  providers: NearbyProvider[],
+  providers: Array<{ id: string; lat: number; lon: number }>,
   markers: Map<string, L.Marker>,
 ) {
   const size = map.getSize()
@@ -279,6 +316,15 @@ function pinIcon(label: number, selected: boolean) {
     html: `<span>${label}</span>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
+  })
+}
+
+function curatedIcon(kind: 'center' | 'doctor', selected: boolean) {
+  return L.divIcon({
+    className: `nearby-pin nearby-pin-curated${selected ? ' is-selected' : ''}`,
+    html: `<span>${kind === 'center' ? 'C' : 'D'}</span>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
   })
 }
 

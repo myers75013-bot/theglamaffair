@@ -101,6 +101,12 @@ export function Treatments() {
                       >
                         Find Nearby
                       </button>
+                      <a className="btn btn-ghost" href={`/#centers/${treatment.id}`}>
+                        Treatment centers
+                      </a>
+                      <a className="btn btn-ghost" href="/#doctors">
+                        Doctors
+                      </a>
                     </div>
                   </article>
                   )

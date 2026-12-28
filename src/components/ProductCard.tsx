@@ -1,6 +1,7 @@
 import { categoryLabel, familyLabel, outboundUrl, type CatalogItem } from '../data/affiliates'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
+import { ProductVisual } from './ProductVisual'
 
 export function ProductCard({ item }: { item: CatalogItem }) {
   const { openFindNearby } = useFindNearby()
@@ -14,15 +15,14 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         openFindNearby(target, event.currentTarget)
       }}
     >
-      <div className="product-vessel" aria-hidden="true">
-        <span>{item.brand.slice(0, 1)}</span>
-      </div>
+      <ProductVisual item={item} />
       <p className="eyebrow">{item.brand}</p>
       <h3>{item.name}</h3>
       <p className="product-meta">
         <span>{item.family ? familyLabel(item.family) : categoryLabel(item.category)}</span>
         <span>{item.priceLabel}</span>
       </p>
+      {item.size && <p className="product-size">{item.size}</p>}
       <p>{item.summary}</p>
       <ul className="active-list">
         {item.actives.map((active) => (

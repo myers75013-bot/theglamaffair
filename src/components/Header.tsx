@@ -5,6 +5,8 @@ const links = [
   { href: '/#regimen', label: 'Regimen Finder' },
   { href: '/#shop', label: 'Curated Shop' },
   { href: '/#treatments', label: 'Aesthetic Treatments' },
+  { href: '/#centers', label: 'Treatment Centers' },
+  { href: '/#doctors', label: 'Doctors' },
   { href: '/#guides', label: 'Editorial Guides' },
   { href: '/#partner', label: 'Partner With Us' },
 ]

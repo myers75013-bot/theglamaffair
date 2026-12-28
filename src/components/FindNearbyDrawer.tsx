@@ -10,16 +10,19 @@ import {
   formatDistance,
   googleMapsDirectionsUrl,
   googleMapsSearchUrl,
+  milesFromUnit,
   searchNearbyProviders,
   telHref,
+  type DistanceUnit,
   type NearbyProvider,
-  type SearchRadius,
 } from '../lib/nearby'
+import { curatedNearby, type CuratedNearbyItem } from '../lib/curatedNearby'
+import { directoryRegions, usesMiles } from '../data/regions'
 import { legalHref } from '../lib/legalRoute'
 import { NearbyMap } from './NearbyMap'
 
 const STORAGE_KEY = 'glam-nearby-place'
-const RADII: SearchRadius[] = [10, 25, 50]
+const RADII = [10, 25, 50]
 
 interface FindNearbyDrawerProps {
   target: FindTarget
@@ -33,12 +36,19 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
   const abortRef = useRef<AbortController | null>(null)
 
   const [query, setQuery] = useState(() => readSavedPlace()?.zip || readSavedPlace()?.label || '')
-  const [radius, setRadius] = useState<SearchRadius>(25)
+  const [countryCode, setCountryCode] = useState(() => readSavedPlace()?.countryCode || '')
+  const [unit, setUnit] = useState<DistanceUnit>(() =>
+    readSavedPlace()?.countryCode && !usesMiles(readSavedPlace()?.countryCode) ? 'km' : 'mi',
+  )
+  const [unitLocked, setUnitLocked] = useState(false)
+  const [radius, setRadius] = useState(25)
   const [place, setPlace] = useState<GeoPoint | null>(() => readSavedPlace())
   const [providers, setProviders] = useState<NearbyProvider[]>([])
+  const [curated, setCurated] = useState<CuratedNearbyItem[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'locating' | 'searching' | 'ready' | 'error'>('idle')
   const [message, setMessage] = useState('')
+  const radiusMi = milesFromUnit(radius, unit)
 
   const mapsUrl = useMemo(() => (place ? googleMapsSearchUrl(target, place) : ''), [place, target])
 
@@ -58,7 +68,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
   }, [onClose])
 
   const runSearch = useCallback(
-    async (nextPlace: GeoPoint, nextRadius: SearchRadius) => {
+    async (nextPlace: GeoPoint, nextRadiusMi: number) => {
       abortRef.current?.abort()
       const controller = new AbortController()
       abortRef.current = controller
@@ -66,6 +76,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
       setMessage(`Looking for providers near ${nextPlace.label}…`)
       setSelectedId(null)
       setProviders([])
+      setCurated(curatedNearby(nextPlace, nextRadiusMi, target))
 
       let timedOut = false
       const timeout = window.setTimeout(() => {
@@ -73,37 +84,39 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         controller.abort()
       }, 28000)
       try {
-        const result = await searchNearbyProviders(nextPlace, nextRadius, target, controller.signal)
+        const result = await searchNearbyProviders(nextPlace, nextRadiusMi, target, controller.signal)
         window.clearTimeout(timeout)
         if (controller.signal.aborted) return
         setProviders(result.providers)
         setStatus('ready')
+        const curatedCount = curatedNearby(nextPlace, nextRadiusMi, target).length
         setMessage(
-          result.providers.length
-            ? `${result.providers.length} nearby ${result.providers.length === 1 ? 'provider' : 'providers'}, nearest first.`
-            : `No mapped clinics turned up within ${nextRadius} miles. Use the Google Maps search or the official locator below.`,
+          result.providers.length || curatedCount
+            ? `${curatedCount} curated ${curatedCount === 1 ? 'listing' : 'listings'} and ${result.providers.length} mapped ${result.providers.length === 1 ? 'provider' : 'providers'} near ${nextPlace.label}, nearest first.`
+            : `No curated or mapped clinics turned up within ${formatDistance(nextRadiusMi, unit)}. Use the Google Maps search or the official locator below.`,
         )
       } catch {
         window.clearTimeout(timeout)
         if (controller.signal.aborted && !timedOut) return
         setProviders([])
         setStatus('error')
-        setMessage('Nearby clinic search is unavailable right now. Use Google Maps or the official locator.')
+        setMessage('Nearby clinic search is unavailable right now. Curated centers and doctors are still listed when they fall inside the radius.')
       }
     },
-    [target],
+    [target, unit],
   )
 
   useEffect(() => {
     if (!place) return
+    if (!unitLocked) setUnit(usesMiles(place.countryCode) || !place.countryCode ? 'mi' : 'km')
     const frame = window.requestAnimationFrame(() => {
-      void runSearch(place, radius)
+      void runSearch(place, radiusMi)
     })
     return () => {
       window.cancelAnimationFrame(frame)
       abortRef.current?.abort()
     }
-  }, [place, radius, runSearch])
+  }, [place, radiusMi, runSearch, unitLocked])
 
   async function locateMe() {
     setStatus('locating')
@@ -113,6 +126,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
       const nextPlace = await reverseGeocode(coords.lat, coords.lon)
       setPlace(nextPlace)
       savePlace(nextPlace)
+      setCountryCode(nextPlace.countryCode || '')
       setQuery(nextPlace.zip || nextPlace.label)
     } catch (error) {
       setStatus('error')
@@ -125,9 +139,10 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
     setStatus('searching')
     setMessage('Finding that place…')
     try {
-      const nextPlace = await geocodeQuery(query)
+      const nextPlace = await geocodeQuery(query, undefined, { countryCode: countryCode || undefined })
       setPlace(nextPlace)
       savePlace(nextPlace)
+      setCountryCode(nextPlace.countryCode || countryCode)
     } catch (error) {
       setStatus('error')
       setMessage(error instanceof Error ? error.message : 'That place could not be found.')
@@ -173,29 +188,52 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
           <button className="btn btn-gold" type="button" onClick={() => void locateMe()} disabled={status === 'locating'}>
             Use My Location
           </button>
-          <label>
-            ZIP code or City, State
+          <label className="nearby-query">
+            Postal code, city, or country
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="90210 or Beverly Hills, CA"
+              placeholder="75013, Paris, or Dubai"
               autoComplete="postal-code"
             />
           </label>
-          <label>
+          <label className="nearby-country">
+            Country
+            <select value={countryCode} onChange={(event) => setCountryCode(event.target.value)}>
+              <option value="">Any country</option>
+              {directoryRegions.map((region) => (
+                <option key={region.countryCode} value={region.countryCode}>
+                  {region.country}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="nearby-radius">
             Radius
             <select
               value={radius}
               onChange={(event) => {
-                const next = Number(event.target.value) as SearchRadius
-                setRadius(next)
+                setRadius(Number(event.target.value))
               }}
             >
               {RADII.map((value) => (
                 <option key={value} value={value}>
-                  {value} mi
+                  {value} {unit}
                 </option>
               ))}
+            </select>
+          </label>
+          <label className="nearby-unit">
+            Units
+            <select
+              value={unit}
+              onChange={(event) => {
+                setUnitLocked(true)
+                setUnit(event.target.value as DistanceUnit)
+              }}
+            >
+              <option value="mi">Miles</option>
+              <option value="km">Kilometers</option>
             </select>
           </label>
           <button className="btn btn-ghost" type="submit" disabled={!query.trim() || status === 'searching'}>
@@ -204,10 +242,10 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         </form>
 
         <p className="nearby-status" aria-live="polite">
-          {message || 'Share a location or enter a ZIP code to see clinics and studios on the map.'}
+          {message || 'Share a location or enter a postal code, city, or country to see clinics and studios on the map.'}
         </p>
         <p className="nearby-privacy">
-          Location and ZIP lookups use third-party map and directory services and are saved only in
+          Location and postal-code lookups use third-party map and directory services and are saved only in
           the current browser session (<code>sessionStorage</code>). See the{' '}
           <a href={legalHref('privacy')} onClick={onClose}>Privacy Policy</a>.
         </p>
@@ -219,7 +257,14 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         <div className="nearby-body">
           <div className="nearby-map-pane">
             {place ? (
-              <NearbyMap origin={place} providers={providers} selectedId={selectedId} onSelect={selectProvider} />
+              <NearbyMap
+                origin={place}
+                providers={providers}
+                curated={curated}
+                unit={unit}
+                selectedId={selectedId}
+                onSelect={selectProvider}
+              />
             ) : (
               <div className="nearby-map-empty">
                 <p>The map appears after a location is set.</p>
@@ -228,6 +273,38 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
           </div>
 
           <div className="nearby-results" ref={listRef}>
+            {curated.length > 0 && (
+              <section className="nearby-curated" aria-label="Curated by The Glam Affair">
+                <p className="eyebrow">Curated by The Glam Affair</p>
+                {curated.map((item) => (
+                  <article
+                    key={item.id}
+                    data-provider-id={item.id}
+                    className={selectedId === item.id ? 'nearby-card is-selected is-curated' : 'nearby-card is-curated'}
+                  >
+                    <button className="nearby-card-select" type="button" onClick={() => selectProvider(item.id)}>
+                      <span className="nearby-index">{item.kind === 'center' ? 'C' : 'D'}</span>
+                      <span>
+                        <strong>{item.name}</strong>
+                        <em>{formatDistance(item.distanceMi, unit)}</em>
+                      </span>
+                    </button>
+                    <p className="nearby-tags">
+                      <span>{item.kind === 'center' ? 'Treatment center' : 'Doctor'}</span>
+                      <span>{item.detail}</span>
+                    </p>
+                    <p>{item.note}</p>
+                    <div className="nearby-card-actions">
+                      {item.phone && telHref(item.phone) && <a href={telHref(item.phone)}>{item.phone}</a>}
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.kind === 'center' ? 'Center website' : 'Doctor profile'}
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </section>
+            )}
+            {providers.length > 0 && <p className="eyebrow">OpenStreetMap listings</p>}
             {providers.map((provider, index) => {
               const phone = telHref(provider.phone)
               return (
@@ -240,7 +317,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                     <span className="nearby-index">{index + 1}</span>
                     <span>
                       <strong>{provider.name}</strong>
-                      <em>{formatDistance(provider.distanceMi)}</em>
+                        <em>{formatDistance(provider.distanceMi, unit)}</em>
                     </span>
                   </button>
                   <p className="nearby-tags">
@@ -292,7 +369,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         </div>
 
         <p className="nearby-footnote">
-          Distances are straight-line miles. Confirm services with the provider before you book. Map data ©
+          Distances are straight-line {unit === 'km' ? 'kilometers' : 'miles'}. Confirm services with the provider before you book. Map data ©
           OpenStreetMap contributors, tiles © Esri.
         </p>
       </aside>

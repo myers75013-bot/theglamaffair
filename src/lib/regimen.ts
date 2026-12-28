@@ -52,8 +52,12 @@ function cleanserId(answers: QuizAnswers): string {
   return 'obagi-gentle-cleanser'
 }
 
+function gentlePeptideId(answers: QuizAnswers): string {
+  return gentleSkin(answers) ? 'alastin-restorative' : 'lemieux-tgf'
+}
+
 function antioxidantId(answers: QuizAnswers): string {
-  if (gentleSkin(answers)) return 'lemieux-tgf'
+  if (gentleSkin(answers)) return gentlePeptideId(answers)
   if (answers.skinType === 'oily' || answers.skinType === 'combination') return 'obagi-professional-c'
   return 'skinceuticals-ce-ferulic'
 }
@@ -62,7 +66,7 @@ function correctorId(answers: QuizAnswers): string {
   if (answers.concern === 'recovery') return 'alastin-nectar'
   if (answers.concern === 'pigment') return answers.skinType === 'sensitive' ? 'obagi-clear-fx' : 'skinceuticals-tnxa'
   if (answers.concern === 'acne') return 'obagi-pore-therapy'
-  if (answers.concern === 'barrier') return 'lemieux-tgf'
+  if (answers.concern === 'barrier') return gentlePeptideId(answers)
   if (answers.skinType === 'sensitive') return 'alastin-restorative'
   if (answers.concern === 'aging' && answers.skinType === 'dry') return 'lemieux-collagen-peptide'
   if (answers.concern === 'aging') return 'skinceuticals-ptiox'
@@ -133,6 +137,20 @@ export function buildRegimen(answers: QuizAnswers): RegimenPlan {
   if (calm) {
     notes.unshift(
       'Because this profile is sensitive, barrier-focused, or recovering, high-strength vitamin C and retinol are held back. Add them later only if your skin stays comfortable.',
+    )
+  }
+
+  if (gentleSkin(answers)) {
+    notes.push(
+      'Le Mieux TGF-β Booster contains fragrance, so sensitive, barrier-focused, and recovering profiles use Alastin Restorative Skin Complex instead. If you still choose the booster, patch-test first and pause it if skin stings.',
+    )
+  } else if (
+    antioxidant === 'lemieux-tgf' ||
+    corrector === 'lemieux-tgf' ||
+    (answers.routine === 'complete' && answers.concern !== 'acne' && answers.concern !== 'recovery')
+  ) {
+    notes.push(
+      'Le Mieux TGF-β Booster contains fragrance. Patch-test first if your skin is reactive.',
     )
   }
 
@@ -209,7 +227,7 @@ export function buildRegimen(answers: QuizAnswers): RegimenPlan {
         2,
         'Calm',
         'Mist or apply a recovery step, then let the skin settle.',
-        answers.concern === 'acne' ? 'lemieux-iso-cell' : answers.concern === 'recovery' ? 'lemieux-iso-cell' : 'lemieux-tgf',
+        answers.concern === 'acne' || answers.concern === 'recovery' || calm ? 'lemieux-iso-cell' : 'lemieux-tgf',
         'A hydrating middle step buffers the night treatment.',
       ),
       step(

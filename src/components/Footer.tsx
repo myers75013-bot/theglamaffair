@@ -34,11 +34,16 @@ export function Footer() {
       </p>
       <p className="trademark-notice">
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®,
-        LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, and Juvéderm® are
-        trademarks of their respective owners. The Glam Affair Luxury is an independent editorial and
-        affiliate publisher. References to third-party brands, products, and clinics are for
-        identification only and do not imply endorsement, sponsorship, or affiliation unless expressly
-        stated.
+        LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, Juvéderm®, Ultherapy®,
+        Sofwave®, Morpheus8®, Sculptra®, Radiesse®, Profhilo®, Rejuran®, PicoWay®, BBL® HEROic, and
+        MOXI® are trademarks of their respective owners. The Glam Affair Luxury is an independent
+        editorial and affiliate publisher. References to third-party brands, products, clinics,
+        practices, and providers are for identification only and do not imply endorsement,
+        sponsorship, or affiliation unless expressly stated.
+      </p>
+      <p className="fine-print">
+        The Glam Affair Luxury, owned by Jennifer Michelle Myers. 1314 W McDermott Dr Ste 106-138,
+        Allen, TX 75013. {CONTACT_EMAIL}
       </p>
       <p className="fine-print">© 2026 The Glam Affair Luxury. All rights reserved.</p>
     </footer>

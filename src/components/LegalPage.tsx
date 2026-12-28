@@ -42,11 +42,12 @@ function PrivacyCopy() {
       </p>
       <ul>
         <li>
-          A U.S. ZIP code is sent to Zippopotam to resolve the ZIP into a city and coordinates.
+          When the United States is selected, a U.S. ZIP code is sent to Zippopotam to resolve the
+          ZIP into a city and coordinates. Other postal codes are not sent to Zippopotam.
         </li>
         <li>
-          A city and state, or another place name, is sent to Nominatim / OpenStreetMap to resolve
-          coordinates.
+          A postal code, city, or country is sent to Nominatim / OpenStreetMap to resolve
+          coordinates. If a country is selected, that country is included in the lookup.
         </li>
         <li>
           If you choose Use My Location, the browser asks for permission and, if you allow it, reads
@@ -72,7 +73,7 @@ function PrivacyCopy() {
       <p>
         After a successful place lookup, Find Nearby stores the resolved place in this browser’s{' '}
         <code>sessionStorage</code> under the key <code>glam-nearby-place</code>. That saved place
-        can include coordinates, a label, city, state, and ZIP code. It is kept only for the current
+        can include coordinates, a label, city, state, postal code, country, and country code. It is kept only for the current
         browser session so a later Find Nearby search can reuse it.
       </p>
       <p>
@@ -146,15 +147,17 @@ function TermsCopy() {
     <div className="legal-copy">
       <p>
         These terms cover use of The Glam Affair Luxury, owned by Jennifer Michelle Myers, including
-        the regimen finder, curated shop, treatment edit, and Find Nearby.
+        the regimen finder, curated shop, treatment edit, treatment-center and doctor directories,
+        and Find Nearby.
       </p>
 
       <h2>Medical &amp; Skincare Disclaimer</h2>
       <p>
         The Glam Affair Luxury provides editorial and informational content only. Our Skin Regimen
         Finder, product notes, guides, and treatment and aftercare descriptions — including
-        references to retinoids, acids, neuromodulators such as Botox Cosmetic and Xeomin, and
-        dermal fillers such as Juvéderm — are not medical, dermatological, or professional advice,
+        references to retinoids, acids, neuromodulators such as Botox Cosmetic and Xeomin,
+        dermal fillers and biostimulators such as Juvéderm, Sculptra, and Radiesse, and device
+        treatments such as Ultherapy, Sofwave, and Morpheus8 — are not medical, dermatological, or professional advice,
         diagnosis, or treatment, and do not create a provider-patient relationship. Individual
         results and suitability vary. Always consult a licensed dermatologist or qualified clinician
         before starting medical-grade actives, and follow your treating provider's instructions
@@ -165,10 +168,12 @@ function TermsCopy() {
       <h2>Trademarks &amp; Non-Affiliation</h2>
       <p>
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®,
-        LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, and Juvéderm® are
-        trademarks of their respective owners. The Glam Affair Luxury is an independent editorial
-        and affiliate publisher. Brand, product, and clinic names are used for identification only
-        and do not imply endorsement, sponsorship, or affiliation unless expressly stated.
+        LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, Juvéderm®, Ultherapy®,
+        Sofwave®, Morpheus8®, Sculptra®, Radiesse®, Profhilo®, Rejuran®, PicoWay®, BBL® HEROic, and
+        MOXI® are trademarks of their respective owners. The Glam Affair Luxury is an independent
+        editorial and affiliate publisher. Brand, product, clinic, practice, and provider names are
+        used for identification only and do not imply endorsement, sponsorship, or affiliation
+        unless expressly stated.
       </p>
 
       <h2>Affiliate links and third-party sites</h2>

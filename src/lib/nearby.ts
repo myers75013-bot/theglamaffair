@@ -1,7 +1,8 @@
 import type { FindTarget } from './findTarget'
 import { boundingBox, haversineMiles, type GeoPoint } from './geo'
 
-export type SearchRadius = 10 | 25 | 50
+export type SearchRadius = number
+export type DistanceUnit = 'mi' | 'km'
 
 export interface NearbyProvider {
   id: string
@@ -37,7 +38,7 @@ const AESTHETIC_PATTERN =
   /\b(derm|dermatolog|aesthetic|aesthetics|med(?:ical)?\s*spa|medspa|laser|botox|filler|inject|cosmetic|plastic|skin|facial|prp|glow|rejuven)/i
 
 export function googleMapsSearchUrl(target: FindTarget, place: GeoPoint): string {
-  const near = place.zip || place.label
+  const near = [place.zip || place.label, place.country].filter(Boolean).join(', ')
   const query = `${target.mapsQuery} near ${near}`
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 }
@@ -46,7 +47,12 @@ export function googleMapsDirectionsUrl(provider: NearbyProvider): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${provider.lat},${provider.lon}`
 }
 
-export function formatDistance(miles: number): string {
+export function milesFromUnit(value: number, unit: DistanceUnit): number {
+  return unit === 'km' ? value / 1.609344 : value
+}
+
+export function formatDistance(miles: number, unit: DistanceUnit = 'mi'): string {
+  if (unit === 'km') return `${(miles * 1.609344).toFixed(1)} km`
   return `${miles.toFixed(1)} mi`
 }
 

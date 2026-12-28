@@ -7,6 +7,8 @@ import { Monogram } from './components/Monogram'
 import { Partner } from './components/Partner'
 import { Quiz } from './components/Quiz'
 import { Shop } from './components/Shop'
+import { DoctorsDirectory } from './components/DoctorsDirectory'
+import { TreatmentCenters } from './components/TreatmentCenters'
 import { Treatments } from './components/Treatments'
 import { FindNearbyProvider } from './context/FindNearbyContext'
 import { readLegalView, type LegalView } from './lib/legalRoute'
@@ -81,6 +83,8 @@ export default function App() {
         <Quiz />
         <Shop />
         <Treatments />
+        <TreatmentCenters />
+        <DoctorsDirectory />
         <Guides />
         <Partner />
           </>

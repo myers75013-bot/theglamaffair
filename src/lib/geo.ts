@@ -1,3 +1,5 @@
+import { countryName } from '../data/regions'
+
 export interface GeoPoint {
   lat: number
   lon: number
@@ -5,6 +7,12 @@ export interface GeoPoint {
   city?: string
   state?: string
   zip?: string
+  country?: string
+  countryCode?: string
+}
+
+export interface GeocodeOptions {
+  countryCode?: string
 }
 
 const EARTH_MILES = 3958.8
@@ -37,21 +45,26 @@ export function isUsZip(value: string): boolean {
   return ZIP_PATTERN.test(value.trim())
 }
 
-export async function geocodeQuery(query: string, signal?: AbortSignal): Promise<GeoPoint> {
+export async function geocodeQuery(
+  query: string,
+  signal?: AbortSignal,
+  options: GeocodeOptions = {},
+): Promise<GeoPoint> {
   const trimmed = query.trim()
   if (!trimmed) {
-    throw new Error('Enter a ZIP code or city and state.')
+    throw new Error('Enter a postal code, city, or country.')
   }
 
-  if (isUsZip(trimmed)) {
+  const countryCode = options.countryCode?.toUpperCase()
+  if (countryCode === 'US' && isUsZip(trimmed)) {
     try {
       return await geocodeZip(trimmed.slice(0, 5), signal)
     } catch {
-      return geocodePlace(trimmed, signal)
+      return geocodePlace(trimmed, signal, countryCode)
     }
   }
 
-  return geocodePlace(trimmed, signal)
+  return geocodePlace(trimmed, signal, countryCode)
 }
 
 export async function reverseGeocode(
@@ -68,11 +81,7 @@ export async function reverseGeocode(
 
   try {
     const data = await fetchJson<NominatimPlace>(url, signal)
-    const city = cityFromAddress(data.address)
-    const state = data.address?.state
-    const zip = data.address?.postcode
-    const label = [city, state].filter(Boolean).join(', ') || data.display_name || 'Your location'
-    return { lat, lon, label, city, state, zip }
+    return pointFromNominatim(lat, lon, data, 'Your location')
   } catch {
     return { lat, lon, label: 'Your location' }
   }
@@ -81,7 +90,7 @@ export async function reverseGeocode(
 export function readBrowserLocation(): Promise<{ lat: number; lon: number }> {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      reject(new Error('This browser cannot share a location. Enter a ZIP code or city instead.'))
+      reject(new Error('This browser cannot share a location. Enter a postal code, city, or country instead.'))
       return
     }
 
@@ -91,14 +100,14 @@ export function readBrowserLocation(): Promise<{ lat: number; lon: number }> {
       },
       (error) => {
         if (error.code === error.PERMISSION_DENIED) {
-          reject(new Error('Location permission was declined. Enter a ZIP code or city instead.'))
+          reject(new Error('Location permission was declined. Enter a postal code, city, or country instead.'))
           return
         }
         if (error.code === error.TIMEOUT) {
-          reject(new Error('Location lookup timed out. Enter a ZIP code or city instead.'))
+          reject(new Error('Location lookup timed out. Enter a postal code, city, or country instead.'))
           return
         }
-        reject(new Error('Location is unavailable right now. Enter a ZIP code or city instead.'))
+        reject(new Error('Location is unavailable right now. Enter a postal code, city, or country instead.'))
       },
       { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 },
     )
@@ -130,27 +139,31 @@ async function geocodeZip(zip: string, signal?: AbortSignal): Promise<GeoPoint> 
     city,
     state,
     zip,
-    label: `${city}, ${state} ${zip}`,
+    country: 'United States',
+    countryCode: 'US',
+    label: `${city}, ${state} ${zip}, United States`,
   }
 }
 
-async function geocodePlace(query: string, signal?: AbortSignal): Promise<GeoPoint> {
+async function geocodePlace(
+  query: string,
+  signal?: AbortSignal,
+  countryCode?: string,
+): Promise<GeoPoint> {
   const url = new URL('https://nominatim.openstreetmap.org/search')
   url.searchParams.set('format', 'jsonv2')
-  url.searchParams.set('q', query)
+  const country = countryCode ? countryName(countryCode) : ''
+  const q =
+    country && !query.toLowerCase().includes(country.toLowerCase()) ? `${query}, ${country}` : query
+  url.searchParams.set('q', q)
   url.searchParams.set('limit', '1')
   url.searchParams.set('addressdetails', '1')
-  url.searchParams.set('countrycodes', 'us')
+  if (countryCode) url.searchParams.set('countrycodes', countryCode.toLowerCase())
 
-  let results = await fetchJson<NominatimPlace[]>(url, signal)
-  if (!results.length) {
-    url.searchParams.delete('countrycodes')
-    results = await fetchJson<NominatimPlace[]>(url, signal)
-  }
-
+  const results = await fetchJson<NominatimPlace[]>(url, signal)
   const match = results[0]
   if (!match) {
-    throw new Error('That place could not be found. Try a ZIP code or City, State.')
+    throw new Error('That place could not be found. Try a postal code, city, or country.')
   }
 
   const lat = Number(match.lat)
@@ -159,17 +172,23 @@ async function geocodePlace(query: string, signal?: AbortSignal): Promise<GeoPoi
     throw new Error('That place could not be mapped.')
   }
 
-  const city = cityFromAddress(match.address) || match.name
-  const state = match.address?.state
-  const zip = match.address?.postcode
-  return {
-    lat,
-    lon,
-    city,
-    state,
-    zip,
-    label: [city, state].filter(Boolean).join(', ') || match.display_name || query,
-  }
+  return pointFromNominatim(lat, lon, match, query)
+}
+
+function pointFromNominatim(
+  lat: number,
+  lon: number,
+  place: NominatimPlace,
+  fallback: string,
+): GeoPoint {
+  const city = cityFromAddress(place.address) || place.name
+  const state = place.address?.state
+  const zip = place.address?.postcode
+  const code = place.address?.country_code?.toUpperCase()
+  const country = place.address?.country || (code ? countryName(code) : undefined)
+  const label =
+    [city, state, country].filter(Boolean).join(', ') || place.display_name || fallback
+  return { lat, lon, label, city, state, zip, country, countryCode: code }
 }
 
 async function fetchJson<T>(url: URL, signal?: AbortSignal): Promise<T> {
@@ -221,6 +240,8 @@ interface NominatimAddress {
   municipality?: string
   state?: string
   postcode?: string
+  country?: string
+  country_code?: string
 }
 
 interface NominatimPlace {

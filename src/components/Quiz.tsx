@@ -4,6 +4,7 @@ import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+import { ProductVisual } from './ProductVisual'
 
 const steps = ['Skin type', 'Primary concern', 'Routine'] as const
 
@@ -28,7 +29,9 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
             <p className="step-kicker">
               Step {step.order} · {step.name}
             </p>
+            <ProductVisual item={step.product} compact />
             <h4>{step.product.name}</h4>
+            {step.product.size && <p className="product-size">{step.product.size}</p>}
             <p className="eyebrow">{step.product.brand}</p>
             <p>{step.instruction}</p>
             <p className="muted">
