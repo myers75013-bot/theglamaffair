@@ -25,7 +25,6 @@ export interface NearbySearchResult {
 
 const OVERPASS_ENDPOINTS = [
   'https://overpass.private.coffee/api/interpreter',
-  'https://maps.vk.com/osm/tools/overpass/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
 ]
 
@@ -56,8 +55,9 @@ export function safeWebsite(value?: string): string | undefined {
   const candidate = value.trim()
   if (!candidate) return undefined
   try {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(candidate) && !/^https:/i.test(candidate)) return undefined
     const url = new URL(candidate.includes('://') ? candidate : `https://${candidate}`)
-    if (url.protocol === 'https:' || url.protocol === 'http:') return url.toString()
+    if (url.protocol === 'https:') return url.toString()
   } catch {
     return undefined
   }

@@ -207,6 +207,10 @@ export function Quiz() {
               Retake the quiz
             </button>
           </div>
+          <p className="inline-disclosure">
+            FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you buy through
+            the recommendation links below, at no extra cost to you.
+          </p>
           <div className="regimen-grid">
             <StepList title="Morning" steps={plan.am} />
             <StepList title="Evening" steps={plan.pm} />

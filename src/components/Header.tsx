@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { Monogram } from './Monogram'
 
 const links = [
-  { href: '#regimen', label: 'Regimen Finder' },
-  { href: '#shop', label: 'Curated Shop' },
-  { href: '#treatments', label: 'Aesthetic Treatments' },
-  { href: '#guides', label: 'Editorial Guides' },
-  { href: '#partner', label: 'Partner With Us' },
+  { href: '/#regimen', label: 'Regimen Finder' },
+  { href: '/#shop', label: 'Curated Shop' },
+  { href: '/#treatments', label: 'Aesthetic Treatments' },
+  { href: '/#guides', label: 'Editorial Guides' },
+  { href: '/#partner', label: 'Partner With Us' },
 ]
 
 export function Header() {
@@ -15,7 +15,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand-lockup" href="#top" onClick={() => setOpen(false)}>
+        <a className="brand-lockup" href="/#top" onClick={() => setOpen(false)}>
           <Monogram className="brand-mark" />
           <span className="brand-text">
             <span className="brand-name">The Glam Affair</span>

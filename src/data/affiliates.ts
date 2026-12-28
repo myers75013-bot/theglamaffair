@@ -903,16 +903,21 @@ export function getItem(id: string): CatalogItem {
   return item
 }
 
-/** Prefer a pasted affiliate URL; otherwise use the official page. https only. */
-export function outboundUrl(item: CatalogItem): string {
-  const candidate = item.affiliateUrl.trim() || item.officialUrl
+function asHttpsUrl(value: string): string | undefined {
+  const candidate = value.trim()
+  if (!candidate) return undefined
   try {
     const url = new URL(candidate)
     if (url.protocol === 'https:') return url.toString()
   } catch {
-    // Fall through to the official URL.
+    return undefined
   }
-  return item.officialUrl
+  return undefined
+}
+
+/** Prefer a pasted affiliate URL; otherwise use the official page. https only. */
+export function outboundUrl(item: CatalogItem): string {
+  return asHttpsUrl(item.affiliateUrl) ?? asHttpsUrl(item.officialUrl) ?? 'https://theglamaffair.com/'
 }
 
 export function categoryLabel(category: Category): string {

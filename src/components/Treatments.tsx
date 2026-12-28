@@ -38,6 +38,11 @@ export function Treatments() {
         ))}
       </div>
 
+      <p className="inline-disclosure">
+        FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you book or buy
+        through the treatment and aftercare links below, at no extra cost to you.
+      </p>
+
       <div className="treatment-layout">
         <figure className="treatment-figure">
           <img

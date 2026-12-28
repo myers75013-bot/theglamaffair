@@ -1,14 +1,41 @@
+import { useEffect, useState } from 'react'
 import { Footer } from './components/Footer'
 import { Guides } from './components/Guides'
 import { Header } from './components/Header'
+import { LegalPage } from './components/LegalPage'
 import { Monogram } from './components/Monogram'
 import { Partner } from './components/Partner'
 import { Quiz } from './components/Quiz'
 import { Shop } from './components/Shop'
 import { Treatments } from './components/Treatments'
 import { FindNearbyProvider } from './context/FindNearbyContext'
+import { readLegalView, type LegalView } from './lib/legalRoute'
 
 export default function App() {
+  const [legalView, setLegalView] = useState<LegalView | null>(() =>
+    typeof window === 'undefined' ? null : readLegalView(),
+  )
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readLegalView()
+      setLegalView(next)
+      document.title = next === 'privacy'
+        ? 'Privacy Policy · The Glam Affair Luxury'
+        : next === 'terms'
+          ? 'Terms of Service · The Glam Affair Luxury'
+          : 'The Glam Affair Luxury'
+      if (next) window.scrollTo(0, 0)
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    window.addEventListener('popstate', sync)
+    return () => {
+      window.removeEventListener('hashchange', sync)
+      window.removeEventListener('popstate', sync)
+    }
+  }, [])
+
   return (
     <FindNearbyProvider>
       <a className="skip-link" href="#main">
@@ -16,6 +43,10 @@ export default function App() {
       </a>
       <Header />
       <main id="main">
+        {legalView ? (
+          <LegalPage view={legalView} />
+        ) : (
+          <>
         <section className="hero" id="top">
           <div className="hero-copy">
             <Monogram className="hero-mark" title="The Glam Affair GA monogram" />
@@ -52,6 +83,8 @@ export default function App() {
         <Treatments />
         <Guides />
         <Partner />
+          </>
+        )}
       </main>
       <Footer />
     </FindNearbyProvider>

@@ -15,6 +15,7 @@ import {
   type NearbyProvider,
   type SearchRadius,
 } from '../lib/nearby'
+import { legalHref } from '../lib/legalRoute'
 import { NearbyMap } from './NearbyMap'
 
 const STORAGE_KEY = 'glam-nearby-place'
@@ -204,6 +205,15 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
 
         <p className="nearby-status" aria-live="polite">
           {message || 'Share a location or enter a ZIP code to see clinics and studios on the map.'}
+        </p>
+        <p className="nearby-privacy">
+          Location and ZIP lookups use third-party map and directory services and are saved only in
+          the current browser session (<code>sessionStorage</code>). See the{' '}
+          <a href={legalHref('privacy')} onClick={onClose}>Privacy Policy</a>.
+        </p>
+        <p className="nearby-privacy">
+          FTC affiliate disclosure: shop and booking links may earn The Glam Affair Luxury a
+          commission, at no extra cost to you.
         </p>
 
         <div className="nearby-body">

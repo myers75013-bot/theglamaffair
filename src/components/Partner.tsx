@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact'
 
 interface PartnerForm {
   clinic: string
@@ -20,6 +21,7 @@ export function Partner() {
   const [form, setForm] = useState<PartnerForm>(empty)
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [mailtoHref, setMailtoHref] = useState(CONTACT_MAILTO)
 
   function update(field: keyof PartnerForm, value: string) {
     setForm((current) => ({ ...current, [field]: value }))
@@ -33,7 +35,18 @@ export function Partner() {
       return
     }
     setError('')
+    const subject = `Featured placement inquiry: ${form.clinic.trim()}`
+    const body = [
+      `Clinic: ${form.clinic.trim()}`,
+      `Contact: ${form.contact.trim()}`,
+      `Email: ${form.email.trim()}`,
+      `City: ${form.city.trim()}`,
+      `Treatments: ${form.treatments.trim()}`,
+    ].join('\n')
+    const href = `${CONTACT_MAILTO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setMailtoHref(href)
     setSubmitted(true)
+    window.location.href = href
   }
 
   return (
@@ -50,22 +63,28 @@ export function Partner() {
 
         {submitted ? (
           <div className="confirm-card" role="status">
-            <p className="eyebrow">Inquiry received</p>
-            <h3>Thank you, {form.contact.trim()}.</h3>
+            <p className="eyebrow">Email app</p>
+            <h3>Send the inquiry from your email.</h3>
             <p>
-              {form.clinic.trim()} in {form.city.trim()} is noted for featured placement review. This
-              confirmation stays on this page. A clinic inbox is not connected yet, so the details
-              are not emailed from the site.
+              Clicking opens your email app so you can send this note directly to{' '}
+              <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. This site does not deliver the form to a
+              server inbox.
+            </p>
+            <p>
+              <a className="btn btn-gold" href={mailtoHref}>
+                Open email app
+              </a>
             </p>
             <button
               className="btn btn-ghost"
               type="button"
               onClick={() => {
                 setForm(empty)
+                setMailtoHref(CONTACT_MAILTO)
                 setSubmitted(false)
               }}
             >
-              Submit another inquiry
+              Write another inquiry
             </button>
           </div>
         ) : (
@@ -100,8 +119,13 @@ export function Partner() {
                 {error}
               </p>
             )}
+            <p className="partner-note">
+              Submitting opens your email app with this inquiry addressed to{' '}
+              <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. Nothing is sent to a server inbox from
+              this page.
+            </p>
             <button className="btn btn-gold" type="submit">
-              Request featured placement
+              Open email to send inquiry
             </button>
           </form>
         )}

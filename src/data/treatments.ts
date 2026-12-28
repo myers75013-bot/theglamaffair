@@ -200,13 +200,18 @@ export const treatments: TreatmentSpotlight[] = [
   },
 ]
 
-export function treatmentUrl(treatment: TreatmentSpotlight): string {
-  const candidate = treatment.affiliateUrl.trim() || treatment.officialUrl
+function asHttpsUrl(value: string): string | undefined {
+  const candidate = value.trim()
+  if (!candidate) return undefined
   try {
     const url = new URL(candidate)
     if (url.protocol === 'https:') return url.toString()
   } catch {
-    // Fall through.
+    return undefined
   }
-  return treatment.officialUrl
+  return undefined
+}
+
+export function treatmentUrl(treatment: TreatmentSpotlight): string {
+  return asHttpsUrl(treatment.affiliateUrl) ?? asHttpsUrl(treatment.officialUrl) ?? 'https://theglamaffair.com/'
 }

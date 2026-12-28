@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact'
+import { legalHref } from '../lib/legalRoute'
 import { Monogram } from './Monogram'
 
 export function Footer() {
@@ -15,6 +17,11 @@ export function Footer() {
           <p className="script-line">Never Settle for Ordinary.</p>
         </div>
       </div>
+      <nav className="footer-links" aria-label="Legal and contact">
+        <a href={legalHref('privacy')}>Privacy Policy</a>
+        <a href={legalHref('terms')}>Terms of Service</a>
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
+      </nav>
       <p className="disclosure">
         FTC affiliate disclosure: The Glam Affair Luxury is an editorial affiliate site. We may earn a
         commission when you buy through links to Obagi Medical, Le Mieux, Alastin Skincare, EltaMD,

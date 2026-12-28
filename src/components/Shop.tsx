@@ -102,6 +102,11 @@ export function Shop() {
         {items.length} {items.length === 1 ? 'selection' : 'selections'}
       </p>
 
+      <p className="inline-disclosure">
+        FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you purchase through
+        links on this page, at no extra cost to you. Buttons open the brand or clinic page.
+      </p>
+
       {items.length === 0 ? (
         <p className="empty-state">No pieces match both filters. Choose another category or concern.</p>
       ) : groupedTreatments ? (
@@ -133,11 +138,6 @@ export function Shop() {
           ))}
         </div>
       )}
-
-      <p className="inline-disclosure">
-        Affiliate disclosure: The Glam Affair Luxury may earn a commission if you purchase through
-        links on this page, at no extra cost to you. Buttons open the brand or clinic page.
-      </p>
     </section>
   )
 }
