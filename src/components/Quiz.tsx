@@ -1,0 +1,195 @@
+import { useMemo, useState } from 'react'
+import { CONCERNS, SKIN_TYPES, outboundUrl, type Concern, type SkinType } from '../data/affiliates'
+import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
+
+const steps = ['Skin type', 'Primary concern', 'Routine'] as const
+
+function StepList({ title, steps: regimenSteps }: { title: string; steps: RegimenStep[] }) {
+  return (
+    <div className="regimen-column">
+      <h3>{title}</h3>
+      <ol>
+        {regimenSteps.map((step) => (
+          <li key={`${title}-${step.order}`}>
+            <p className="step-kicker">
+              Step {step.order} · {step.name}
+            </p>
+            <h4>{step.product.name}</h4>
+            <p className="eyebrow">{step.product.brand}</p>
+            <p>{step.instruction}</p>
+            <p className="muted">
+              <strong>Actives:</strong> {step.product.actives.join(', ')}
+            </p>
+            <p>{step.why}</p>
+            <a
+              className="btn btn-gold"
+              href={outboundUrl(step.product)}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              Shop Now
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+export function Quiz() {
+  const [step, setStep] = useState(0)
+  const [skinType, setSkinType] = useState<SkinType | null>(null)
+  const [concern, setConcern] = useState<Concern | null>(null)
+  const [routine, setRoutine] = useState<RoutineLength | null>(null)
+  const [complete, setComplete] = useState(false)
+
+  const plan = useMemo(() => {
+    if (!complete || !skinType || !concern || !routine) return null
+    const answers: QuizAnswers = { skinType, concern, routine }
+    return buildRegimen(answers)
+  }, [complete, skinType, concern, routine])
+
+  function reset() {
+    setStep(0)
+    setSkinType(null)
+    setConcern(null)
+    setRoutine(null)
+    setComplete(false)
+  }
+
+  const canContinue =
+    (step === 0 && skinType) || (step === 1 && concern) || (step === 2 && routine)
+
+  return (
+    <section className="section section-cream" id="regimen">
+      <div className="section-heading">
+        <p className="eyebrow">Interactive finder</p>
+        <h2>Skin Regimen Finder</h2>
+        <p>
+          Three questions. A tailored morning and evening order, with the actives and the reason each
+          product belongs on your profile.
+        </p>
+      </div>
+
+      {!plan ? (
+        <div className="quiz-panel">
+          <ol className="quiz-progress" aria-label="Quiz progress">
+            {steps.map((label, index) => (
+              <li key={label} className={index === step ? 'is-current' : index < step ? 'is-done' : ''}>
+                <span>{index + 1}</span>
+                {label}
+              </li>
+            ))}
+          </ol>
+
+          {step === 0 && (
+            <fieldset>
+              <legend>What is your skin type?</legend>
+              <div className="choice-grid">
+                {SKIN_TYPES.map((option) => (
+                  <label key={option.id} className={skinType === option.id ? 'choice is-selected' : 'choice'}>
+                    <input
+                      type="radio"
+                      name="skinType"
+                      value={option.id}
+                      checked={skinType === option.id}
+                      onChange={() => setSkinType(option.id)}
+                    />
+                    <strong>{option.label}</strong>
+                    <span>{option.detail}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {step === 1 && (
+            <fieldset>
+              <legend>What is your primary skin concern?</legend>
+              <div className="choice-grid">
+                {CONCERNS.filter((option) => option.id !== 'all').map((option) => (
+                  <label
+                    key={option.id}
+                    className={concern === option.id ? 'choice is-selected' : 'choice'}
+                  >
+                    <input
+                      type="radio"
+                      name="concern"
+                      value={option.id}
+                      checked={concern === option.id}
+                      onChange={() => setConcern(option.id as Concern)}
+                    />
+                    <strong>{option.label}</strong>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {step === 2 && (
+            <fieldset>
+              <legend>Which routine do you prefer?</legend>
+              <div className="choice-grid choice-grid-2">
+                <label className={routine === 'essential' ? 'choice is-selected' : 'choice'}>
+                  <input
+                    type="radio"
+                    name="routine"
+                    checked={routine === 'essential'}
+                    onChange={() => setRoutine('essential')}
+                  />
+                  <strong>Essential 3-Step</strong>
+                  <span>Cleanse, treat, and protect or moisturize. A polished daily minimum.</span>
+                </label>
+                <label className={routine === 'complete' ? 'choice is-selected' : 'choice'}>
+                  <input
+                    type="radio"
+                    name="routine"
+                    checked={routine === 'complete'}
+                    onChange={() => setRoutine('complete')}
+                  />
+                  <strong>Complete 5-Step Luxury</strong>
+                  <span>A fuller morning and evening order with antioxidant, corrector, and recovery steps.</span>
+                </label>
+              </div>
+            </fieldset>
+          )}
+
+          <div className="quiz-actions">
+            <button className="btn btn-ghost" type="button" onClick={() => setStep((value) => Math.max(0, value - 1))} disabled={step === 0}>
+              Back
+            </button>
+            {step < 2 ? (
+              <button className="btn btn-gold" type="button" disabled={!canContinue} onClick={() => setStep((value) => value + 1)}>
+                Continue
+              </button>
+            ) : (
+              <button className="btn btn-gold" type="button" disabled={!canContinue} onClick={() => setComplete(true)}>
+                Reveal my regimen
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="regimen-result">
+          <div className="result-intro">
+            <p className="eyebrow">Your edit</p>
+            <h3>{plan.title}</h3>
+            <p>{plan.summary}</p>
+            <ul className="note-list">
+              {plan.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+            <button className="btn btn-ghost" type="button" onClick={reset}>
+              Retake the quiz
+            </button>
+          </div>
+          <div className="regimen-grid">
+            <StepList title="Morning" steps={plan.am} />
+            <StepList title="Evening" steps={plan.pm} />
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}

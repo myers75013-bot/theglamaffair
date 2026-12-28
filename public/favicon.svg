@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Glam Affair Luxury">
+  <rect width="64" height="64" rx="6" fill="#0c0b0a"/>
+  <path d="M36 18c-2-5-7-8-13-8C14 10 8 17 8 28s6 18 15 18c6 0 11-3 13-8" fill="none" stroke="#d4b475" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M24 29h14v8" fill="none" stroke="#d4b475" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 52 42 12l14 40" fill="none" stroke="#c9a96e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 36h16" fill="none" stroke="#c9a96e" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,31 @@
+import { Monogram } from './Monogram'
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-brand">
+        <Monogram className="brand-mark" />
+        <div>
+          <p className="brand-name">The Glam Affair</p>
+          <p className="brand-sub">
+            <span className="hairline" aria-hidden="true" />
+            Luxury Aesthetics
+            <span className="hairline" aria-hidden="true" />
+          </p>
+          <p className="script-line">Never Settle for Ordinary.</p>
+        </div>
+      </div>
+      <p className="disclosure">
+        FTC affiliate disclosure: The Glam Affair Luxury is an editorial affiliate site. We may earn a
+        commission when you buy through links to Obagi Medical, Le Mieux, Alastin Skincare, EltaMD,
+        Revision Skincare, SkinCeuticals, LaserAway, Advanced Dermatology, OVME, or other partners, at
+        no additional cost to you.
+        Recommendations are based on published product information and skin-profile matching. They are
+        not medical advice, a diagnosis, or a substitute for care from a licensed clinician. Prices
+        shown are typical retail figures and may change. Always read the product label and follow your
+        provider’s instructions, especially after an aesthetic treatment.
+      </p>
+      <p className="fine-print">© 2026 The Glam Affair Luxury. All rights reserved.</p>
+    </footer>
+  )
+}
