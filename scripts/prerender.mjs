@@ -99,6 +99,13 @@ function pageHtml(route, body) {
     }
   }
 
+  const avantLinkVerification =
+    route.path === '/'
+      ? `
+    <!-- TEMPORARY: AvantLink verification, remove after verified -->
+    <script type="text/javascript" src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=754be33d44dfa56805db581df2b83f08eb8be30d"></script>`
+      : ''
+
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -123,7 +130,7 @@ function pageHtml(route, body) {
     <meta name="twitter:description" content="${escapeHtml(route.description)}" />
     <meta name="twitter:image" content="https://theglamaffair.com/og.jpg" />
     ${blocks.map(jsonLdScript).join('\n    ')}
-    ${assetTags.join('\n    ')}
+    ${assetTags.join('\n    ')}${avantLinkVerification}
   </head>
   <body>
     <div id="root">${body}</div>
