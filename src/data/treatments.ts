@@ -25,7 +25,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Controlled exfoliation for dullness, congestion, and uneven tone. Depth is chosen with a clinician. LaserAway does not list a standalone peel; their Hydrafacial includes a gentle peel step, and the link below opens their clinical guide to chemical peels.',
     downtime: 'Redness for a day to a week, depending on depth',
-    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical'],
+    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
     officialUrl: 'https://www.laseraway.com/articles/skinpen/skinpen-vs-chemical-peels-which-is-better-for-texture-and-glow/',
     affiliateUrl: '',
     ctaLabel: 'Read the peel guide',
@@ -37,7 +37,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'A Hydrafacial-style treatment that cleanses, loosens debris, and floods the skin with hydration. A polished option when downtime needs to stay short.',
     downtime: 'Usually little to none',
-    productIds: ['lemieux-iso-cell', 'lemieux-tgf', 'alastin-moisturizer', 'eltamd-uv-clear'],
+    productIds: ['lemieux-iso-cell', 'lemieux-tgf', 'alastin-moisturizer', 'eltamd-uv-clear', 'lemieux-o2-calming'],
     officialUrl: 'https://www.laseraway.com/services/hydrafacial/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -49,7 +49,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Microneedling paired with radiofrequency for texture, firmness, and the look of acne scars. The home routine afterward stays quiet and reparative.',
     downtime: 'Pinkness and tightness for several days',
-    productIds: ['alastin-nectar', 'lemieux-iso-cell', 'alastin-moisturizer', 'eltamd-uv-physical'],
+    productIds: ['alastin-nectar', 'lemieux-iso-cell', 'alastin-moisturizer', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
     officialUrl: 'https://www.laseraway.com/services/rf-microneedling/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -61,7 +61,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Fractional and glow-focused laser facials for tone, pores, and early photoaging. Results depend on a disciplined sunscreen habit while skin renews.',
     downtime: 'Warmth and a sandpaper texture for a few days',
-    productIds: ['skinceuticals-gentle-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical'],
+    productIds: ['skinceuticals-gentle-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
     officialUrl: 'https://www.laseraway.com/services/clear-brilliant/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -73,7 +73,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Intense pulsed light for sun spots, redness, and uneven tone. A clinician confirms candidacy, because IPL is not right for every skin tone or tan.',
     downtime: 'Warmth and darkened spots for several days, then flaking as pigment lifts',
-    productIds: ['alastin-ultra-calm-cleanser', 'lemieux-iso-cell', 'alastin-moisturizer', 'eltamd-uv-physical'],
+    productIds: ['alastin-ultra-calm-cleanser', 'lemieux-iso-cell', 'alastin-moisturizer', 'eltamd-uv-physical', 'lemieux-o2-calming'],
     officialUrl: 'https://www.laseraway.com/services/photo-facials/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -109,7 +109,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Microneedling paired with platelet-rich plasma for collagen support, texture, and fine lines. LaserAway does not publish a PRP service page, so this link opens Advanced Dermatology’s microneedling and plasma therapy page.',
     downtime: 'Pinkness, tightness, and pinpoint marks for several days',
-    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical'],
+    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
     officialUrl: 'https://www.advancedderm.com/services/cosmetic-dermatology/skin-rejuvenation/microneedling-plasma-therapy',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -169,7 +169,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Hyaluronic acid filler for volume, folds, and facial contour. LaserAway uses different Juvéderm formulations for lips, smile lines, and cheeks.',
     downtime: 'Swelling or bruising for several days',
-    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical'],
+    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical', 'lemieux-o2-calming'],
     officialUrl: 'https://www.laseraway.com/services/juvederm/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -181,7 +181,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Lip filler for shape and volume. Swelling is expected for a few days, and richer actives wait until your clinician clears them.',
     downtime: 'Swelling for several days',
-    productIds: ['alastin-ultra-calm-cleanser', 'lemieux-iso-cell', 'eltamd-uv-physical'],
+    productIds: ['alastin-ultra-calm-cleanser', 'lemieux-iso-cell', 'eltamd-uv-physical', 'lemieux-o2-calming'],
     officialUrl: 'https://www.laseraway.com/services/lip-injections/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -193,7 +193,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Cheek filler for lift, contour, and midface volume. LaserAway’s cheek page describes hyaluronic acid filler, including Juvéderm Voluma XC.',
     downtime: 'Tenderness and swelling for several days',
-    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical'],
+    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical', 'lemieux-o2-calming'],
     officialUrl: 'https://www.laseraway.com/services/juvederm/cheek-filler/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -229,7 +229,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "InMode’s fractional radiofrequency microneedling treatment for the face and body, used to improve the appearance of skin texture and firmness. A specific device within the broader RF microneedling category.",
     downtime: "Redness and swelling for several days; varies by treatment depth",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna"],
     officialUrl: "https://www.inmodemd.com/technologies/morpheus8-burst/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -241,7 +241,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "An injectable poly-L-lactic acid treatment from Galderma that gradually stimulates the body’s own collagen to soften facial wrinkles and contour deficiencies.",
     downtime: "Temporary swelling, tenderness, redness, or bruising at injection sites",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-moisturizer", "eltamd-uv-clear"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-moisturizer", "eltamd-uv-clear", "lemieux-o2-calming"],
     officialUrl: "https://www.galderma.com/galderma-US/sculptra",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -253,7 +253,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "An aesthetic injectable from Merz Aesthetics used for moderate to severe facial wrinkles and folds, with additional uses for the hands and décolleté depending on local approval.",
     downtime: "Temporary bruising, redness, swelling, or tenderness",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-moisturizer", "eltamd-uv-clear"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-moisturizer", "eltamd-uv-clear", "lemieux-o2-calming"],
     officialUrl: "https://radiesse.com/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -265,7 +265,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "An injectable hyaluronic acid treatment from IBSA Derma designed to improve skin hydration and address the appearance of skin laxity.",
     downtime: "Temporary small bumps, redness, or bruising at injection sites",
-    productIds: ["lemieux-iso-cell", "alastin-moisturizer", "eltamd-uv-clear"],
+    productIds: ["lemieux-iso-cell", "alastin-moisturizer", "eltamd-uv-clear", "lemieux-o2-calming"],
     officialUrl: "https://ibsaderma.com/products/profhilo/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -277,7 +277,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "A polynucleotide skin-booster injection from South Korea’s PharmaResearch, used to improve the appearance of skin texture and quality. Availability and regulatory approval vary by country.",
     downtime: "Temporary injection marks, redness, swelling, or bruising",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-moisturizer", "eltamd-uv-clear"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-moisturizer", "eltamd-uv-clear", "lemieux-o2-calming"],
     officialUrl: "https://rejuran.co.kr/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -289,7 +289,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "Candela’s picosecond laser for pigmentation, acne scars, wrinkles, and tattoo removal.",
     downtime: "Usually low; temporary redness or swelling can occur",
-    productIds: ["skinceuticals-gentle-cleanser", "alastin-nectar", "skinceuticals-tnxa", "eltamd-uv-physical"],
+    productIds: ["skinceuticals-gentle-cleanser", "alastin-nectar", "skinceuticals-tnxa", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna"],
     officialUrl: "https://candelamedical.com/products/picoway/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -301,7 +301,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "Sciton’s BroadBand Light treatment for uneven pigmentation, visible redness, and other signs of sun exposure. A specific device related to the broader IPL photofacial category.",
     downtime: "Usually minimal; temporary redness or darkening of treated spots",
-    productIds: ["skinceuticals-gentle-cleanser", "skinceuticals-ce-ferulic", "alastin-moisturizer", "eltamd-uv-clear"],
+    productIds: ["skinceuticals-gentle-cleanser", "skinceuticals-ce-ferulic", "alastin-moisturizer", "eltamd-uv-clear", "lemieux-o2-calming"],
     officialUrl: "https://sciton.com/bbl-heroic/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -313,7 +313,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "Sciton’s non-ablative fractional laser for early signs of sun damage, uneven tone, and skin aging.",
     downtime: "Usually minimal; temporary redness and a rough texture for a few days",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna"],
     officialUrl: "https://sciton.com/moxi/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
