@@ -47,7 +47,7 @@ function gentleSkin(answers: QuizAnswers): boolean {
 function cleanserId(answers: QuizAnswers): string {
   if (answers.concern === 'recovery' || answers.skinType === 'sensitive') return 'alastin-ultra-calm-cleanser'
   if (answers.concern === 'acne' || answers.skinType === 'oily') return 'obagi-clenziderm-cleanser'
-  if (answers.skinType === 'dry') return 'revision-gentle-lotion'
+  if (answers.skinType === 'dry') return 'image-vital-c-cleanser'
   if (answers.concern === 'barrier') return 'skinceuticals-gentle-cleanser'
   return 'obagi-gentle-cleanser'
 }
@@ -57,8 +57,10 @@ function gentlePeptideId(answers: QuizAnswers): string {
 }
 
 function antioxidantId(answers: QuizAnswers): string {
+  if (answers.concern === 'barrier') return 'image-ormedic-serum'
   if (gentleSkin(answers)) return gentlePeptideId(answers)
   if (answers.skinType === 'oily' || answers.skinType === 'combination') return 'obagi-professional-c'
+  if (answers.concern === 'pigment' || answers.skinType === 'dry') return 'image-vital-c-serum'
   return 'skinceuticals-ce-ferulic'
 }
 
@@ -69,13 +71,19 @@ function correctorId(answers: QuizAnswers): string {
   if (answers.concern === 'barrier') return gentlePeptideId(answers)
   if (answers.skinType === 'sensitive') return 'alastin-restorative'
   if (answers.concern === 'aging' && answers.skinType === 'dry') return 'lemieux-collagen-peptide'
-  if (answers.concern === 'aging') return 'skinceuticals-ptiox'
+  if (answers.concern === 'aging') return 'image-volulift'
   return 'obagi-elastiderm'
 }
 
 function nightId(answers: QuizAnswers): string {
   if (answers.concern === 'recovery' || answers.skinType === 'sensitive') return 'alastin-nectar'
   if (answers.concern === 'barrier') return 'alastin-restorative'
+  if (
+    answers.concern === 'aging' &&
+    (answers.skinType === 'oily' || answers.skinType === 'combination')
+  ) {
+    return 'image-ageless-retinol-03'
+  }
   if (answers.routine === 'essential' && answers.concern === 'aging') return 'skinceuticals-retinol'
   if (
     answers.concern === 'aging' &&
@@ -88,10 +96,11 @@ function nightId(answers: QuizAnswers): string {
 }
 
 function moisturizerId(answers: QuizAnswers): string {
-  if (answers.concern === 'recovery' || answers.skinType === 'sensitive' || answers.concern === 'barrier') {
+  if (answers.concern === 'recovery' || answers.skinType === 'sensitive') {
     return 'skinceuticals-triple-lipid'
   }
-  if (answers.concern === 'aging' && answers.skinType === 'dry') return 'skinceuticals-age-interrupter'
+  if (answers.concern === 'barrier') return 'image-ormedic-creme'
+  if (answers.concern === 'aging' && answers.skinType === 'dry') return 'image-vital-c-creme'
   if (answers.skinType === 'dry') return 'alastin-moisturizer'
   if (answers.concern === 'aging') return 'revision-dej'
   return 'alastin-moisturizer'
@@ -107,6 +116,7 @@ function spfId(answers: QuizAnswers): string {
   if (answers.concern === 'recovery' || answers.skinType === 'sensitive') return 'eltamd-uv-physical'
   if (answers.concern === 'acne' || answers.skinType === 'oily') return 'eltamd-uv-clear'
   if (answers.concern === 'aging') return 'revision-intellishade'
+  if (answers.skinType === 'normal' || answers.skinType === 'dry') return 'image-daily-prevention-spf50'
   return 'eltamd-uv-clear'
 }
 
