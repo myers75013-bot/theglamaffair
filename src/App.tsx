@@ -11,6 +11,7 @@ import { LegalPage } from './components/LegalPage'
 import { NotFound } from './components/NotFound'
 import { Partner } from './components/Partner'
 import { Quiz } from './components/Quiz'
+import { RecoveryCompression } from './components/RecoveryCompression'
 import { Shop } from './components/Shop'
 import { TreatmentCenters } from './components/TreatmentCenters'
 import { Treatments } from './components/Treatments'
@@ -85,6 +86,7 @@ export default function App({ url }: { url?: string }) {
               </p>
             </header>
             <Treatments family={familyForPath(path)} />
+            {path === '/treatments/' && <RecoveryCompression />}
           </>
         )}
         {path === '/treatment-centers/' && (

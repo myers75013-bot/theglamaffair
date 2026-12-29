@@ -28,8 +28,8 @@ export function Footer() {
       </nav>
       <p className="disclosure">
         FTC affiliate disclosure: The Glam Affair Luxury is an editorial affiliate site. We may earn a
-        commission when you buy through links to Obagi Medical, Le Mieux, IMAGE Skincare, Alastin Skincare, EltaMD,
-        Revision Skincare, SkinCeuticals, LaserAway, Advanced Dermatology, OVME, or other brands and clinics, at
+        commission when you buy through links to Obagi Medical, Le Mieux, IMAGE Skincare, mixsoon, ShapewearUSA,
+        Alastin Skincare, EltaMD, Revision Skincare, SkinCeuticals, LaserAway, Advanced Dermatology, OVME, or other brands and clinics, at
         no additional cost to you.
         Recommendations are based on published product information and skin-profile matching. They are
         not medical advice, a diagnosis, or a substitute for care from a licensed clinician. Prices
@@ -38,6 +38,7 @@ export function Footer() {
       </p>
       <p className="trademark-notice">
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®, IMAGE Skincare®,
+        mixsoon, ShapewearUSA, ContourMD, Clearpoint Medical, Caromed, Fajas M & D,
         LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, Juvéderm®, Ultherapy®,
         Sofwave®, Morpheus8®, Sculptra®, Radiesse®, Profhilo®, Rejuran®, PicoWay®, BBL® HEROic, and
         MOXI® are trademarks of their respective owners. The Glam Affair Luxury is an independent

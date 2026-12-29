@@ -605,6 +605,27 @@ legend {
   letter-spacing: 0.04em;
 }
 
+.product-coupon {
+  margin: 0;
+  color: var(--gold-soft);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.section-cream .product-coupon {
+  color: #6b4a1e;
+}
+
+#recovery-compression .section-heading,
+#recovery-compression .recovery-note,
+#recovery-compression .inline-disclosure {
+  max-width: 680px;
+}
+
+.recovery-note {
+  margin: 0 auto 12px;
+}
+
 .directory-filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

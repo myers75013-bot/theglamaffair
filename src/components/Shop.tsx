@@ -44,10 +44,11 @@ export function Shop() {
         <p className="eyebrow">The curated shop</p>
         <h2>Medical-grade and clinical luxury</h2>
         <p>
-          Obagi Medical, Le Mieux, IMAGE Skincare, Alastin, EltaMD, Revision Skincare, SkinCeuticals, LaserAway,
+          Obagi Medical, Le Mieux, IMAGE Skincare, mixsoon, Alastin, EltaMD, Revision Skincare, SkinCeuticals, LaserAway,
           Advanced Dermatology, OVME, and additional aesthetic treatments. Filter by ritual step,
           treatment type, or the concern you want to address. EltaMD UV Clear is a hybrid sunscreen
-          with zinc oxide and octinoxate, not a mineral-only formula.
+          with zinc oxide and octinoxate, not a mineral-only formula. mixsoon cards show coupon
+          JENNIFERMYERS10.
         </p>
       </div>
 

@@ -161,13 +161,15 @@ function TermsCopy() {
         diagnosis, or treatment, and do not create a provider-patient relationship. Individual
         results and suitability vary. Always consult a licensed dermatologist or qualified clinician
         before starting medical-grade actives, and follow your treating provider's instructions
-        before, during, and after any aesthetic procedure. If you experience an adverse reaction,
-        seek medical care promptly.
+        before, during, and after any aesthetic procedure. Compression garments, including facial
+        and neck wraps, should be used as directed by the treating provider. If you experience an
+        adverse reaction, seek medical care promptly.
       </p>
 
       <h2>Trademarks &amp; Non-Affiliation</h2>
       <p>
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®, IMAGE Skincare®,
+        mixsoon, ShapewearUSA, ContourMD, Clearpoint Medical, Caromed, Fajas M & D,
         LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, Juvéderm®, Ultherapy®,
         Sofwave®, Morpheus8®, Sculptra®, Radiesse®, Profhilo®, Rejuran®, PicoWay®, BBL® HEROic, and
         MOXI® are trademarks of their respective owners. The Glam Affair Luxury is an independent

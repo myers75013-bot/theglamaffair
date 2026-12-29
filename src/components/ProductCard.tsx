@@ -23,6 +23,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         <span>{item.priceLabel}</span>
       </p>
       {item.size && <p className="product-size">{item.size}</p>}
+      {item.couponCode && <p className="product-coupon">Coupon {item.couponCode}</p>}
       <p>{item.summary}</p>
       <ul className="active-list">
         {item.actives.map((active) => (

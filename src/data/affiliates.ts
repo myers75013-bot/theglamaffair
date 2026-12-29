@@ -7,8 +7,13 @@
  *    site works today.
  * 2. After approval, paste the tracking URL into `affiliateUrl` for that item.
  *    Use the full https link the network gives you. Do not shorten it here.
- *    Le Mieux products use the approved Shopify discount links with code GLAMAFFAIR.
+ *    Le Mieux products use the approved Shopify discount links with code GLAMAFFAIR
+ *    and the Refersion click ID rfsn=9478151.a0fac8.
  *    IMAGE Skincare products use Awin deep links for advertiser 34655 and publisher 3203737.
+ *    mixsoon products append the UpPromote parameter sca_ref=13045594.qlWUrY2HwOHaeFys
+ *    to the official product URL. Coupon JENNIFERMYERS10.
+ *    ShapewearUSA recovery garments append the GoAffPro parameter ref=mehojrge
+ *    to the official product URL. Coupon JENNIFERMYERS. These garments are not shop products.
  * 3. Keep `officialUrl` filled in. It is the fallback if a tracking link is
  *    removed or mistyped.
  * 4. Prices are typical U.S. retail figures published by the brand at the
@@ -56,8 +61,25 @@ export interface CatalogItem {
    * Leave blank to keep sending visitors to officialUrl.
    */
   affiliateUrl: string
+  /** Shown on the card when the merchant issued a checkout code. */
+  couponCode?: string
   ctaLabel: 'Shop Now' | 'View Treatment'
   kind: CatalogKind
+}
+
+export interface RecoveryGarment {
+  id: string
+  brand: string
+  name: string
+  priceLabel: string
+  size: string
+  image: string
+  imageAlt: string
+  summary: string
+  details: string[]
+  officialUrl: string
+  affiliateUrl: string
+  couponCode: string
 }
 
 export const CATEGORIES: { id: Category | 'all'; label: string }[] = [
@@ -283,7 +305,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Oligopeptide-225", "Hyaluronic acid", "Galactomyces ferment filtrate", "Niacinamide"],
     why: "Hydration and peptide support sit well under richer creams, including on skin that cannot yet take retinol.",
     officialUrl: "https://lemieuxskincare.com/products/tgf-b-booster",
-    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/tgf-b-booster",
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?rfsn=9478151.a0fac8&redirect=/products/tgf-b-booster",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -302,7 +324,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Zinc acetate", "Magnesium", "Potassium", "Amino acids"],
     why: "A calm mist is an easy recovery step after sun, sweat, or an in-office treatment, when richer actives should wait.",
     officialUrl: "https://lemieuxskincare.com/products/iso-cell-recovery-solution",
-    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/iso-cell-recovery-solution",
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?rfsn=9478151.a0fac8&redirect=/products/iso-cell-recovery-solution",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -687,6 +709,126 @@ export const catalog: CatalogItem[] = [
     kind: 'product',
   },
   {
+    id: 'mixsoon-bean-essence',
+    brand: 'mixsoon',
+    name: 'mixsoon Bean Essence 50ml',
+    category: 'serums',
+    concerns: ['barrier', 'aging'],
+    skinTypes: ['dry', 'normal', 'combination', 'sensitive'],
+    priceLabel: '$24.50',
+    size: '50 ml / 1.69 fl oz',
+    image: '/images/products/mixsoon-bean-essence.webp',
+    imageAlt: 'mixsoon Bean Essence 50ml bottle',
+    summary: 'A lightweight fermented essence with soybean, pomegranate, barley, and pear ferments. The brand describes it as a daily texture and hydration step that absorbs without a greasy finish.',
+    actives: ['Lactobacillus/soybean ferment extract', 'Pomegranate ferment extract', 'Barley seed ferment filtrate', 'Pear juice ferment filtrate'],
+    why: 'A simple essence layer for skin that feels dry or rough and wants hydration before moisturizer.',
+    officialUrl: 'https://mixsoon.us/products/mixsoon-bean-essence-50ml',
+    affiliateUrl: 'https://mixsoon.us/products/mixsoon-bean-essence-50ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
+    couponCode: 'JENNIFERMYERS10',
+    ctaLabel: 'Shop Now',
+    kind: 'product',
+  },
+  {
+    id: 'mixsoon-bean-cream',
+    brand: 'mixsoon',
+    name: 'mixsoon Bean Cream 50ml',
+    category: 'moisturizers',
+    concerns: ['barrier'],
+    skinTypes: ['dry', 'normal', 'combination', 'sensitive'],
+    priceLabel: '$24.50',
+    size: '50 ml',
+    image: '/images/products/mixsoon-bean-cream.webp',
+    imageAlt: 'mixsoon Bean Cream 50ml jar',
+    summary: 'A moisturizer with fermented soybean, barley, pomegranate, and pear extracts, plus panthenol. The official ingredient list also includes bergamot fruit oil and lavender oil.',
+    actives: ['Lactobacillus/soybean ferment extract', 'Barley seed ferment filtrate', 'Pomegranate ferment extract', 'Panthenol'],
+    why: 'A cream step after essence when skin wants a richer finish and a softer feel.',
+    officialUrl: 'https://mixsoon.us/products/mixsoon-bean-cream-50ml',
+    affiliateUrl: 'https://mixsoon.us/products/mixsoon-bean-cream-50ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
+    couponCode: 'JENNIFERMYERS10',
+    ctaLabel: 'Shop Now',
+    kind: 'product',
+  },
+  {
+    id: 'mixsoon-soondy-centella',
+    brand: 'mixsoon',
+    name: 'mixsoon Soondy Centella Asiatica Essence 100ml',
+    category: 'serums',
+    concerns: ['barrier', 'recovery'],
+    skinTypes: ['dry', 'sensitive', 'normal', 'combination'],
+    priceLabel: '$25.60',
+    size: '100 ml / 3.38 fl oz',
+    image: '/images/products/mixsoon-soondy-centella.webp',
+    imageAlt: 'mixsoon Soondy Centella Asiatica Essence 100ml bottle',
+    summary: 'A short-formula essence of water, butylene glycol, and Centella Asiatica extract from the brand’s Jeju farm. It is positioned as a calming hydration step for dry or sensitive-feeling skin.',
+    actives: ['Centella Asiatica extract', 'Butylene glycol'],
+    why: 'A light centella layer when the routine should stay simple and focused on comfort.',
+    officialUrl: 'https://mixsoon.us/products/mixsoon-soondy-centella-essence-100ml',
+    affiliateUrl: 'https://mixsoon.us/products/mixsoon-soondy-centella-essence-100ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
+    couponCode: 'JENNIFERMYERS10',
+    ctaLabel: 'Shop Now',
+    kind: 'product',
+  },
+  {
+    id: 'mixsoon-bifida-essence',
+    brand: 'mixsoon',
+    name: 'mixsoon Bifida Ferment Essence 100ml',
+    category: 'serums',
+    concerns: ['barrier', 'recovery'],
+    skinTypes: ['dry', 'sensitive', 'normal', 'combination', 'oily'],
+    priceLabel: '$27.20',
+    size: '100 ml / 3.38 fl oz',
+    image: '/images/products/mixsoon-bifida-essence.webp',
+    imageAlt: 'mixsoon Bifida Ferment Essence 100ml bottle',
+    summary: 'A hydrating essence built around Bifida ferment extract, with butylene glycol and glycerin. The brand describes a lightweight texture for daily moisture.',
+    actives: ['Bifida ferment extract', 'Glycerin', 'Butylene glycol'],
+    why: 'A ferment essence for routines that want barrier-minded hydration without a heavy cream first.',
+    officialUrl: 'https://mixsoon.us/products/mixsoon-bifida-essence-100ml',
+    affiliateUrl: 'https://mixsoon.us/products/mixsoon-bifida-essence-100ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
+    couponCode: 'JENNIFERMYERS10',
+    ctaLabel: 'Shop Now',
+    kind: 'product',
+  },
+  {
+    id: 'mixsoon-premium-bifida-cream',
+    brand: 'mixsoon',
+    name: 'mixsoon Premium Bifida Cream 50ml',
+    category: 'moisturizers',
+    concerns: ['aging', 'barrier'],
+    skinTypes: ['dry', 'normal', 'combination', 'sensitive'],
+    priceLabel: '$58',
+    size: '50 ml / 1.69 fl oz',
+    image: '/images/products/mixsoon-premium-bifida-cream.webp',
+    imageAlt: 'mixsoon Premium Bifida Cream 50ml jar',
+    summary: 'A fragrance-free cream with Bifida ferment extract, ceramide NP, adenosine, sh-Oligopeptide-1, bakuchiol, squalane, macadamia seed oil, and shea butter.',
+    actives: ['Bifida ferment extract', 'Ceramide NP', 'Adenosine', 'sh-Oligopeptide-1', 'Bakuchiol'],
+    why: 'A richer cream for skin that wants ferment and ceramide moisture with a smoother-looking finish.',
+    officialUrl: 'https://mixsoon.us/products/mixsoon-premium-bifida-cream-50ml',
+    affiliateUrl: 'https://mixsoon.us/products/mixsoon-premium-bifida-cream-50ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
+    couponCode: 'JENNIFERMYERS10',
+    ctaLabel: 'Shop Now',
+    kind: 'product',
+  },
+  {
+    id: 'mixsoon-centella-sunscreen',
+    brand: 'mixsoon',
+    name: 'mixsoon Centella Hyal Sunscreen 50ml',
+    category: 'spf',
+    concerns: ['barrier', 'pigment'],
+    skinTypes: ['dry', 'normal', 'combination', 'sensitive', 'oily'],
+    priceLabel: '$25.20',
+    size: '50 ml / 1.69 fl oz',
+    image: '/images/products/mixsoon-centella-sunscreen.webp',
+    imageAlt: 'mixsoon Centella Hyal Sunscreen 50ml tube',
+    summary: 'A broad-spectrum SPF 50 sunscreen. The brand lists homosalate, octocrylene, octisalate, and avobenzone, plus Centella Asiatica extract, panthenol, and sodium acetylated hyaluronate.',
+    actives: ['Homosalate', 'Octocrylene', 'Octisalate', 'Avobenzone', 'Centella Asiatica extract', 'Panthenol'],
+    why: 'A daily SPF finish when the morning routine needs labeled broad-spectrum protection.',
+    officialUrl: 'https://mixsoon.us/products/mixsoon-centella-sunscreen-50ml',
+    affiliateUrl: 'https://mixsoon.us/products/mixsoon-centella-sunscreen-50ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
+    couponCode: 'JENNIFERMYERS10',
+    ctaLabel: 'Shop Now',
+    kind: 'product',
+  },
+  {
     id: 'laseraway-hydrafacial',
     family: 'facials',
     brand: 'LaserAway',
@@ -957,7 +1099,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Palmitoyl tripeptide-5", "Ceramides", "Hyaluronic acids", "Apple stem cells"],
     why: "Dry, mature skin often wants peptide firming with cushion, rather than another drying active.",
     officialUrl: "https://lemieuxskincare.com/products/collagen-peptide-serum",
-    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/collagen-peptide-serum",
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?rfsn=9478151.a0fac8&redirect=/products/collagen-peptide-serum",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -976,7 +1118,7 @@ export const catalog: CatalogItem[] = [
     actives: ["Acetyl hexapeptide-8", "Ginseng extract", "Cupuaçu butter"],
     why: "A lighter-priced eye step makes it easier to keep the orbital area in a daily anti-aging routine.",
     officialUrl: "https://lemieuxskincare.com/products/eye-wrinkle-corrector",
-    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?redirect=/products/eye-wrinkle-corrector",
+    affiliateUrl: "https://lemieuxskincare.com/discount/GLAMAFFAIR?rfsn=9478151.a0fac8&redirect=/products/eye-wrinkle-corrector",
     ctaLabel: 'Shop Now',
     kind: 'product',
   },
@@ -1322,6 +1464,65 @@ export const catalog: CatalogItem[] = [
   },
 ]
 
+export const recoveryGarments: RecoveryGarment[] = [
+  {
+    id: 'shapewear-contourmd-facial-wrap',
+    brand: 'ContourMD',
+    name: 'ContourMD Facial Compression Wrap One Size By Contour - Style 20',
+    priceLabel: '$43.98',
+    size: 'One size, white',
+    image: '/images/products/shapewear-contourmd-facial-wrap.webp',
+    imageAlt: 'ContourMD Facial Compression Wrap Style 20 worn around the face and chin',
+    summary: 'A one-size facial wrap with a cotton lining, perforated elastic, and two stabilizing straps. ShapewearUSA lists it for facial and neck procedures when a provider has recommended compression.',
+    details: ['Cotton lining', 'Two stabilizing straps', 'Perforated elastic band'],
+    officialUrl: 'https://www.shapewearusa.com/products/contourmd-facial-compression-wrap-one-size-by-contour-style-20',
+    affiliateUrl: 'https://www.shapewearusa.com/products/contourmd-facial-compression-wrap-one-size-by-contour-style-20?ref=mehojrge',
+    couponCode: 'JENNIFERMYERS',
+  },
+  {
+    id: 'shapewear-clearpoint-chin-neck',
+    brand: 'Clearpoint Medical',
+    name: 'Clearpoint Medical Chin and Neck Wrap - 702',
+    priceLabel: '$38',
+    size: 'S, M, L, XL, beige',
+    image: '/images/products/shapewear-clearpoint-chin-neck.webp',
+    imageAlt: 'Clearpoint Medical Chin and Neck Wrap 702 in beige',
+    summary: 'A beige chin and neck wrap with an open-ear shape and adjustable hook-and-loop closures at the crown and the back of the neck. Sizes run from S through XL.',
+    details: ['Open-ear design', 'Adjustable hook-and-loop closures', 'Polyamide and elastane blend'],
+    officialUrl: 'https://www.shapewearusa.com/products/clearpoint-medical-chin-and-neck-wrap',
+    affiliateUrl: 'https://www.shapewearusa.com/products/clearpoint-medical-chin-and-neck-wrap?ref=mehojrge',
+    couponCode: 'JENNIFERMYERS',
+  },
+  {
+    id: 'shapewear-caromed-chin-neck',
+    brand: 'Caromed',
+    name: 'Caromed Chin-Neck Garment',
+    priceLabel: '$87',
+    size: 'XS, S, M, L, XL, XXL, champagne',
+    image: '/images/products/shapewear-caromed-chin-neck.webp',
+    imageAlt: 'Caromed Chin-Neck Garment in champagne',
+    summary: 'Style 1-8006, a chin and upper-neck garment with an open-ear design and adjustable closures at the top of the head and the back of the neck.',
+    details: ['Open-ear design', 'Adjustable closures', 'Chin and upper-neck coverage'],
+    officialUrl: 'https://www.shapewearusa.com/products/caromed-chin-neck-garment',
+    affiliateUrl: 'https://www.shapewearusa.com/products/caromed-chin-neck-garment?ref=mehojrge',
+    couponCode: 'JENNIFERMYERS',
+  },
+  {
+    id: 'shapewear-myd-chin-strap',
+    brand: 'Fajas M & D',
+    name: 'Fajas M & D Post Surgical Chin Compression Strap for Women',
+    priceLabel: '$27.40',
+    size: 'S, M, L, XL, beige',
+    image: '/images/products/shapewear-myd-chin-strap.webp',
+    imageAlt: 'Fajas M and D post surgical chin compression strap in beige',
+    summary: 'A beige microfiber chin strap with open ears and an adjustable hook-and-loop closure. The retailer lists coverage for the chin, cheeks, and jaw.',
+    details: ['Medium compression, per the retailer', 'Open-ear design', 'Adjustable hook-and-loop closure'],
+    officialUrl: 'https://www.shapewearusa.com/products/fajas-m-d-post-surgical-chin-compression-strap-for-women',
+    affiliateUrl: 'https://www.shapewearusa.com/products/fajas-m-d-post-surgical-chin-compression-strap-for-women?ref=mehojrge',
+    couponCode: 'JENNIFERMYERS',
+  },
+]
+
 const catalogById = new Map(catalog.map((item) => [item.id, item]))
 
 export function getItem(id: string): CatalogItem {
@@ -1345,7 +1546,7 @@ function asHttpsUrl(value: string): string | undefined {
 }
 
 /** Prefer a pasted affiliate URL; otherwise use the official page. https only. */
-export function productUrl(item: CatalogItem): string {
+export function productUrl(item: Pick<CatalogItem, 'affiliateUrl' | 'officialUrl'>): string {
   return asHttpsUrl(item.affiliateUrl) ?? asHttpsUrl(item.officialUrl) ?? 'https://theglamaffair.com/'
 }
 
