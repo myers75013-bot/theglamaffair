@@ -6,7 +6,9 @@ export function LegalPage({ view }: { view: LegalView }) {
     <article className="legal-page">
       <p className="eyebrow">{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</p>
       <h1>{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</h1>
-      <p className="legal-updated">Last updated December 28, 2026</p>
+      <p className="legal-updated">
+        Last updated {view === 'privacy' ? 'December 28, 2026' : 'December 29, 2026'}
+      </p>
       {view === 'privacy' ? <PrivacyCopy /> : <TermsCopy />}
       <p className="legal-switch">
         {view === 'privacy' ? (
@@ -186,6 +188,14 @@ function TermsCopy() {
         the content of those sites.
       </p>
 
+      <h2>Paid clinic placements</h2>
+      <p>
+        Some clinic listings in the treatment-center directory, Find Nearby, and on treatment pages
+        are paid placements. Those listings are labeled Sponsored/Featured Partner. A paid placement
+        is not an endorsement or a medical recommendation. Confirm services, credentials, and
+        suitability with the clinic before you book.
+      </p>
+
       <h2>Find Nearby</h2>
       <p>
         Find Nearby shows publicly listed places and straight-line distances. Listings can be
@@ -196,9 +206,10 @@ function TermsCopy() {
 
       <h2>Partner form</h2>
       <p>
-        A featured-placement request opens your email app so you can write to{' '}
+        A Featured or Spotlight placement inquiry opens your email app so you can write to{' '}
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. Sending the form on this page does not by
-        itself deliver a message to a server inbox.
+        itself deliver a message to a server inbox, and this site does not take payment for a
+        placement.
       </p>
 
       <h2>Acceptable use</h2>

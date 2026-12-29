@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import type { GeoPoint } from '../lib/geo'
 import type { CuratedNearbyItem } from '../lib/curatedNearby'
 import { formatDistance, type DistanceUnit, type NearbyProvider } from '../lib/nearby'
+import { sponsorTierLabel } from '../lib/sponsors'
 
 interface NearbyMapProps {
   origin: GeoPoint
@@ -115,21 +116,19 @@ export function NearbyMap({ origin, providers, curated, unit, selectedId, onSele
     markersRef.current.clear()
 
     curated.forEach((item) => {
+      const sponsored = item.kind === 'sponsor'
       const marker = L.marker([item.lat, item.lon], {
         icon: curatedIcon(item.kind, selectedIdRef.current === item.id),
-        zIndexOffset: 420,
+        zIndexOffset: sponsored ? 520 : 420,
         title: `${item.name}, ${formatDistance(item.distanceMi, unit)}`,
       })
-      marker.bindPopup(
-        `<strong>${escapeHtml(item.name)}</strong><br>Curated · ${formatDistance(item.distanceMi, unit)}`,
-        {
-          autoPan: true,
-          autoPanPaddingTopLeft: [18, 18],
-          autoPanPaddingBottomRight: [18, 28],
-          maxWidth: 220,
-          offset: [0, -8],
-        },
-      )
+      marker.bindPopup(curatedPopup(item, unit), {
+        autoPan: true,
+        autoPanPaddingTopLeft: [18, 18],
+        autoPanPaddingBottomRight: [18, 28],
+        maxWidth: 240,
+        offset: [0, -8],
+      })
       marker.on('click', () => onSelectRef.current(item.id))
       marker.addTo(map)
       markersRef.current.set(item.id, marker)
@@ -176,7 +175,7 @@ export function NearbyMap({ origin, providers, curated, unit, selectedId, onSele
       const marker = markersRef.current.get(item.id)
       if (!marker) return
       marker.setIcon(curatedIcon(item.kind, selectedId === item.id))
-      marker.setZIndexOffset(selectedId === item.id ? 760 : 420)
+      marker.setZIndexOffset(selectedId === item.id ? 760 : item.kind === 'sponsor' ? 520 : 420)
     })
 
     providers.forEach((provider, index) => {
@@ -319,13 +318,29 @@ function pinIcon(label: number, selected: boolean) {
   })
 }
 
-function curatedIcon(kind: 'center' | 'doctor', selected: boolean) {
+function curatedIcon(kind: CuratedNearbyItem['kind'], selected: boolean) {
+  if (kind === 'sponsor') {
+    return L.divIcon({
+      className: `nearby-pin nearby-pin-sponsored${selected ? ' is-selected' : ''}`,
+      html: '<span><b>★</b></span>',
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+    })
+  }
   return L.divIcon({
     className: `nearby-pin nearby-pin-curated${selected ? ' is-selected' : ''}`,
     html: `<span>${kind === 'center' ? 'C' : 'D'}</span>`,
     iconSize: [32, 32],
     iconAnchor: [16, 16],
   })
+}
+
+function curatedPopup(item: CuratedNearbyItem, unit: DistanceUnit): string {
+  const distance = formatDistance(item.distanceMi, unit)
+  if (item.kind === 'sponsor' && item.tier) {
+    return `<strong>${escapeHtml(item.name)}</strong><br>Sponsored/Featured Partner · ${escapeHtml(sponsorTierLabel(item.tier))}<br>${distance}`
+  }
+  return `<strong>${escapeHtml(item.name)}</strong><br>Curated · ${distance}`
 }
 
 function escapeHtml(value: string): string {

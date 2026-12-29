@@ -19,6 +19,7 @@ import {
 import { curatedNearby, type CuratedNearbyItem } from '../lib/curatedNearby'
 import { directoryRegions, usesMiles } from '../data/regions'
 import { legalHref } from '../lib/legalRoute'
+import { sponsorTierLabel } from '../lib/sponsors'
 import { NearbyMap } from './NearbyMap'
 
 const STORAGE_KEY = 'glam-nearby-place'
@@ -90,9 +91,13 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         setProviders(result.providers)
         setStatus('ready')
         const curatedCount = curatedNearby(nextPlace, nextRadiusMi, target).length
+        const curatedItems = curatedNearby(nextPlace, nextRadiusMi, target)
+        const sponsorCount = curatedItems.filter((item) => item.kind === 'sponsor').length
         setMessage(
           result.providers.length || curatedCount
-            ? `${curatedCount} curated ${curatedCount === 1 ? 'listing' : 'listings'} and ${result.providers.length} mapped ${result.providers.length === 1 ? 'provider' : 'providers'} near ${nextPlace.label}, nearest first.`
+            ? sponsorCount
+              ? `${sponsorCount} paid ${sponsorCount === 1 ? 'placement' : 'placements'} listed first, then ${curatedCount - sponsorCount} curated ${curatedCount - sponsorCount === 1 ? 'listing' : 'listings'} and ${result.providers.length} mapped ${result.providers.length === 1 ? 'provider' : 'providers'} near ${nextPlace.label}.`
+              : `${curatedCount} curated ${curatedCount === 1 ? 'listing' : 'listings'} and ${result.providers.length} mapped ${result.providers.length === 1 ? 'provider' : 'providers'} near ${nextPlace.label}, nearest first.`
             : `No curated or mapped clinics turned up within ${formatDistance(nextRadiusMi, unit)}. Use the Google Maps search or the official locator below.`,
         )
       } catch {
@@ -251,7 +256,8 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         </p>
         <p className="nearby-privacy">
           FTC affiliate disclosure: shop and booking links may earn The Glam Affair Luxury a
-          commission, at no extra cost to you.
+          commission, at no extra cost to you. Some clinic listings are paid placements, labeled
+          Sponsored/Featured Partner, and are not endorsements or medical recommendations.
         </p>
 
         <div className="nearby-body">
@@ -280,25 +286,70 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                   <article
                     key={item.id}
                     data-provider-id={item.id}
-                    className={selectedId === item.id ? 'nearby-card is-selected is-curated' : 'nearby-card is-curated'}
+                    className={
+                      selectedId === item.id
+                        ? `nearby-card is-selected is-curated${item.kind === 'sponsor' ? ' is-sponsored' : ''}`
+                        : `nearby-card is-curated${item.kind === 'sponsor' ? ' is-sponsored' : ''}`
+                    }
                   >
+                    {item.kind === 'sponsor' && item.photo && (
+                      <img
+                        className="sponsor-photo"
+                        src={item.photo}
+                        alt={item.photoAlt || ''}
+                        width={800}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    {item.kind === 'sponsor' && (
+                      <>
+                        <p className="sponsor-label">Sponsored/Featured Partner</p>
+                        {item.tier && <p className="sponsor-badge">{sponsorTierLabel(item.tier)}</p>}
+                      </>
+                    )}
                     <button className="nearby-card-select" type="button" onClick={() => selectProvider(item.id)}>
-                      <span className="nearby-index">{item.kind === 'center' ? 'C' : 'D'}</span>
+                      <span className="nearby-index">
+                        {item.kind === 'sponsor' ? '★' : item.kind === 'center' ? 'C' : 'D'}
+                      </span>
                       <span>
                         <strong>{item.name}</strong>
                         <em>{formatDistance(item.distanceMi, unit)}</em>
                       </span>
                     </button>
                     <p className="nearby-tags">
-                      <span>{item.kind === 'center' ? 'Treatment center' : 'Doctor'}</span>
+                      <span>
+                        {item.kind === 'sponsor'
+                          ? 'Paid placement'
+                          : item.kind === 'center'
+                            ? 'Treatment center'
+                            : 'Doctor'}
+                      </span>
                       <span>{item.detail}</span>
                     </p>
                     <p>{item.note}</p>
                     <div className="nearby-card-actions">
                       {item.phone && telHref(item.phone) && <a href={telHref(item.phone)}>{item.phone}</a>}
-                      <a href={item.href} target="_blank" rel="noopener noreferrer">
-                        {item.kind === 'center' ? 'Center website' : 'Doctor profile'}
-                      </a>
+                      {item.kind === 'sponsor' && item.bookingUrl ? (
+                        <>
+                          <a
+                            className="btn btn-gold"
+                            href={item.bookingUrl}
+                            target="_blank"
+                            rel="sponsored noopener noreferrer"
+                          >
+                            Book now
+                          </a>
+                          <a href={item.href} target="_blank" rel="sponsored noopener noreferrer">
+                            Clinic website
+                          </a>
+                        </>
+                      ) : (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer">
+                          {item.kind === 'center' ? 'Center website' : 'Doctor profile'}
+                        </a>
+                      )}
                     </div>
                   </article>
                 ))}

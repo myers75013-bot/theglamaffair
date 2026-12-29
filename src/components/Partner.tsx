@@ -51,13 +51,43 @@ export function Partner() {
 
   return (
     <section className="section section-cream" id="partner">
+      <div className="section-heading align-left">
+        <p className="eyebrow">Medspa partners</p>
+        <h2>Feature your medspa</h2>
+        <p>
+          Clinics can inquire about a paid Featured or Spotlight placement. Paid listings are labeled
+          as sponsored and are not endorsements or medical recommendations. There is no on-site
+          payment. Write to {CONTACT_EMAIL} to ask about availability.
+        </p>
+      </div>
+
+      <div className="partner-tiers">
+        <article className="partner-tier">
+          <p className="eyebrow">Featured</p>
+          <h3>$149/mo</h3>
+          <ul className="note-list">
+            <li>Priority map pin and top-of-city placement in Find Nearby</li>
+            <li>Top-of-city placement in the treatment-center directory</li>
+            <li>A Featured badge, a clinic photo, and a direct booking link</li>
+          </ul>
+        </article>
+        <article className="partner-tier">
+          <p className="eyebrow">Spotlight</p>
+          <h3>$299/mo</h3>
+          <ul className="note-list">
+            <li>Everything in Featured</li>
+            <li>A mention on the matching treatment hub and treatment pages</li>
+          </ul>
+        </article>
+      </div>
+
       <div className="partner-layout">
         <div className="section-heading align-left">
-          <p className="eyebrow">Medspa partners</p>
-          <h2>Feature your medspa</h2>
+          <p className="eyebrow">Inquiry</p>
+          <h3>Ask about a placement</h3>
           <p>
-            Local clinics can apply for a featured placement beside the treatment edit. Share the
-            practice, the city, and the facial services you offer.
+            Share the practice, the city, and the facial services you offer. The inquiry opens your
+            email app addressed to {CONTACT_EMAIL}.
           </p>
         </div>
 

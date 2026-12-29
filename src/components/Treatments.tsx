@@ -3,6 +3,7 @@ import { TREATMENT_FAMILIES, familyLabel, getItem, productUrl, type TreatmentFam
 import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
+import { FeaturedClinics } from './FeaturedClinics'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily }) {
@@ -47,6 +48,8 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you book or buy
         through the treatment and aftercare links below, at no extra cost to you.
       </p>
+
+      <FeaturedClinics treatmentIds={visible.map((treatment) => treatment.id)} />
 
       <div className="treatment-layout">
         <figure className="treatment-figure">

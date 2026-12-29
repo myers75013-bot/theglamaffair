@@ -8,7 +8,7 @@ export function AboutPage() {
       <MedicalDisclaimer />
       <p className="eyebrow">Editorial standards</p>
       <h1>About The Glam Affair Luxury</h1>
-      <p className="legal-updated">Updated December 28, 2026</p>
+      <p className="legal-updated">Updated December 29, 2026</p>
       <div className="legal-copy">
         <p>
           The Glam Affair Luxury, owned by Jennifer Michelle Myers, is an independent editorial and
@@ -30,6 +30,13 @@ export function AboutPage() {
           supports the name, location, and credential note shown. Credential notes stay within what
           those sources state. A listing is editorial identification, not an endorsement or a
           guarantee of availability.
+        </p>
+        <h2>Paid clinic placements</h2>
+        <p>
+          Some clinic listings are paid placements. A paid listing is labeled Sponsored/Featured
+          Partner, and a Featured or Spotlight badge may also appear. Paid placement can affect
+          order and map display. It is not an endorsement or a medical recommendation, and it does
+          not mean The Glam Affair Luxury has evaluated clinical results.
         </p>
         <h2>How affiliate links work</h2>
         <p>

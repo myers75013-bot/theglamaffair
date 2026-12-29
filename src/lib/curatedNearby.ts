@@ -1,7 +1,9 @@
 import { treatmentCenters, type TreatmentCenter } from '../data/centers'
 import { directoryProviders, type DirectoryProvider } from '../data/providers'
+import type { ClinicSponsor, SponsorTier } from '../data/sponsors'
 import { haversineMiles, type GeoPoint } from './geo'
 import type { FindTarget } from './findTarget'
+import { activeSponsors, httpsUrl, sameCity, sponsorCoversTreatment, sponsorTierLabel } from './sponsors'
 
 const CATALOG_TREATMENT_IDS: Record<string, string> = {
   'laseraway-hydrafacial': 'hydra',
@@ -23,7 +25,7 @@ const CATALOG_TREATMENT_IDS: Record<string, string> = {
 
 export interface CuratedNearbyItem {
   id: string
-  kind: 'center' | 'doctor'
+  kind: 'center' | 'doctor' | 'sponsor'
   name: string
   lat: number
   lon: number
@@ -32,6 +34,12 @@ export interface CuratedNearbyItem {
   note: string
   href: string
   phone?: string
+  sponsored?: boolean
+  tier?: SponsorTier
+  photo?: string
+  photoAlt?: string
+  bookingUrl?: string
+  city?: string
 }
 
 export function spotlightIdForTarget(target: FindTarget): string | undefined {
@@ -56,7 +64,51 @@ export function curatedNearby(
     .map((provider) => toDoctorItem(provider, origin))
     .filter((item) => item.distanceMi <= radiusMi + 0.15)
 
-  return [...centers, ...doctors].sort((a, b) => a.distanceMi - b.distanceMi || a.name.localeCompare(b.name))
+  const sponsors = activeSponsors()
+    .filter((sponsor) => sponsorCoversTreatment(sponsor, treatmentId))
+    .map((sponsor) => toSponsorItem(sponsor, origin))
+    .filter((item): item is CuratedNearbyItem => item !== null && item.distanceMi <= radiusMi + 0.15)
+    .sort((a, b) => compareSponsors(a, b, origin.city))
+
+  const editorial = [...centers, ...doctors].sort(
+    (a, b) => a.distanceMi - b.distanceMi || a.name.localeCompare(b.name),
+  )
+
+  return [...sponsors, ...editorial]
+}
+
+function compareSponsors(a: CuratedNearbyItem, b: CuratedNearbyItem, city: string | undefined): number {
+  const cityRank = (item: CuratedNearbyItem) => (sameCity(item.city, city) ? 0 : 1)
+  const tierRank = (item: CuratedNearbyItem) => (item.tier === 'spotlight' ? 0 : 1)
+  return (
+    cityRank(a) - cityRank(b) ||
+    tierRank(a) - tierRank(b) ||
+    a.distanceMi - b.distanceMi ||
+    a.name.localeCompare(b.name)
+  )
+}
+
+function toSponsorItem(sponsor: ClinicSponsor, origin: GeoPoint): CuratedNearbyItem | null {
+  const website = httpsUrl(sponsor.website)
+  const bookingUrl = httpsUrl(sponsor.bookingUrl)
+  if (!website || !bookingUrl) return null
+  return {
+    id: `sponsor-${sponsor.id}`,
+    kind: 'sponsor',
+    name: sponsor.clinicName,
+    lat: sponsor.lat,
+    lon: sponsor.lng,
+    distanceMi: haversineMiles(origin, { lat: sponsor.lat, lon: sponsor.lng }),
+    detail: `${sponsor.city}, ${sponsor.region}`,
+    note: `${sponsorTierLabel(sponsor.tier)} paid placement. Not an endorsement or medical recommendation.`,
+    href: website,
+    sponsored: true,
+    tier: sponsor.tier,
+    photo: sponsor.photo,
+    photoAlt: sponsor.photoAlt,
+    bookingUrl,
+    city: sponsor.city,
+  }
 }
 
 function toCenterItem(center: TreatmentCenter, origin: GeoPoint): CuratedNearbyItem {

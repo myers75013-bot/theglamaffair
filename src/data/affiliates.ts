@@ -738,7 +738,7 @@ export const catalog: CatalogItem[] = [
     size: '0.5 fl oz / 15 mL',
     image: '/images/products/image-max-eye-creme.webp',
     imageAlt: 'IMAGE Skincare the MAX eye crème pump bottle',
-    summary: 'An eye crème with peptides, hyaluronic acid, shea butter, and apple, argan, and edelweiss extracts. IMAGE’s page title identifies this product as the stem cell eye cream. The ingredient list includes grapefruit peel oil.',
+    summary: 'An eye crème with peptides, hyaluronic acid, shea butter, and apple, argan, and edelweiss extracts. A rich cream for the delicate skin around the eyes. The ingredient list includes grapefruit peel oil.',
     actives: ['Palmitoyl tetrapeptide-7', 'Dipeptide-2', 'Hyaluronic acid', 'Shea butter', 'Plant cell extracts'],
     why: 'A dedicated eye step when the concern is the look of fine lines, dark circles, or puffiness around the eyes.',
     officialUrl: 'https://imageskincare.com/products/stem-cell-eye-creme-with-vectorize-technology-1',
