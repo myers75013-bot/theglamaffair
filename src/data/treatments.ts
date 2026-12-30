@@ -25,7 +25,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Controlled exfoliation for dullness, congestion, and uneven tone. Depth is chosen with a clinician. LaserAway does not list a standalone peel; their Hydrafacial includes a gentle peel step, and the link below opens their clinical guide to chemical peels.',
     downtime: 'Redness for a day to a week, depending on depth',
-    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
+    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna', 'skinmedica-tns', 'epicutis-lipid-serum', 'epicutis-recovery-set'],
     officialUrl: 'https://www.laseraway.com/articles/skinpen/skinpen-vs-chemical-peels-which-is-better-for-texture-and-glow/',
     affiliateUrl: '',
     ctaLabel: 'Read the peel guide',
@@ -49,7 +49,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Microneedling paired with radiofrequency for texture, firmness, and the look of acne scars. The home routine afterward stays quiet and reparative.',
     downtime: 'Pinkness and tightness for several days',
-    productIds: ['alastin-nectar', 'lemieux-iso-cell', 'alastin-moisturizer', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
+    productIds: ['alastin-nectar', 'lemieux-iso-cell', 'alastin-moisturizer', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna', 'skinmedica-tns', 'epicutis-lipid-serum', 'epicutis-recovery-set'],
     officialUrl: 'https://www.laseraway.com/services/rf-microneedling/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -61,7 +61,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Fractional and glow-focused laser facials for tone, pores, and early photoaging. Results depend on a disciplined sunscreen habit while skin renews.',
     downtime: 'Warmth and a sandpaper texture for a few days',
-    productIds: ['skinceuticals-gentle-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
+    productIds: ['skinceuticals-gentle-cleanser', 'alastin-nectar', 'skinceuticals-triple-lipid', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna', 'skinmedica-tns', 'epicutis-lipid-serum', 'epicutis-recovery-set'],
     officialUrl: 'https://www.laseraway.com/services/clear-brilliant/',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -109,7 +109,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       'Microneedling paired with platelet-rich plasma for collagen support, texture, and fine lines. LaserAway does not publish a PRP service page, so this link opens Advanced Dermatology’s microneedling and plasma therapy page.',
     downtime: 'Pinkness, tightness, and pinpoint marks for several days',
-    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna'],
+    productIds: ['alastin-ultra-calm-cleanser', 'alastin-nectar', 'lemieux-iso-cell', 'eltamd-uv-physical', 'lemieux-o2-calming', 'lemieux-egf-dna', 'skinmedica-tns', 'epicutis-lipid-serum', 'epicutis-recovery-set'],
     officialUrl: 'https://www.advancedderm.com/services/cosmetic-dermatology/skin-rejuvenation/microneedling-plasma-therapy',
     affiliateUrl: '',
     ctaLabel: 'View Treatment',
@@ -229,7 +229,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "InMode’s fractional radiofrequency microneedling treatment for the face and body, used to improve the appearance of skin texture and firmness. A specific device within the broader RF microneedling category.",
     downtime: "Redness and swelling for several days; varies by treatment depth",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna", "skinmedica-tns", "epicutis-lipid-serum", "epicutis-recovery-set"],
     officialUrl: "https://www.inmodemd.com/technologies/morpheus8-burst/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -289,7 +289,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "Candela’s picosecond laser for pigmentation, acne scars, wrinkles, and tattoo removal.",
     downtime: "Usually low; temporary redness or swelling can occur",
-    productIds: ["skinceuticals-gentle-cleanser", "alastin-nectar", "skinceuticals-tnxa", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna"],
+    productIds: ["skinceuticals-gentle-cleanser", "alastin-nectar", "skinceuticals-tnxa", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna", "skinmedica-tns", "epicutis-lipid-serum"],
     officialUrl: "https://candelamedical.com/products/picoway/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",
@@ -313,7 +313,7 @@ export const treatments: TreatmentSpotlight[] = [
     summary:
       "Sciton’s non-ablative fractional laser for early signs of sun damage, uneven tone, and skin aging.",
     downtime: "Usually minimal; temporary redness and a rough texture for a few days",
-    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna"],
+    productIds: ["alastin-ultra-calm-cleanser", "alastin-nectar", "skinceuticals-triple-lipid", "eltamd-uv-physical", "lemieux-o2-calming", "lemieux-egf-dna", "skinmedica-tns", "epicutis-lipid-serum", "epicutis-recovery-set"],
     officialUrl: "https://sciton.com/moxi/",
     affiliateUrl: '',
     ctaLabel: "View Treatment",

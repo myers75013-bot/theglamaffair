@@ -45,7 +45,7 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
                 target="_blank"
                 rel="sponsored noopener noreferrer"
               >
-                Shop Now
+                {step.product.ctaLabel}
               </a>
               <button
                 className="btn btn-ghost"
