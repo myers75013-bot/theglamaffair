@@ -50,7 +50,11 @@ export function Shop() {
           treatment type, or the concern you want to address. EltaMD UV Clear is a hybrid sunscreen
           with zinc oxide and octinoxate, not a mineral-only formula. mixsoon cards show coupon
           JENNIFERMYERS10. Several clinical products open at Dermlane, Skin Cabinet, or DermAvenue, and lash
-          pieces open at True Beauty Lashes.
+          pieces open at True Beauty Lashes. For context before you shop, read{' '}
+          <a href="/guides/medical-grade-vs-drugstore-skincare/">medical-grade vs. drugstore skincare</a>,{' '}
+          <a href="/guides/how-to-layer-vitamin-c-peptides-retinol/">how to layer vitamin C, peptides, and retinol</a>,
+          and{' '}
+          <a href="/guides/skinceuticals-vs-obagi-vitamin-c/">SkinCeuticals C E Ferulic vs. Obagi Professional-C</a>.
         </p>
       </div>
 

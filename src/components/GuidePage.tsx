@@ -1,5 +1,139 @@
-import { guideBySlug, guideHref, guides } from '../data/guides'
+import { getItem, productUrl } from '../data/affiliates'
+import {
+  guideBySlug,
+  guideHref,
+  guides,
+  type GuideBlock,
+  type GuideInline,
+} from '../data/guides'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+
+function RichText({ content }: { content: GuideInline[] }) {
+  return (
+    <>
+      {content.map((part, index) => {
+        if (typeof part === 'string') return <span key={index}>{part}</span>
+        const outbound = part.external || part.sponsored
+        return (
+          <a
+            key={`${part.href}-${index}`}
+            href={part.href}
+            {...(outbound
+              ? {
+                  target: '_blank',
+                  rel: part.sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer',
+                }
+              : {})}
+          >
+            {part.text}
+          </a>
+        )
+      })}
+    </>
+  )
+}
+
+function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, index) => {
+        if (block.type === 'h3') return <h3 key={index}>{block.text}</h3>
+        if (block.type === 'p') {
+          return (
+            <p key={index}>
+              <RichText content={block.text} />
+            </p>
+          )
+        }
+        if (block.type === 'note') {
+          return (
+            <p key={index} className="guide-note">
+              <RichText content={block.text} />
+            </p>
+          )
+        }
+        if (block.type === 'ul') {
+          return (
+            <ul key={index}>
+              {block.items.map((item, itemIndex) => (
+                <li key={itemIndex}>
+                  <RichText content={item} />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        if (block.type === 'table') {
+          return (
+            <figure key={index} className="guide-table-wrap">
+              {block.note && (
+                <p className="guide-note">
+                  <RichText content={block.note} />
+                </p>
+              )}
+              <figcaption>{block.caption}</figcaption>
+              <p className="guide-table-hint">Swipe sideways to see every column.</p>
+              <div
+                className="guide-table-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label={block.caption}
+              >
+                <table className="guide-table">
+                  <thead>
+                    <tr>
+                      {block.headers.map((header) => (
+                        <th key={header} scope="col">
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row) => (
+                      <tr key={row.join('|')}>
+                        {row.map((cell, cellIndex) =>
+                          cellIndex === 0 ? (
+                            <th key={cellIndex} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={cellIndex}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          )
+        }
+        return (
+          <div key={index} className="guide-shop">
+            <p>{block.label}</p>
+            <ul>
+              {block.productIds.map((id) => {
+                const item = getItem(id)
+                return (
+                  <li key={id}>
+                    <a href={`/medical-grade-skincare/#${item.id}`}>
+                      {item.brand} {item.name}
+                    </a>
+                    {' · '}
+                    <a href={productUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
+                      {item.ctaLabel}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )
+      })}
+    </>
+  )
+}
 
 export function GuidePage({ slug }: { slug: string }) {
   const guide = guideBySlug(slug)
@@ -9,25 +143,40 @@ export function GuidePage({ slug }: { slug: string }) {
     <article className="legal-page guide-page">
       <MedicalDisclaimer />
       <p className="eyebrow">{guide.kicker}</p>
-      <h1>
-        {guide.slug === 'medical-grade-vs-drugstore-skincare'
-          ? 'Medical-grade vs. drugstore skincare'
-          : guide.slug === 'skincare-after-laser-treatment'
-            ? 'Skincare after laser, peel, or microneedling treatment'
-            : 'How to layer vitamin C, peptides, and retinol'}
-      </h1>
-      <p className="dek">{guide.dek}</p>
+      <h1>{guide.h1}</h1>
       <p className="legal-updated">
-        Reviewed {guide.reviewed}. Updated {guide.reviewed}. Editorial guide by The Glam Affair
-        Luxury, owned by Jennifer Michelle Myers.
+        Editorial guide by The Glam Affair Luxury, owned by Jennifer Michelle Myers. Published{' '}
+        {guide.published}. Editorial review {guide.reviewed}. Updated {guide.updated}.
+      </p>
+      {guide.affiliateDisclosure && (
+        <p className="inline-disclosure">
+          Disclosure: The Glam Affair Luxury may earn a commission if you buy or book through some
+          links on this page, at no extra cost to you. Read{' '}
+          <a href="/about/">our editorial standards</a> or the{' '}
+          <a href="/terms/">Terms of Service</a>.
+        </p>
+      )}
+      <p className="dek">
+        <RichText content={guide.opening} />
       </p>
       <img className="guide-hero" src={guide.image} alt={guide.imageAlt} width={1200} height={800} />
       {guide.sections.map((section) => (
         <section key={section.heading}>
           <h2>{section.heading}</h2>
-          <p>{section.body}</p>
+          <GuideBlocks blocks={section.blocks} />
         </section>
       ))}
+      <section>
+        <h2>Frequently asked questions</h2>
+        {guide.faqs.map((faq) => (
+          <div key={faq.question} className="guide-faq">
+            <h3>{faq.question}</h3>
+            <p>
+              <RichText content={faq.answer} />
+            </p>
+          </div>
+        ))}
+      </section>
       <section>
         <h2>Sources</h2>
         <ul>
@@ -51,7 +200,7 @@ export function GuidePage({ slug }: { slug: string }) {
             .filter((entry) => entry.slug !== guide.slug)
             .map((entry) => (
               <li key={entry.slug}>
-                <a href={guideHref(entry)}>{entry.title}</a>
+                <a href={guideHref(entry)}>{entry.h1}</a>
               </li>
             ))}
         </ul>

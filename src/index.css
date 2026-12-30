@@ -211,6 +211,7 @@ a {
 }
 
 .hero-lede,
+.section-heading a,
 .section-heading p,
 .product-card p,
 .treatment-card p,
@@ -1163,6 +1164,99 @@ legend {
 .guide-page section,
 .about-page .legal-copy {
   margin-top: 18px;
+}
+
+.guide-page h3 {
+  margin: 18px 0 6px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--gold-soft);
+}
+
+.guide-page p,
+.guide-page li {
+  line-height: 1.65;
+}
+
+.guide-page ul {
+  padding-left: 1.2rem;
+}
+
+.guide-page li + li {
+  margin-top: 8px;
+}
+
+.guide-note,
+.guide-page .inline-disclosure {
+  color: #e7dfd4;
+}
+
+.guide-page .inline-disclosure a {
+  color: var(--gold-soft);
+}
+
+.guide-table-wrap {
+  margin: 16px 0 8px;
+}
+
+.guide-table-wrap figcaption {
+  margin-bottom: 8px;
+  color: var(--gold-soft);
+}
+
+.guide-table-hint {
+  display: none;
+  margin: 0 0 8px;
+  color: #d9d0c6;
+  font-size: 0.85rem;
+}
+
+.guide-table-scroll {
+  overflow-x: auto;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.guide-table th,
+.guide-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .guide-table-hint {
+    display: block;
+  }
+
+  .guide-table {
+    min-width: 34rem;
+    font-size: 0.86rem;
+  }
+}
+
+.guide-table thead th {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
+.guide-faq + .guide-faq {
+  margin-top: 8px;
+}
+
+.guide-shop ul {
+  padding-left: 1.2rem;
+}
+
+.product-card {
+  scroll-margin-top: 96px;
 }
 
 .site-footer {

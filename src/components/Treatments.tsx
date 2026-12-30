@@ -25,6 +25,14 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
         <p>
           Facials and peels, lasers, PRP, and injectables and fillers, each paired with skincare that
           respects freshly treated skin.
+          {(activeFamily === 'lasers' || activeFamily === 'prp') && (
+            <>
+              {' '}
+              After a procedure, read{' '}
+              <a href="/guides/skincare-after-laser-treatment/">skincare after laser treatment</a> and
+              follow the written instructions from the clinician who treated you.
+            </>
+          )}
         </p>
       </div>
 

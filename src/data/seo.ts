@@ -16,6 +16,7 @@ export interface SeoRoute {
   h1: string
   breadcrumbs: Crumb[]
   guideSlug?: string
+  lastmod: string
 }
 
 const homeCrumb: Crumb = { name: 'Home', path: '/' }
@@ -32,6 +33,7 @@ export const seoRoutes: SeoRoute[] = [
       'Explore medical-grade facial skincare, find a regimen for your skin, and discover aesthetic treatments, clinics, and specialists around the world.',
     h1: 'The Glam Affair Luxury',
     breadcrumbs: [homeCrumb],
+    lastmod: '2026-12-30',
   },
   {
     path: '/medical-grade-skincare/',
@@ -40,6 +42,7 @@ export const seoRoutes: SeoRoute[] = [
       'Compare medical-grade cleansers, serums, moisturizers, and sunscreens from SkinCeuticals, Obagi, Alastin, EltaMD, Revision, and Le Mieux.',
     h1: 'Medical-grade skincare',
     breadcrumbs: crumbs({ name: 'Medical-grade skincare', path: '/medical-grade-skincare/' }),
+    lastmod: '2026-12-30',
   },
   {
     path: '/regimen-finder/',
@@ -48,6 +51,7 @@ export const seoRoutes: SeoRoute[] = [
       'Answer a few questions about your skin and concerns to build a morning and evening skincare routine from our curated selection.',
     h1: 'Find your skincare regimen',
     breadcrumbs: crumbs({ name: 'Regimen finder', path: '/regimen-finder/' }),
+    lastmod: '2026-12-30',
   },
   {
     path: '/treatments/',
@@ -56,6 +60,7 @@ export const seoRoutes: SeoRoute[] = [
       'Learn how laser treatments, PRP, microneedling, and injectables differ, what recovery involves, and where to find clinics and specialists.',
     h1: 'Aesthetic treatments',
     breadcrumbs: crumbs({ name: 'Treatments', path: '/treatments/' }),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/treatments/laser/',
@@ -67,6 +72,7 @@ export const seoRoutes: SeoRoute[] = [
       { name: 'Treatments', path: '/treatments/' },
       { name: 'Laser treatments', path: '/treatments/laser/' },
     ),
+    lastmod: '2026-12-30',
   },
   {
     path: '/treatments/prp/',
@@ -78,6 +84,7 @@ export const seoRoutes: SeoRoute[] = [
       { name: 'Treatments', path: '/treatments/' },
       { name: 'PRP treatments', path: '/treatments/prp/' },
     ),
+    lastmod: '2026-12-30',
   },
   {
     path: '/treatments/injectables/',
@@ -89,6 +96,7 @@ export const seoRoutes: SeoRoute[] = [
       { name: 'Treatments', path: '/treatments/' },
       { name: 'Injectables', path: '/treatments/injectables/' },
     ),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/treatment-centers/',
@@ -97,6 +105,7 @@ export const seoRoutes: SeoRoute[] = [
       'Browse an independent directory of aesthetic treatment centers in eight countries, filtered by country, city, and treatment.',
     h1: 'Aesthetic treatment centers worldwide',
     breadcrumbs: crumbs({ name: 'Treatment centers', path: '/treatment-centers/' }),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/doctors/',
@@ -105,6 +114,7 @@ export const seoRoutes: SeoRoute[] = [
       'Find cosmetic dermatologists and aesthetic specialists around the world, see their clinics and treatments, and visit their official profiles.',
     h1: 'Cosmetic dermatologists and aesthetic doctors',
     breadcrumbs: crumbs({ name: 'Doctors', path: '/doctors/' }),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/guides/',
@@ -113,32 +123,19 @@ export const seoRoutes: SeoRoute[] = [
       'Read practical guides on choosing clinical skincare, layering active ingredients, and caring for your skin after aesthetic treatments.',
     h1: 'Skincare and aesthetic treatment guides',
     breadcrumbs: crumbs({ name: 'Guides', path: '/guides/' }),
+    lastmod: '2026-12-30',
   },
   ...guides.map((guide) => ({
     path: `/guides/${guide.slug}/`,
-    title:
-      guide.slug === 'medical-grade-vs-drugstore-skincare'
-        ? 'Medical-Grade vs. Drugstore Skincare: Is It Worth It?'
-        : guide.slug === 'skincare-after-laser-treatment'
-          ? 'Skincare After Laser Treatment: Recovery Guide'
-          : 'How to Layer Vitamin C, Peptides & Retinol',
-    description:
-      guide.slug === 'medical-grade-vs-drugstore-skincare'
-        ? 'Learn what medical-grade skincare means, how it compares with drugstore products, and how to choose products based on ingredients and skin concerns.'
-        : guide.slug === 'skincare-after-laser-treatment'
-          ? 'Learn how to care for your skin after a laser, peel, or microneedling session, and when to ask your provider about restarting active ingredients.'
-          : 'Follow a simple morning and evening order for vitamin C, peptides, retinol, moisturizer, and sunscreen, with tips for sensitive skin.',
-    h1:
-      guide.slug === 'medical-grade-vs-drugstore-skincare'
-        ? 'Medical-grade vs. drugstore skincare'
-        : guide.slug === 'skincare-after-laser-treatment'
-          ? 'Skincare after laser, peel, or microneedling treatment'
-          : 'How to layer vitamin C, peptides, and retinol',
+    title: guide.seoTitle,
+    description: guide.seoDescription,
+    h1: guide.h1,
     breadcrumbs: crumbs(
       { name: 'Guides', path: '/guides/' },
-      { name: guide.title, path: `/guides/${guide.slug}/` },
+      { name: guide.h1, path: `/guides/${guide.slug}/` },
     ),
     guideSlug: guide.slug,
+    lastmod: guide.dateModified,
   })),
   {
     path: '/partner/',
@@ -147,6 +144,7 @@ export const seoRoutes: SeoRoute[] = [
       'Aesthetic clinics and medspas can contact The Glam Affair Luxury to introduce their practice and inquire about a featured listing.',
     h1: 'Partner with The Glam Affair Luxury',
     breadcrumbs: crumbs({ name: 'Partner', path: '/partner/' }),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/about/',
@@ -155,6 +153,7 @@ export const seoRoutes: SeoRoute[] = [
       'Meet The Glam Affair Luxury, an independent editorial publisher owned by Jennifer Michelle Myers, and learn how we select products, clinics, and doctors.',
     h1: 'About The Glam Affair Luxury',
     breadcrumbs: crumbs({ name: 'About', path: '/about/' }),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/privacy/',
@@ -163,6 +162,7 @@ export const seoRoutes: SeoRoute[] = [
       'Read how The Glam Affair Luxury handles location searches, browser storage, hosting data, email, and information shared with third-party sites.',
     h1: 'Privacy Policy',
     breadcrumbs: crumbs({ name: 'Privacy Policy', path: '/privacy/' }),
+    lastmod: SEO_UPDATED,
   },
   {
     path: '/terms/',
@@ -171,6 +171,7 @@ export const seoRoutes: SeoRoute[] = [
       'Read the terms for using The Glam Affair Luxury, including our medical disclaimer, affiliate disclosure, and trademark information.',
     h1: 'Terms of Service',
     breadcrumbs: crumbs({ name: 'Terms of Service', path: '/terms/' }),
+    lastmod: SEO_UPDATED,
   },
 ]
 
@@ -255,9 +256,11 @@ export function articleJsonLd(route: SeoRoute) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: route.h1,
+    description: route.description,
     image: `${SITE_ORIGIN}${guide.image}`,
     datePublished: guide.datePublished,
     dateModified: guide.dateModified,
+    citation: guide.sources.map((source) => source.href),
     author: {
       '@id': `${SITE_ORIGIN}/#organization`,
     },

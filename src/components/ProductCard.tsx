@@ -9,6 +9,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
 
   return (
     <article
+      id={item.id}
       className="product-card is-selectable"
       onClick={(event) => {
         if ((event.target as HTMLElement).closest('a, button')) return

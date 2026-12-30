@@ -95,7 +95,10 @@ export function Quiz() {
         <h2>Skin Regimen Finder</h2>
         <p>
           Three questions. A tailored morning and evening order, with the actives and the reason each
-          product belongs on your profile.
+          product belongs on your profile. For the reasoning behind the order, read{' '}
+          <a href="/guides/how-to-layer-vitamin-c-peptides-retinol/">how to layer vitamin C, peptides, and retinol</a>,{' '}
+          <a href="/guides/medical-grade-vs-drugstore-skincare/">medical-grade vs. drugstore skincare</a>, and{' '}
+          <a href="/guides/skinceuticals-vs-obagi-vitamin-c/">SkinCeuticals C E Ferulic vs. Obagi Professional-C</a>.
         </p>
       </div>
 

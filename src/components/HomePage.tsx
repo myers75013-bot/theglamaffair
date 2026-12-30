@@ -79,7 +79,12 @@ export function HomePage() {
           <h2 id="home-hubs">Where to begin</h2>
           <p>
             Each guide, shop, and directory now has its own page. The interactive finder, product
-            photos, treatment notes, and Find Nearby search remain available from those pages.
+            photos, treatment notes, and Find Nearby search remain available from those pages. For a
+            morning and evening order, read{' '}
+            <a href="/guides/how-to-layer-vitamin-c-peptides-retinol/">
+              how to layer vitamin C, peptides, and retinol
+            </a>
+            .
           </p>
         </div>
         <div className="hub-grid">
