@@ -17,6 +17,7 @@
  *    Dermlane products use Awin deep links for advertiser 127409 and publisher 3203737.
  *    Skin Cabinet products use Awin deep links for advertiser 128471 and publisher 3203737.
  *    True Beauty Lashes products use Awin deep links for advertiser 122866 and publisher 3203737.
+ *    DermAvenue products use Awin deep links for advertiser 125010 and publisher 3203737.
  * 3. Keep `officialUrl` filled in. It is the fallback if a tracking link is
  *    removed or mistyped.
  * 4. Prices are typical U.S. retail figures published by the brand at the
@@ -73,6 +74,7 @@ export interface CatalogItem {
     | 'Shop at Dermlane'
     | 'Shop at Skin Cabinet'
     | 'Shop at True Beauty Lashes'
+    | 'Shop at DermAvenue'
   kind: CatalogKind
 }
 
@@ -199,10 +201,10 @@ export const catalog: CatalogItem[] = [
     imageAlt: "Alastin Skincare Ultra Calm Cleansing Cream packaging",
     summary: "A fragrance-free cleansing cream with oat protein and silver mushroom for sensitive skin and skin recovering after cosmetic treatments.",
     actives: ["Oat protein", "Linoleic acid", "Tremella (silver mushroom)"],
-    why: "The cream texture removes makeup while the skin is still settling after a peel, laser, or needling session.",
+    why: "The cream texture removes makeup while the skin is still settling after a peel, laser, or needling session. The buy button opens this cleanser at DermAvenue.",
     officialUrl: "https://alastin.com/products/ultra-calm-cleansing-cream",
-    affiliateUrl: '',
-    ctaLabel: 'Shop Now',
+    affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=125010&awinaffid=3203737&ued=https%3A%2F%2Fdermavenue.com%2Fproducts%2Falastin-ultra-calm-cleansing-cream-5-oz%3Fvariant%3D45630179442711&platform=pl',
+    ctaLabel: 'Shop at DermAvenue',
     kind: 'product',
   },
   {
@@ -294,10 +296,10 @@ export const catalog: CatalogItem[] = [
     imageAlt: "Obagi Medical Nu-Derm Clear Fx packaging",
     summary: "A brightening cream with arbutin and antioxidants that helps the complexion look more even.",
     actives: ["Arbutin", "Vitamin E", "Vitamin C"],
-    why: "A cream texture suits visitors who want tone correction without a high-acid vitamin C.",
+    why: "A cream texture suits visitors who want tone correction without a high-acid vitamin C. The buy button opens this cream at DermAvenue.",
     officialUrl: "https://www.obagi.com/products/obagi-nu-derm-fx-clear-fx-serum",
-    affiliateUrl: '',
-    ctaLabel: 'Shop Now',
+    affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=125010&awinaffid=3203737&ued=https%3A%2F%2Fdermavenue.com%2Fproducts%2Fobagi-nu-derm-clear-fx%3Fvariant%3D1797743345687&platform=pl',
+    ctaLabel: 'Shop at DermAvenue',
     kind: 'product',
   },
   {
@@ -389,10 +391,10 @@ export const catalog: CatalogItem[] = [
     imageAlt: "Alastin Skincare Restorative Skin Complex with TriHex+™ packaging",
     summary: "A daily peptide serum with TriHex+ for smoother-looking fine lines and a more youthful appearance.",
     actives: ["TriHex+", "Octapeptide-45", "Niacinamide", "Magnolol"],
-    why: "Peptides are the daytime corrector when retinol is reserved for night, or when skin is not ready for a retinoid.",
+    why: "Peptides are the daytime corrector when retinol is reserved for night, or when skin is not ready for a retinoid. The buy button opens this serum at DermAvenue.",
     officialUrl: "https://alastin.com/products/restorative-skin-complex-with-trihex-plus",
-    affiliateUrl: '',
-    ctaLabel: 'Shop Now',
+    affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=125010&awinaffid=3203737&ued=https%3A%2F%2Fdermavenue.com%2Fproducts%2Falastin-restorative-skin-complex-with-trihex%3Fvariant%3D45620625637399&platform=pl',
+    ctaLabel: 'Shop at DermAvenue',
     kind: 'product',
   },
   {
@@ -484,10 +486,10 @@ export const catalog: CatalogItem[] = [
     imageAlt: "SkinCeuticals Triple Lipid Restore 2:4:2 Face Cream packaging",
     summary: "A rich moisturizer with 2% ceramides, 4% cholesterol, and 2% fatty acids to nourish dry skin and support its moisture barrier.",
     actives: ["Ceramides 2%", "Cholesterol 4%", "Fatty acids 2%"],
-    why: "Dry, sensitive, and recovering skin needs lipids more than another active.",
+    why: "Dry, sensitive, and recovering skin needs lipids more than another active. The buy button opens this cream at DermAvenue.",
     officialUrl: "https://www.skinceuticals.com/skincare/anti-aging-creams/triple-lipid-restore-2-4-2/S09.html",
-    affiliateUrl: '',
-    ctaLabel: 'Shop Now',
+    affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=125010&awinaffid=3203737&ued=https%3A%2F%2Fdermavenue.com%2Fproducts%2Fskinceuticals-triple-lipid-restore-2-4-2-1-6-oz%3Fvariant%3D45645841825815&platform=pl',
+    ctaLabel: 'Shop at DermAvenue',
     kind: 'product',
   },
   {
@@ -541,10 +543,10 @@ export const catalog: CatalogItem[] = [
     imageAlt: "EltaMD UV Physical Broad Spectrum SPF 41 packaging",
     summary: "A lightly tinted, 100% mineral sunscreen with zinc oxide and titanium dioxide for sensitive skin.",
     actives: ["Zinc oxide 9%", "Titanium dioxide 7%", "Iron oxides"],
-    why: "Mineral filters are the usual recommendation while skin is reactive or freshly treated. Follow your clinician’s timing.",
+    why: "Mineral filters are the usual recommendation while skin is reactive or freshly treated. Follow your clinician’s timing. The buy button opens this sunscreen at DermAvenue.",
     officialUrl: "https://eltamd.com/products/eltamd-uv-physical-broad-spectrum-spf-41",
-    affiliateUrl: '',
-    ctaLabel: 'Shop Now',
+    affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=125010&awinaffid=3203737&ued=https%3A%2F%2Fdermavenue.com%2Fproducts%2Feltamd-uv-physical-broad-spectrum-spf-41-tinted%3Fvariant%3D1797712805911&platform=pl',
+    ctaLabel: 'Shop at DermAvenue',
     kind: 'product',
   },
   {
@@ -1278,10 +1280,10 @@ export const catalog: CatalogItem[] = [
     imageAlt: "SkinCeuticals A.G.E. Advanced Eye Cream for Dark Circles packaging",
     summary: "An eye cream with Proxylane, flavonoids, and Matrixyl 3000 for the appearance of dark circles, puffiness, and crow’s feet.",
     actives: ["Proxylane 7.15%", "Flavonoid blend 4.25%", "Matrixyl 3000 3%"],
-    why: "The eye area ages on its own schedule. A dedicated cream keeps facial retinoids from being the only plan for crow’s feet.",
+    why: "The eye area ages on its own schedule. A dedicated cream keeps facial retinoids from being the only plan for crow’s feet. The buy button opens this eye cream at DermAvenue.",
     officialUrl: "https://www.skinceuticals.com/skincare/anti-aging-creams/a.g.e.-advanced-eye-for-dark-circles/S119.html",
-    affiliateUrl: '',
-    ctaLabel: 'Shop Now',
+    affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=125010&awinaffid=3203737&ued=https%3A%2F%2Fdermavenue.com%2Fproducts%2Fskinceuticals-a-g-e-advanced-eye-for-dark-circles-15ml%3Fvariant%3D45633270841367&platform=pl',
+    ctaLabel: 'Shop at DermAvenue',
     kind: 'product',
   },
   {
