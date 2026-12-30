@@ -53,17 +53,19 @@ export interface Guide {
   reviewed: string
   updated: string
   affiliateDisclosure: boolean
+  path?: string
+  related?: { href: string; label: string }[]
   opening: GuideInline[]
   sections: GuideSection[]
   faqs: GuideFaq[]
   sources: GuideSource[]
 }
 
-function link(text: string, href: string): GuideLink {
+export function link(text: string, href: string): GuideLink {
   return { text, href }
 }
 
-function ext(text: string, href: string): GuideLink {
+export function ext(text: string, href: string): GuideLink {
   return { text, href, external: true }
 }
 
@@ -1155,7 +1157,9 @@ export const guides: Guide[] = [
               ext('Sciton', 'https://sciton.com/moxi/'),
               ' describes MOXI as a 1927 nm treatment. ',
               ext('Super MOXI', 'https://sciton.com/treatment/super-moxi/'),
-              ' is a newer version. Ask which device a clinic will use, and follow that clinic’s aftercare.',
+              ' is a newer version. Ask which device a clinic will use, and follow that clinic’s aftercare. For a side-by-side look at the devices, read ',
+              link('MOXI vs. BBL', '/treatments/laser/moxi-vs-bbl/'),
+              '.',
             ],
           },
           { type: 'h3', text: 'BBL and other pulsed light treatments' },
@@ -1363,7 +1367,9 @@ export const guides: Guide[] = [
           {
             type: 'p',
             text: [
-              'Chemical peels and microneedling are not laser treatments, but the same first rule applies: follow the clinician who performed the procedure. Early care is usually bland, sun protection matters, and actives wait until that clinician clears them. Ask for written instructions rather than borrowing a laser timeline. The ',
+              'Chemical peels and microneedling are not laser treatments, but the same first rule applies: follow the clinician who performed the procedure. Early care is usually bland, sun protection matters, and actives wait until that clinician clears them. Ask for written instructions rather than borrowing a laser timeline. If you are comparing facial procedures, read ',
+              link('PRP facial vs. microneedling', '/treatments/prp/prp-facial-vs-microneedling/'),
+              '. The ',
               link('medical-grade skincare edit', '/medical-grade-skincare/'),
               ' is only a catalog.',
             ],
@@ -1440,6 +1446,388 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    id: 'choose-doctor',
+    slug: 'how-to-choose-an-aesthetic-doctor',
+    kicker: 'Before you book',
+    title: 'How to choose an aesthetic doctor',
+    h1: 'How to choose an aesthetic doctor and check their credentials',
+    seoTitle: 'How to Choose an Aesthetic Doctor and Check Credentials',
+    seoDescription:
+      'Learn how to check a cosmetic dermatologist’s license and board certification, confirm who will treat you, and prepare questions for a consultation.',
+    dek: 'A practical checklist for licenses, board certification, and the person who will actually treat you.',
+    image: '/images/guide-medical.jpg',
+    imageAlt: 'A calm clinical setting prepared for a consultation',
+    datePublished: '2026-12-30',
+    dateModified: '2026-12-30',
+    published: 'December 30, 2026',
+    reviewed: REVIEWED,
+    updated: UPDATED,
+    affiliateDisclosure: false,
+    related: [
+      { href: '/treatments/laser/moxi-vs-bbl/', label: 'MOXI vs. BBL' },
+      { href: '/treatments/injectables/botox-vs-xeomin/', label: 'Botox vs. Xeomin' },
+      { href: '/treatments/prp/prp-facial-vs-microneedling/', label: 'PRP facial vs. microneedling' },
+    ],
+    opening: [
+      'To choose an aesthetic doctor, verify the person’s medical license with the regulator where the treatment will take place, then check board certification or specialist registration with the organization that issued it. Confirm who will actually perform your procedure and ask about their experience with that treatment and with your skin type. Before booking, make sure you understand the risks, alternatives, total cost, and who to contact if something goes wrong.',
+    ],
+    sections: [
+      {
+        heading: 'Understand the different types of aesthetic providers',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'Titles on a website are a starting point. Check what training the person has for the procedure you want, and whether a regulator currently allows that person to perform it where you will be treated. Credentials do not guarantee a good outcome. They do help you check identity, license status, and specialty training before you book.',
+            ],
+          },
+          { type: 'h3', text: 'Dermatologists and cosmetic dermatology' },
+          {
+            type: 'p',
+            text: [
+              'A dermatologist is a physician trained in skin, hair, and nails. Cosmetic dermatology is an area of practice within that work, or a focus a doctor may describe on a website. The American Academy of Dermatology’s guide on ',
+              ext('how to select a dermatologist', 'https://www.aad.org/public/fad/how-to-select-a-derm'),
+              ' tells readers to look past a marketing title and check the underlying dermatology certification. A doctor who offers cosmetic visits still needs the license and specialty training that match the care being offered.',
+            ],
+          },
+          { type: 'h3', text: 'Plastic surgeons and other physicians' },
+          {
+            type: 'p',
+            text: [
+              'Plastic surgeons and physicians in other specialties may perform aesthetic procedures. Being outside dermatology does not, by itself, mean a physician is unqualified. Ask what training that physician has for the specific procedure, and check the specialty board named. If a directory note says an aesthetic doctor is not a consultant dermatologist or plastic surgeon, keep that precision and verify the credentials actually claimed.',
+            ],
+          },
+          { type: 'h3', text: 'Nurses, physician assistants, and aestheticians' },
+          {
+            type: 'p',
+            text: [
+              'At many clinics, a nurse, physician assistant, or another licensed professional performs the treatment. Rules about who may inject, use a laser, or supervise care differ by location. Ask for the name, role, and license of the person who will treat you. This guide does not decide what local law allows. Ask the treating clinician and the relevant regulator.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 1: Check the medical license',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'Search the regulator with the person’s full name and, if you have it, the license number. Look for active status, restrictions, and any public disciplinary information. A license is the basic permission to practice. The American Board of Dermatology explains that ',
+              ext(
+                'being certified is not the same as being licensed',
+                'https://www.abderm.org/public/what-does-it-mean-to-be-board-certified-by-the-abd',
+              ),
+              ': licensure sets minimum requirements to practice medicine, while board certification is a separate, voluntary specialty credential.',
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'In the United States, find the relevant state medical board through the Federation of State Medical Boards’ ',
+              ext('Contact a State Medical Board', 'https://fsmb.org/contact-a-state-medical-board'),
+              ' page. The ',
+              ext('Texas Medical Board', 'https://www.tmb.texas.gov/'),
+              ' is one example. Use the board for the state where treatment will happen, and check again if the doctor practices in more than one state.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 2: Check board certification',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'For U.S. dermatologists, the AAD says to look for certification by the American Board of Dermatology, the American Osteopathic Board of Dermatology, or the Royal College of Physicians and Surgeons of Canada. The AAD also says the letters FAAD mean Fellow of the American Academy of Dermatology and indicate that the dermatologist is board certified. If those letters are missing, that alone is not a final answer. Verify directly.',
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'Use the American Board of Dermatology’s ',
+              ext('Dermatologist Search', 'https://www.abderm.org/public/dermatologist-search'),
+              ' or its page on ',
+              ext(
+                'whether a dermatologist is board certified',
+                'https://www.abderm.org/public/is-my-dermatologist-board-certified',
+              ),
+              '. If the name is not listed, the ABD points readers to ',
+              ext('ABMS Certification Matters', 'https://www.certificationmatters.org/'),
+              '. Ask for the exact name of any board the doctor lists. The certifying body matters.',
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Credential-checking checklist',
+            headers: ['What to check', 'Where to check', 'What to record'],
+            rows: [
+              [
+                'U.S. medical license',
+                'State medical board; locate it through FSMB',
+                'License status and any public disciplinary action',
+              ],
+              [
+                'U.S. dermatology board certification',
+                'American Board of Dermatology, or the certifying osteopathic board',
+                'Certifying board and certification status',
+              ],
+              [
+                'Other U.S. medical specialties',
+                'ABMS Certification Matters or the named specialty board',
+                'Specialty and certification status',
+              ],
+              ['UK doctor', 'General Medical Council', 'Registration status and specialist information'],
+              ['Dubai doctor', 'Dubai Health Authority medical registry', 'License and specialty'],
+              [
+                'Person performing the procedure',
+                'The clinic and that person’s professional regulator',
+                'Name, role, license, and relevant experience',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 3: Match experience to your procedure',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'A license and a specialty certificate do not show how often someone performs the procedure you want. Ask how frequently the treating person does it, what experience they have with your skin tone and concern, and how complications are handled. The FDA’s ',
+              ext(
+                'microneedling device guidance',
+                'https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices',
+              ),
+              ' tells patients to choose a trained provider and ask about training and experience. Ask the same questions before laser, injectable, or PRP treatment.',
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'If you are comparing treatments, ask which option fits your diagnosis. Prepare with ',
+              link('MOXI vs. BBL', '/treatments/laser/moxi-vs-bbl/'),
+              ', ',
+              link('Botox vs. Xeomin', '/treatments/injectables/botox-vs-xeomin/'),
+              ', and ',
+              link('PRP facial vs. microneedling', '/treatments/prp/prp-facial-vs-microneedling/'),
+              '. The treating clinician decides what is appropriate for you.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 4: Use the consultation to assess fit',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'Bring a written list. The AAD advises patients to write questions down before a dermatology visit, along with medications, vitamins, and supplements. Useful consultation questions include:',
+            ],
+          },
+          {
+            type: 'ul',
+            items: [
+              ['Who will perform the procedure, and what is that person’s license?'],
+              ['How often do you perform this procedure, including on skin like mine?'],
+              ['Which product or device will be used, and is the proposed use FDA approved or off-label?'],
+              ['What results are realistic for my concern, and what will not change?'],
+              ['What are the risks, including pigment changes, infection, and scarring where those apply?'],
+              ['What alternatives should I consider, including no procedure?'],
+              ['What is the total cost, including follow-up visits?'],
+              ['Who do I contact after hours if something goes wrong?'],
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'The AAD’s ',
+              ext(
+                'botulinum toxin FAQs',
+                'https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-faqs',
+              ),
+              ' warn against buying botulinum toxin online or receiving injections in a non-medical setting. Ask where the product comes from and who is responsible for your care. Leave dosing and product choice to the qualified injector.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Checking credentials outside the United States',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'U.S. board names and state licenses do not transfer automatically to another country. In the United Kingdom, search the ',
+              ext(
+                'General Medical Council registers',
+                'https://www.gmc-uk.org/registration-and-licensing/the-medical-register',
+              ),
+              ' for registration status and specialist information. In Dubai, use the Dubai Health Authority’s ',
+              ext(
+                'Sheryan portal and Dubai Medical Registry',
+                'https://services.dha.gov.ae/sheryan/wps/portal/home',
+              ),
+              '. Elsewhere, use the official regulator for that country or region.',
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'If you travel for treatment, ask who will provide follow-up after you return home, and how complications would be handled. Confirm the treating person’s registration where the procedure will occur.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Warning signs before booking',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'These signs are editorial guidance, not a legal finding. Pause and ask more questions if a clinic:',
+            ],
+          },
+          {
+            type: 'ul',
+            items: [
+              ['Will not identify the person who will perform the procedure'],
+              ['Pressures you to buy a package during the consultation'],
+              ['Guarantees a result'],
+              ['Refuses to name the product or device'],
+              ['Has no plan for complications or after-hours contact'],
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'A careful clinic should explain risks, alternatives, and who is responsible for your care. If answers stay vague, verify credentials on your own before booking.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How to read reviews, photos, and directory listings',
+        blocks: [
+          {
+            type: 'p',
+            text: [
+              'Reviews, before-and-after photos, and directory listings are starting points. Photos may be selected, and a review cannot confirm a license. Use them to prepare questions, then check the regulator.',
+            ],
+          },
+          {
+            type: 'p',
+            text: [
+              'The Glam Affair Luxury directory of ',
+              link('cosmetic dermatologists and aesthetic doctors', '/doctors/'),
+              ' and ',
+              link('aesthetic treatment centers worldwide', '/treatment-centers/'),
+              ' is not an endorsement. Paid placements can affect directory order and are not medical recommendations. Confirm licensure, the treating person, and availability with the practice. You can also browse ',
+              link('aesthetic treatments', '/treatments/'),
+              ', including ',
+              link('laser facial treatments', '/treatments/laser/'),
+              ', ',
+              link('injectables and fillers', '/treatments/injectables/'),
+              ', and ',
+              link('PRP treatments', '/treatments/prp/'),
+              ', then read ',
+              link('our editorial standards', '/about/'),
+              '.',
+            ],
+          },
+          {
+            type: 'note',
+            text: [
+              'Defer to your treating clinician for procedure decisions. This page is editorial guidance for checking credentials and preparing questions.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How can I check if a cosmetic dermatologist is board certified?',
+        answer: [
+          'Search the American Board of Dermatology’s Dermatologist Search, or the certifying board the doctor names. The AAD also accepts the American Osteopathic Board of Dermatology or the Royal College of Physicians and Surgeons of Canada. Confirm the license with the state medical board.',
+        ],
+      },
+      {
+        question: 'What is the difference between a dermatologist and a cosmetic dermatologist?',
+        answer: [
+          'A dermatologist is a physician trained in skin disease. Cosmetic dermatology describes a focus of practice. Check the underlying license and dermatology certification rather than relying on the cosmetic title alone.',
+        ],
+      },
+      {
+        question: 'What does FAAD mean after a doctor’s name?',
+        answer: [
+          'The AAD says FAAD means Fellow of the American Academy of Dermatology and indicates that the dermatologist is board certified. If the letters are absent, verify certification directly with the certifying board.',
+        ],
+      },
+      {
+        question: 'Who will actually perform my treatment at a medspa?',
+        answer: [
+          'Ask for the name, role, and license of the person who will treat you. A physician may supervise while another licensed professional performs the procedure. Rules differ by location.',
+        ],
+      },
+      {
+        question: 'How do I check a doctor’s credentials in another country?',
+        answer: [
+          'Use the official regulator where the treatment will take place. In the UK, search the General Medical Council registers. In Dubai, use the Dubai Health Authority’s Dubai Medical Registry. Ask about follow-up care if you will return home afterward.',
+        ],
+      },
+      {
+        question: 'What questions should I ask at an aesthetic consultation?',
+        answer: [
+          'Ask who will treat you, how often they perform the procedure, which product or device will be used, whether the use is approved or off-label, the risks, alternatives, total cost, and who to contact if something goes wrong.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: 'AAD — How to select a dermatologist',
+        href: 'https://www.aad.org/public/fad/how-to-select-a-derm',
+      },
+      {
+        label: 'American Board of Dermatology — Is My Dermatologist Board Certified?',
+        href: 'https://www.abderm.org/public/is-my-dermatologist-board-certified',
+      },
+      {
+        label: 'American Board of Dermatology — Dermatologist Search',
+        href: 'https://www.abderm.org/public/dermatologist-search',
+      },
+      {
+        label: 'American Board of Dermatology — What does it mean to be Board Certified?',
+        href: 'https://www.abderm.org/public/what-does-it-mean-to-be-board-certified-by-the-abd',
+      },
+      {
+        label: 'ABMS — Certification Matters',
+        href: 'https://www.certificationmatters.org/',
+      },
+      {
+        label: 'Federation of State Medical Boards — Contact a State Medical Board',
+        href: 'https://fsmb.org/contact-a-state-medical-board',
+      },
+      {
+        label: 'Texas Medical Board',
+        href: 'https://www.tmb.texas.gov/',
+      },
+      {
+        label: 'UK General Medical Council — registers',
+        href: 'https://www.gmc-uk.org/registration-and-licensing/the-medical-register',
+      },
+      {
+        label: 'Dubai Health Authority — Sheryan and Dubai Medical Registry',
+        href: 'https://services.dha.gov.ae/sheryan/wps/portal/home',
+      },
+      {
+        label: 'AAD — Botulinum toxin therapy: FAQs',
+        href: 'https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-faqs',
+      },
+      {
+        label: 'FDA — Microneedling Devices',
+        href: 'https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices',
+      },
+    ],
+  },
 ]
 
 export function guideBySlug(slug: string): Guide | undefined {
@@ -1447,5 +1835,5 @@ export function guideBySlug(slug: string): Guide | undefined {
 }
 
 export function guideHref(guide: Guide): string {
-  return `/guides/${guide.slug}/`
+  return guide.path ?? `/guides/${guide.slug}/`
 }

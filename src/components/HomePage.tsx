@@ -84,6 +84,10 @@ export function HomePage() {
             <a href="/guides/how-to-layer-vitamin-c-peptides-retinol/">
               how to layer vitamin C, peptides, and retinol
             </a>
+            . Before booking a procedure, read{' '}
+            <a href="/guides/how-to-choose-an-aesthetic-doctor/">
+              how to choose an aesthetic doctor and check their credentials
+            </a>
             .
           </p>
         </div>

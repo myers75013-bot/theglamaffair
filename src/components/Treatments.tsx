@@ -33,6 +33,25 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
               follow the written instructions from the clinician who treated you.
             </>
           )}
+          {(activeFamily === 'all' || activeFamily === 'lasers') && (
+            <>
+              {' '}
+              Compare devices in <a href="/treatments/laser/moxi-vs-bbl/">MOXI vs. BBL</a>.
+            </>
+          )}
+          {(activeFamily === 'all' || activeFamily === 'prp') && (
+            <>
+              {' '}
+              Compare procedures in{' '}
+              <a href="/treatments/prp/prp-facial-vs-microneedling/">PRP facial vs. microneedling</a>.
+            </>
+          )}
+          {(activeFamily === 'all' || activeFamily === 'injectables') && (
+            <>
+              {' '}
+              Compare products in <a href="/treatments/injectables/botox-vs-xeomin/">Botox vs. Xeomin</a>.
+            </>
+          )}
         </p>
       </div>
 

@@ -72,7 +72,11 @@ export function TreatmentCenters() {
           Flagship clinics and aesthetic practices across the United States, United Kingdom, France,
           Switzerland, Italy, the United Arab Emirates, South Korea, and Japan. Editorial listings are
           independent. Some clinic listings are paid placements, labeled as such, and are not
-          endorsements or medical recommendations.
+          endorsements or medical recommendations. Before you book, read{' '}
+          <a href="/guides/how-to-choose-an-aesthetic-doctor/">
+            how to choose an aesthetic doctor and check their credentials
+          </a>
+          .
         </p>
       </div>
 

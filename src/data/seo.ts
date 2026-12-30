@@ -1,4 +1,5 @@
 import { guides } from './guides'
+import { treatmentArticles } from './treatmentArticles'
 
 export const SITE_ORIGIN = 'https://theglamaffair.com'
 export const OG_IMAGE = `${SITE_ORIGIN}/og.jpg`
@@ -16,6 +17,7 @@ export interface SeoRoute {
   h1: string
   breadcrumbs: Crumb[]
   guideSlug?: string
+  articleSlug?: string
   lastmod: string
 }
 
@@ -60,7 +62,7 @@ export const seoRoutes: SeoRoute[] = [
       'Learn how laser treatments, PRP, microneedling, and injectables differ, what recovery involves, and where to find clinics and specialists.',
     h1: 'Aesthetic treatments',
     breadcrumbs: crumbs({ name: 'Treatments', path: '/treatments/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
   {
     path: '/treatments/laser/',
@@ -96,7 +98,7 @@ export const seoRoutes: SeoRoute[] = [
       { name: 'Treatments', path: '/treatments/' },
       { name: 'Injectables', path: '/treatments/injectables/' },
     ),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
   {
     path: '/treatment-centers/',
@@ -105,7 +107,7 @@ export const seoRoutes: SeoRoute[] = [
       'Browse an independent directory of aesthetic treatment centers in eight countries, filtered by country, city, and treatment.',
     h1: 'Aesthetic treatment centers worldwide',
     breadcrumbs: crumbs({ name: 'Treatment centers', path: '/treatment-centers/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
   {
     path: '/doctors/',
@@ -114,7 +116,7 @@ export const seoRoutes: SeoRoute[] = [
       'Find cosmetic dermatologists and aesthetic specialists around the world, see their clinics and treatments, and visit their official profiles.',
     h1: 'Cosmetic dermatologists and aesthetic doctors',
     breadcrumbs: crumbs({ name: 'Doctors', path: '/doctors/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
   {
     path: '/guides/',
@@ -136,6 +138,32 @@ export const seoRoutes: SeoRoute[] = [
     ),
     guideSlug: guide.slug,
     lastmod: guide.dateModified,
+  })),
+  ...treatmentArticles.map((article) => ({
+    path: article.path ?? `/treatments/${article.slug}/`,
+    title: article.seoTitle,
+    description: article.seoDescription,
+    h1: article.h1,
+    breadcrumbs:
+      article.slug === 'moxi-vs-bbl'
+        ? crumbs(
+            { name: 'Treatments', path: '/treatments/' },
+            { name: 'Laser treatments', path: '/treatments/laser/' },
+            { name: article.h1, path: article.path ?? '' },
+          )
+        : article.slug === 'prp-facial-vs-microneedling'
+          ? crumbs(
+              { name: 'Treatments', path: '/treatments/' },
+              { name: 'PRP treatments', path: '/treatments/prp/' },
+              { name: article.h1, path: article.path ?? '' },
+            )
+          : crumbs(
+              { name: 'Treatments', path: '/treatments/' },
+              { name: 'Injectables', path: '/treatments/injectables/' },
+              { name: article.h1, path: article.path ?? '' },
+            ),
+    articleSlug: article.slug,
+    lastmod: article.dateModified,
   })),
   {
     path: '/partner/',
@@ -250,7 +278,9 @@ export function breadcrumbJsonLd(route: SeoRoute) {
 }
 
 export function articleJsonLd(route: SeoRoute) {
-  const guide = guides.find((entry) => entry.slug === route.guideSlug)
+  const guide =
+    guides.find((entry) => entry.slug === route.guideSlug) ??
+    treatmentArticles.find((entry) => entry.slug === route.articleSlug)
   if (!guide) return null
   return {
     '@context': 'https://schema.org',

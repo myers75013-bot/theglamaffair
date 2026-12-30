@@ -46,7 +46,7 @@ function pageHtml(route, body) {
     <meta name="description" content="${escapeHtml(route.description)}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${canonical}" />
-    <meta property="og:type" content="${route.guideSlug ? 'article' : 'website'}" />
+    <meta property="og:type" content="${route.guideSlug || route.articleSlug ? 'article' : 'website'}" />
     <meta property="og:site_name" content="The Glam Affair Luxury" />
     <meta property="og:title" content="${escapeHtml(route.title)}" />
     <meta property="og:description" content="${escapeHtml(route.description)}" />

@@ -83,6 +83,10 @@ export default function App({ url }: { url?: string }) {
                 <a href="/treatments/injectables/">Injectables and fillers</a>
                 {' · '}
                 <a href="/treatment-centers/">Treatment centers</a>
+                {' · '}
+                <a href="/guides/how-to-choose-an-aesthetic-doctor/">
+                  How to choose an aesthetic doctor
+                </a>
               </p>
             </header>
             <Treatments family={familyForPath(path)} />
@@ -116,7 +120,9 @@ export default function App({ url }: { url?: string }) {
             <Guides heading="All editorial guides" />
           </>
         )}
-        {route?.guideSlug && <GuidePage slug={route.guideSlug} />}
+        {(route?.guideSlug || route?.articleSlug) && (
+          <GuidePage slug={route.guideSlug ?? route.articleSlug ?? ''} />
+        )}
         {path === '/partner/' && (
           <>
             <header className="page-intro">

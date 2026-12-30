@@ -6,7 +6,13 @@ export function Guides({ heading = 'Editorial guides' }: { heading?: string }) {
       <div className="section-heading">
         <p className="eyebrow">The journal</p>
         <h2>{heading}</h2>
-        <p>Practical notes on clinical skincare, recovery, and the order of actives.</p>
+        <p>
+          Practical notes on clinical skincare, recovery, choosing a clinician, and the order of
+          actives. Treatment comparisons include{' '}
+          <a href="/treatments/laser/moxi-vs-bbl/">MOXI vs. BBL</a>,{' '}
+          <a href="/treatments/prp/prp-facial-vs-microneedling/">PRP facial vs. microneedling</a>, and{' '}
+          <a href="/treatments/injectables/botox-vs-xeomin/">Botox vs. Xeomin</a>.
+        </p>
       </div>
       <div className="guide-grid">
         {guides.map((guide) => (

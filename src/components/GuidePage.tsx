@@ -6,6 +6,7 @@ import {
   type GuideBlock,
   type GuideInline,
 } from '../data/guides'
+import { treatmentArticleBySlug } from '../data/treatmentArticles'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 function RichText({ content }: { content: GuideInline[] }) {
@@ -136,7 +137,7 @@ function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
 }
 
 export function GuidePage({ slug }: { slug: string }) {
-  const guide = guideBySlug(slug)
+  const guide = guideBySlug(slug) ?? treatmentArticleBySlug(slug)
   if (!guide) return null
 
   return (
@@ -196,6 +197,11 @@ export function GuidePage({ slug }: { slug: string }) {
       </p>
       <nav aria-label="More guides">
         <ul className="guide-more">
+          {(guide.related ?? []).map((entry) => (
+            <li key={entry.href}>
+              <a href={entry.href}>{entry.label}</a>
+            </li>
+          ))}
           {guides
             .filter((entry) => entry.slug !== guide.slug)
             .map((entry) => (

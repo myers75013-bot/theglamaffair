@@ -59,7 +59,14 @@ export function DoctorsDirectory() {
         <h2>Doctors &amp; specialists</h2>
         <p>
           Physicians and aesthetic doctors listed with the credential note from the verified directory.
-          Confirm current licensure and appointment availability with the practice.
+          Confirm current licensure and appointment availability with the practice. Before you book,
+          read{' '}
+          <a href="/guides/how-to-choose-an-aesthetic-doctor/">
+            how to choose an aesthetic doctor and check their credentials
+          </a>
+          . If you are comparing neuromodulators, read{' '}
+          <a href="/treatments/injectables/botox-vs-xeomin/">Botox vs. Xeomin</a>. Directory notes are
+          a starting point, not a substitute for checking the regulator.
         </p>
       </div>
 
