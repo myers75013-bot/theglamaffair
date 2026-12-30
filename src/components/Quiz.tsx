@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CONCERNS, SKIN_TYPES, productUrl, type Concern, type SkinType } from '../data/affiliates'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
+import { clearAllPrefs, clearRegimenPrefs, readRegimenPrefs, saveRegimenPrefs } from '../lib/prefs'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+import { NewsletterForm } from './NewsletterForm'
 import { ProductVisual } from './ProductVisual'
 
 const steps = ['Skin type', 'Primary concern', 'Routine'] as const
@@ -32,6 +34,7 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
             <ProductVisual item={step.product} compact />
             <h4>{step.product.name}</h4>
             {step.product.size && <p className="product-size">{step.product.size}</p>}
+            {step.product.soldOut && <p className="product-sold-out">Currently sold out at retailer</p>}
             <p className="eyebrow">{step.product.brand}</p>
             <p>{step.instruction}</p>
             <p className="muted">
@@ -69,6 +72,26 @@ export function Quiz() {
   const [concern, setConcern] = useState<Concern | null>(null)
   const [routine, setRoutine] = useState<RoutineLength | null>(null)
   const [complete, setComplete] = useState(false)
+  const [prefsNote, setPrefsNote] = useState('')
+  const [hydrated, setHydrated] = useState(false)
+
+  useEffect(() => {
+    const saved = readRegimenPrefs()
+    if (saved) {
+      setSkinType(saved.skinType)
+      setConcern(saved.concern)
+      setRoutine(saved.routine)
+      setStep(saved.complete ? 2 : saved.step)
+      setComplete(saved.complete)
+    }
+    setHydrated(true)
+  }, [])
+
+  useEffect(() => {
+    if (!hydrated) return
+    if (!skinType && !concern && !routine && !complete) return
+    saveRegimenPrefs({ skinType, concern, routine, step, complete })
+  }, [hydrated, skinType, concern, routine, step, complete])
 
   const plan = useMemo(() => {
     if (!complete || !skinType || !concern || !routine) return null
@@ -82,6 +105,14 @@ export function Quiz() {
     setConcern(null)
     setRoutine(null)
     setComplete(false)
+    setPrefsNote('')
+    clearRegimenPrefs()
+  }
+
+  function clearSavedSettings() {
+    clearAllPrefs()
+    reset()
+    setPrefsNote('Saved settings were cleared from this browser.')
   }
 
   const canContinue =
@@ -199,6 +230,13 @@ export function Quiz() {
               </button>
             )}
           </div>
+          <p className="quiz-saved-note">
+            Answers stay in this browser so the finder can pre-fill them next time.
+          </p>
+          <button className="btn btn-ghost" type="button" onClick={clearSavedSettings}>
+            Clear my saved settings
+          </button>
+          {prefsNote && <p role="status">{prefsNote}</p>}
         </div>
       ) : (
         <div className="regimen-result">
@@ -211,10 +249,17 @@ export function Quiz() {
                 <li key={note}>{note}</li>
               ))}
             </ul>
-            <button className="btn btn-ghost" type="button" onClick={reset}>
-              Retake the quiz
-            </button>
+            <div className="quiz-actions">
+              <button className="btn btn-ghost" type="button" onClick={reset}>
+                Retake the quiz
+              </button>
+              <button className="btn btn-ghost" type="button" onClick={clearSavedSettings}>
+                Clear my saved settings
+              </button>
+            </div>
+            {prefsNote && <p role="status">{prefsNote}</p>}
           </div>
+          <NewsletterForm source="regimen-finder" />
           <p className="inline-disclosure">
             FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you buy through
             the recommendation links below, at no extra cost to you.

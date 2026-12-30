@@ -1,6 +1,46 @@
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact'
 import { legalHref } from '../lib/legalRoute'
 import { Monogram } from './Monogram'
+import { NewsletterForm } from './NewsletterForm'
+
+const socialLinks = [
+  {
+    href: 'https://www.facebook.com/profile.php?id=61598342093328',
+    label: 'The Glam Affair Luxury on Facebook',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M14.5 8.5V6.8c0-.7.5-1.3 1.2-1.3H17V3h-2.2C12.6 3 11 4.6 11 6.8v1.7H9v2.7h2V21h3.5v-9.8h2.3l.4-2.7h-2.7z"
+        />
+      </svg>
+    ),
+  },
+  {
+    href: 'https://www.youtube.com/@theglamaffairluxury',
+    label: 'The Glam Affair Luxury on YouTube',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"
+        />
+      </svg>
+    ),
+  },
+  {
+    href: 'https://www.pinterest.com/theglamaffairluxury/',
+    label: 'The Glam Affair Luxury on Pinterest',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.9 0-2.7l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.3-.9 3.5-.3 1.1.5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.7 0-2.4-1.8-4.2-4.3-4.2-2.9 0-4.7 2.2-4.7 4.5 0 .9.3 1.8.8 2.3.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 4 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-.9 2.2-1.4 3A9 9 0 1 0 12 3z"
+        />
+      </svg>
+    ),
+  },
+]
 
 export function Footer() {
   return (
@@ -17,10 +57,26 @@ export function Footer() {
           <p className="script-line">Never Settle for Ordinary.</p>
         </div>
       </div>
+      <NewsletterForm source="footer" />
+      <nav className="footer-social" aria-label="Social media">
+        {socialLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={link.label}
+          >
+            {link.icon}
+          </a>
+        ))}
+      </nav>
       <nav className="footer-links" aria-label="Site, legal, and contact">
         <a href="/about/">About</a>
         <a href="/medical-grade-skincare/">Skincare</a>
         <a href="/treatments/">Treatments</a>
+        <a href="/treatment-centers/">Treatment centers</a>
+        <a href="/partner/">Partner With Us</a>
         <a href="/guides/">Guides</a>
         <a href={legalHref('privacy')}>Privacy Policy</a>
         <a href={legalHref('terms')}>Terms of Service</a>

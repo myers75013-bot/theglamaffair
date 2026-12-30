@@ -172,7 +172,7 @@ export const seoRoutes: SeoRoute[] = [
       'Aesthetic clinics and medspas can contact The Glam Affair Luxury to introduce their practice and inquire about a featured listing.',
     h1: 'Partner with The Glam Affair Luxury',
     breadcrumbs: crumbs({ name: 'Partner', path: '/partner/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
   {
     path: '/about/',
@@ -187,10 +187,10 @@ export const seoRoutes: SeoRoute[] = [
     path: '/privacy/',
     title: 'Privacy Policy | The Glam Affair Luxury',
     description:
-      'Read how The Glam Affair Luxury handles location searches, browser storage, hosting data, email, and information shared with third-party sites.',
+      'Read how The Glam Affair Luxury handles location searches, saved device settings, newsletter and partner forms, hosting data, email, and third-party sites.',
     h1: 'Privacy Policy',
     breadcrumbs: crumbs({ name: 'Privacy Policy', path: '/privacy/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
   {
     path: '/terms/',
@@ -199,7 +199,7 @@ export const seoRoutes: SeoRoute[] = [
       'Read the terms for using The Glam Affair Luxury, including our medical disclaimer, affiliate disclosure, and trademark information.',
     h1: 'Terms of Service',
     breadcrumbs: crumbs({ name: 'Terms of Service', path: '/terms/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2026-12-30',
   },
 ]
 

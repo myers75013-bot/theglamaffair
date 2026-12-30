@@ -56,7 +56,7 @@ export async function geocodeQuery(
   }
 
   const countryCode = options.countryCode?.toUpperCase()
-  if (countryCode === 'US' && isUsZip(trimmed)) {
+  if ((!countryCode || countryCode === 'US') && isUsZip(trimmed)) {
     try {
       return await geocodeZip(trimmed.slice(0, 5), signal)
     } catch {

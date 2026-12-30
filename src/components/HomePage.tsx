@@ -1,3 +1,4 @@
+import { FindNearbyButton } from './FindNearbyButton'
 import { Monogram } from './Monogram'
 
 const hubs = [
@@ -63,6 +64,7 @@ export function HomePage() {
             <a className="btn btn-ghost" href="/medical-grade-skincare/">
               Browse the curated shop
             </a>
+            <FindNearbyButton label="Find providers near you" />
           </div>
         </div>
         <figure className="hero-atelier">
@@ -102,6 +104,23 @@ export function HomePage() {
               </a>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="section section-cream" aria-labelledby="home-clinics">
+        <div className="section-heading">
+          <p className="eyebrow">For clinics</p>
+          <h2 id="home-clinics">Feature your practice</h2>
+          <p>
+            Aesthetic clinics can ask about a labeled Featured or Spotlight placement in the
+            treatment-center directory and Find Nearby. The first five partners receive the founding
+            Featured offer.
+          </p>
+          <p>
+            <a className="btn btn-gold" href="/partner/">
+              See partnership options
+            </a>
+          </p>
         </div>
       </section>
     </>

@@ -879,6 +879,7 @@ legend {
 
 .concern-filter select,
 .partner-form input,
+.partner-form select,
 .partner-form textarea {
   min-height: 44px;
   border: 1px solid rgba(28, 22, 18, 0.18);
@@ -1262,6 +1263,128 @@ legend {
 .site-footer {
   padding: 48px 0 36px;
   border-top: 1px solid var(--line);
+}
+
+.newsletter {
+  margin: 28px 0 8px;
+  max-width: 42rem;
+}
+
+.newsletter h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--gold-soft);
+}
+
+.newsletter form,
+.partner-form {
+  position: relative;
+}
+
+.newsletter label,
+.newsletter-consent,
+.partner-consent {
+  display: grid;
+  gap: 6px;
+}
+
+.newsletter label {
+  margin-top: 12px;
+}
+
+.newsletter input[type='email'],
+.partner-form select {
+  min-height: 46px;
+  border: 1px solid rgba(28, 22, 18, 0.2);
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 10px;
+}
+
+.site-footer .newsletter input[type='email'] {
+  border-color: var(--line);
+  background: var(--marble);
+  color: var(--ivory);
+}
+
+.newsletter-consent,
+.partner-consent {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.newsletter .btn,
+.newsletter-note,
+.newsletter .form-error {
+  margin-top: 12px;
+}
+
+.newsletter-note a,
+.site-footer .newsletter a {
+  color: var(--gold-soft);
+}
+
+.section-cream .newsletter h2 {
+  color: var(--ink);
+}
+
+.section-cream .newsletter-note a,
+.section-cream .newsletter .form-error a {
+  color: #7a5a28;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 4px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--gold-soft);
+}
+
+.footer-social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.product-sold-out {
+  margin: 8px 0 0;
+  color: #8a3030;
+  font-weight: 600;
+}
+
+.section-dark .product-sold-out {
+  color: var(--blush-soft);
+}
+
+.partner-terms {
+  max-width: 72ch;
+  margin: 22px 0 0;
+}
+
+.nearby-actions {
+  margin: 8px 20px 0;
+}
+
+.quiz-saved-note {
+  margin: 16px 0 8px;
 }
 
 .site-footer .fine-print,

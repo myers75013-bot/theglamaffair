@@ -22,6 +22,18 @@ export interface FindTarget {
   locator?: BrandLocator
 }
 
+export const nearbySearchTarget: FindTarget = {
+  id: 'find-nearby',
+  name: 'Clinics and studios near you',
+  brand: 'The Glam Affair Luxury',
+  categoryLabel: 'Find Nearby',
+  priceLabel: 'Nearby search',
+  officialUrl: 'https://theglamaffair.com/treatment-centers/',
+  ctaLabel: 'View treatment centers',
+  kind: 'treatment',
+  mapsQuery: 'med spa',
+}
+
 export function targetFromCatalog(item: CatalogItem): FindTarget {
   return {
     id: item.id,

@@ -7,7 +7,7 @@ export function LegalPage({ view }: { view: LegalView }) {
       <p className="eyebrow">{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</p>
       <h1>{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</h1>
       <p className="legal-updated">
-        Last updated {view === 'privacy' ? 'December 28, 2026' : 'December 29, 2026'}
+        Last updated December 30, 2026
       </p>
       {view === 'privacy' ? <PrivacyCopy /> : <TermsCopy />}
       <p className="legal-switch">
@@ -26,7 +26,8 @@ function PrivacyCopy() {
     <div className="legal-copy">
       <p>
         The Glam Affair Luxury is an editorial affiliate site. This policy explains what the site
-        does with information when you browse, use Find Nearby, or write to us.
+        does with information when you browse, use Find Nearby, join the newsletter, save settings on
+        your device, or write to us.
       </p>
 
       <h2>Who we are</h2>
@@ -34,6 +35,18 @@ function PrivacyCopy() {
         This site is operated by The Glam Affair Luxury, owned by Jennifer Michelle Myers, 1314 W
         McDermott Dr Ste 106-138, Allen, TX 75013. Privacy questions and requests:{' '}
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+      </p>
+
+      <h2>Country preselection for Find Nearby</h2>
+      <p>
+        When Find Nearby opens and you have not already saved a country choice, the browser asks
+        api.country.is for a country code based on the visitor’s IP address. That lookup is used only
+        to preselect the map country. The site does not store or log the IP address, and it sends
+        nothing else to that service. Only the country code is kept, on your device, in the saved
+        settings described below. If the lookup fails or is blocked, the site guesses a country from
+        the browser timezone or language, then falls back to the United States. A saved preference or
+        a country you choose yourself always wins over detection. Clear my saved settings removes the
+        stored country code.
       </p>
 
       <h2>Find Nearby and third-party map services</h2>
@@ -44,8 +57,9 @@ function PrivacyCopy() {
       </p>
       <ul>
         <li>
-          When the United States is selected, a U.S. ZIP code is sent to Zippopotam to resolve the
-          ZIP into a city and coordinates. Other postal codes are not sent to Zippopotam.
+          When the United States is selected, or when no country is selected, a U.S. ZIP code is sent
+          to Zippopotam to resolve the ZIP into a city and coordinates. Other postal codes are not
+          sent to Zippopotam.
         </li>
         <li>
           A postal code, city, or country is sent to Nominatim / OpenStreetMap to resolve
@@ -71,17 +85,21 @@ function PrivacyCopy() {
         destination or search query you chose to open.
       </p>
 
-      <h2>What stays in this browser session</h2>
+      <h2>Saved settings on this device</h2>
       <p>
-        After a successful place lookup, Find Nearby stores the resolved place in this browser’s{' '}
-        <code>sessionStorage</code> under the key <code>glam-nearby-place</code>. That saved place
-        can include coordinates, a label, city, state, postal code, country, and country code. It is kept only for the current
-        browser session so a later Find Nearby search can reuse it.
+        The Skin Regimen Finder and Find Nearby can save your choices in this browser’s{' '}
+        <code>localStorage</code> under the key <code>ga:prefs:v1</code>. Finder settings can include
+        skin type, concern, routine length, the current step, and whether results were shown. Find
+        Nearby settings can include country, location text, the treatment or product the search was
+        opened for, radius, units, and the resolved place. A resolved place can include coordinates, a
+        label, city, state, postal code, country, and country code. The detected country code is kept
+        in the same saved settings so the country lookup runs at most once until you clear them.
       </p>
       <p>
-        The saved place is never sent to a Glam Affair server. The site does not store it in cookies
-        or in <code>localStorage</code>. Closing the browser session clears it. You can also
-        clear site data for this page in the browser.
+        These settings stay on your device. They are not sent to a Glam Affair server. Nothing is
+        stored server-side for this feature. If the browser blocks storage, the finder and Find Nearby
+        still work for the current visit and simply do not remember the choices. Use Clear my saved
+        settings on either feature, or clear site data for this page, to remove them.
       </p>
 
       <h2>Hosting and technical data</h2>
@@ -91,10 +109,37 @@ function PrivacyCopy() {
         protect the site. We do not use advertising or analytics trackers.
       </p>
 
+      <h2>AvantLink verification</h2>
+      <p>
+        The homepage temporarily loads an AvantLink verification script from classic.avantlink.com so
+        the affiliate program can confirm the site. That request can reveal ordinary technical details,
+        such as IP address and browser type, to AvantLink. The script is not an analytics tracker and
+        is not loaded on other pages.
+      </p>
+
       <h2>Email</h2>
       <p>
         If you write to us, we use your message and contact details only to respond and keep ordinary
         business records.
+      </p>
+
+      <h2>Newsletter</h2>
+      <p>
+        If you join The Glam Affair Luxury newsletter, we collect your email address, a record of
+        consent, the page you signed up from, and whether the signup came from the footer or the Skin
+        Regimen Finder. We use that information only to send skincare guides, curated edits, and news,
+        and to keep a record of the signup. You can unsubscribe at any time by writing to{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+      </p>
+
+      <h2>Form submissions</h2>
+      <p>
+        Newsletter and partner form submissions are stored in The Glam Affair Luxury’s Google account
+        (Google Sheets) and emailed to{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. They are used only for the newsletter or the
+        inquiry. You can unsubscribe or ask for deletion at{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. If the form cannot be sent, the page offers a
+        prefilled email to the same address.
       </p>
 
       <h2>Affiliate links and merchant sites</h2>
@@ -107,9 +152,12 @@ function PrivacyCopy() {
 
       <h2>Partner inquiries</h2>
       <p>
-        The partner form does not submit to a Glam Affair inbox. It opens your email app with a
-        message addressed to{' '}
-        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. What you send is handled as ordinary email.
+        A partner inquiry includes the clinic name, contact name, email, city, website, tier interest,
+        message, and consent. Those submissions are stored in The Glam Affair Luxury’s Google account
+        (Google Sheets) and emailed to{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>, and they are used only to respond to the
+        inquiry. You can ask for deletion at that address. If the form cannot be sent, the page
+        offers a prefilled email to the same inbox.
       </p>
 
       <h2>Children</h2>
@@ -126,7 +174,7 @@ function PrivacyCopy() {
         advertising, or certain profiling. We do not sell personal data, including precise
         geolocation data, and we do not use it for targeted advertising. Location details you enter
         in Find Nearby are sent directly from your browser to the third-party map services listed
-        above and are kept only in your browser session. To make a request, email{' '}
+        above and may be kept in saved settings on your device. To make a request, email{' '}
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. We will respond within 45 days. If we decline
         a request, you may appeal by replying to our decision, and you may contact the Texas
         Attorney General.
@@ -208,10 +256,13 @@ function TermsCopy() {
 
       <h2>Partner form</h2>
       <p>
-        A Featured or Spotlight placement inquiry opens your email app so you can write to{' '}
-        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. Sending the form on this page does not by
-        itself deliver a message to a server inbox, and this site does not take payment for a
-        placement.
+        A Featured or Spotlight placement inquiry asks for the clinic, contact, email, city, website,
+        tier interest, message, and consent. The inquiry is stored for The Glam Affair Luxury and
+        emailed to <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. If the form cannot be sent, the page
+        offers a prefilled email to that address. This site does not take payment for a placement. Every
+        placement is a flat monthly advertising fee with no setup fee, month-to-month, and you can
+        cancel anytime. The fee never depends on patient referrals, consultations, leads, or procedure
+        revenue. Sponsored listings are clearly labeled.
       </p>
 
       <h2>Acceptable use</h2>

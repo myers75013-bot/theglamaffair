@@ -20,9 +20,15 @@ import { curatedNearby, type CuratedNearbyItem } from '../lib/curatedNearby'
 import { directoryRegions, usesMiles } from '../data/regions'
 import { legalHref } from '../lib/legalRoute'
 import { sponsorTierLabel } from '../lib/sponsors'
+import { detectVisitorCountry, listedCountry } from '../lib/countryDetect'
+import {
+  clearAllPrefs,
+  readNearbyPrefs,
+  saveNearbyPrefs,
+  type NearbyPrefs,
+} from '../lib/prefs'
 import { NearbyMap } from './NearbyMap'
 
-const STORAGE_KEY = 'glam-nearby-place'
 const RADII = [10, 25, 50]
 
 interface FindNearbyDrawerProps {
@@ -30,28 +36,73 @@ interface FindNearbyDrawerProps {
   onClose: () => void
 }
 
+function initialNearby(): NearbyPrefs {
+  const saved = readNearbyPrefs()
+  if (saved) return saved
+  return {
+    countryCode: 'US',
+    countrySaved: false,
+    detectedCountry: '',
+    query: '',
+    radius: 25,
+    unit: 'mi',
+    unitLocked: false,
+    treatmentId: '',
+    place: null,
+  }
+}
+
 export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
   const titleId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const countryChosenRef = useRef(false)
+  const [saved] = useState(initialNearby)
+  const savedRef = useRef(saved)
 
-  const [query, setQuery] = useState(() => readSavedPlace()?.zip || readSavedPlace()?.label || '')
-  const [countryCode, setCountryCode] = useState(() => readSavedPlace()?.countryCode || '')
-  const [unit, setUnit] = useState<DistanceUnit>(() =>
-    readSavedPlace()?.countryCode && !usesMiles(readSavedPlace()?.countryCode) ? 'km' : 'mi',
-  )
-  const [unitLocked, setUnitLocked] = useState(false)
-  const [radius, setRadius] = useState(25)
-  const [place, setPlace] = useState<GeoPoint | null>(() => readSavedPlace())
+  const [query, setQuery] = useState(() => saved.query || saved.place?.zip || saved.place?.label || '')
+  const [countryCode, setCountryCode] = useState(() => {
+    if (saved.countrySaved) return saved.countryCode
+    if (saved.detectedCountry) return listedCountry(saved.detectedCountry)
+    return 'US'
+  })
+  const [unit, setUnit] = useState<DistanceUnit>(() => saved.unit)
+  const [unitLocked, setUnitLocked] = useState(() => saved.unitLocked)
+  const [radius, setRadius] = useState(() => saved.radius)
+  const [place, setPlace] = useState<GeoPoint | null>(() => saved.place)
   const [providers, setProviders] = useState<NearbyProvider[]>([])
   const [curated, setCurated] = useState<CuratedNearbyItem[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'locating' | 'searching' | 'ready' | 'error'>('idle')
   const [message, setMessage] = useState('')
+  const [prefsNote, setPrefsNote] = useState('')
   const radiusMi = milesFromUnit(radius, unit)
+  const countrySavedRef = useRef(saved.countrySaved)
+  const detectedCountryRef = useRef(saved.detectedCountry)
 
   const mapsUrl = useMemo(() => (place ? googleMapsSearchUrl(target, place) : ''), [place, target])
+  const siteLink = target.officialUrl.startsWith('https://theglamaffair.com/')
+
+  const persist = useCallback(
+    (patch: Partial<NearbyPrefs>) => {
+      const next: NearbyPrefs = {
+        countryCode: patch.countryCode ?? countryCode,
+        countrySaved: patch.countrySaved ?? countrySavedRef.current,
+        detectedCountry: patch.detectedCountry ?? detectedCountryRef.current,
+        query: patch.query ?? query,
+        radius: patch.radius ?? radius,
+        unit: patch.unit ?? unit,
+        unitLocked: patch.unitLocked ?? unitLocked,
+        treatmentId: patch.treatmentId ?? target.id,
+        place: patch.place === undefined ? place : patch.place,
+      }
+      countrySavedRef.current = next.countrySaved
+      detectedCountryRef.current = next.detectedCountry
+      saveNearbyPrefs(next)
+    },
+    [countryCode, place, query, radius, target.id, unit, unitLocked],
+  )
 
   useEffect(() => {
     closeRef.current?.focus()
@@ -67,6 +118,37 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
       abortRef.current?.abort()
     }
   }, [onClose])
+
+  useEffect(() => {
+    const saved = savedRef.current
+    if (saved.countrySaved || saved.detectedCountry) {
+      saveNearbyPrefs({ ...saved, treatmentId: target.id })
+      return
+    }
+    let cancelled = false
+    void detectVisitorCountry().then((code) => {
+      if (cancelled || countryChosenRef.current) return
+      const next = listedCountry(code)
+      const latest = readNearbyPrefs()
+      setCountryCode(next)
+      if (!latest?.unitLocked) setUnit(usesMiles(next) ? 'mi' : 'km')
+      detectedCountryRef.current = next
+      saveNearbyPrefs({
+        countryCode: next,
+        countrySaved: false,
+        detectedCountry: next,
+        query: latest?.query ?? '',
+        radius: latest?.radius ?? 25,
+        unit: latest?.unitLocked ? latest.unit : usesMiles(next) ? 'mi' : 'km',
+        unitLocked: Boolean(latest?.unitLocked),
+        treatmentId: target.id,
+        place: latest?.place ?? null,
+      })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [target.id])
 
   const runSearch = useCallback(
     async (nextPlace: GeoPoint, nextRadiusMi: number) => {
@@ -98,7 +180,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
             ? sponsorCount
               ? `${sponsorCount} paid ${sponsorCount === 1 ? 'placement' : 'placements'} listed first, then ${curatedCount - sponsorCount} curated ${curatedCount - sponsorCount === 1 ? 'listing' : 'listings'} and ${result.providers.length} mapped ${result.providers.length === 1 ? 'provider' : 'providers'} near ${nextPlace.label}.`
               : `${curatedCount} curated ${curatedCount === 1 ? 'listing' : 'listings'} and ${result.providers.length} mapped ${result.providers.length === 1 ? 'provider' : 'providers'} near ${nextPlace.label}, nearest first.`
-            : `No curated or mapped clinics turned up within ${formatDistance(nextRadiusMi, unit)}. Use the Google Maps search or the official locator below.`,
+            : `No curated or mapped clinics turned up within ${formatDistance(nextRadiusMi, unit)} of ${nextPlace.label}. Use the Google Maps search or the official locator below.`,
         )
       } catch {
         window.clearTimeout(timeout)
@@ -129,10 +211,16 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
     try {
       const coords = await readBrowserLocation()
       const nextPlace = await reverseGeocode(coords.lat, coords.lon)
+      const nextCountry = nextPlace.countryCode || countryCode
       setPlace(nextPlace)
-      savePlace(nextPlace)
-      setCountryCode(nextPlace.countryCode || '')
+      setCountryCode(nextCountry)
       setQuery(nextPlace.zip || nextPlace.label)
+      persist({
+        place: nextPlace,
+        countryCode: nextCountry,
+        countrySaved: true,
+        query: nextPlace.zip || nextPlace.label,
+      })
     } catch (error) {
       setStatus('error')
       setMessage(error instanceof Error ? error.message : 'Location is unavailable.')
@@ -143,11 +231,13 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
     event.preventDefault()
     setStatus('searching')
     setMessage('Finding that place…')
+    persist({ query })
     try {
       const nextPlace = await geocodeQuery(query, undefined, { countryCode: countryCode || undefined })
       setPlace(nextPlace)
-      savePlace(nextPlace)
-      setCountryCode(nextPlace.countryCode || countryCode)
+      const nextCountry = nextPlace.countryCode || countryCode
+      setCountryCode(nextCountry)
+      persist({ place: nextPlace, query, countryCode: nextCountry })
     } catch (error) {
       setStatus('error')
       setMessage(error instanceof Error ? error.message : 'That place could not be found.')
@@ -158,6 +248,54 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
     setSelectedId(id)
     const card = listRef.current?.querySelector(`[data-provider-id="${cssEscape(id)}"]`)
     card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }
+
+  function clearSavedSettings() {
+    clearAllPrefs()
+    countryChosenRef.current = false
+    countrySavedRef.current = false
+    detectedCountryRef.current = ''
+    savedRef.current = {
+      countryCode: 'US',
+      countrySaved: false,
+      detectedCountry: '',
+      query: '',
+      radius: 25,
+      unit: 'mi',
+      unitLocked: false,
+      treatmentId: '',
+      place: null,
+    }
+    setQuery('')
+    setCountryCode('US')
+    setUnit('mi')
+    setUnitLocked(false)
+    setRadius(25)
+    setPlace(null)
+    setProviders([])
+    setCurated([])
+    setSelectedId(null)
+    setStatus('idle')
+    setMessage('')
+    setPrefsNote('Saved settings were cleared from this browser.')
+    void detectVisitorCountry().then((code) => {
+      if (countryChosenRef.current) return
+      const next = listedCountry(code)
+      setCountryCode(next)
+      setUnit(usesMiles(next) ? 'mi' : 'km')
+      detectedCountryRef.current = next
+      saveNearbyPrefs({
+        countryCode: next,
+        countrySaved: false,
+        detectedCountry: next,
+        query: '',
+        radius: 25,
+        unit: usesMiles(next) ? 'mi' : 'km',
+        unitLocked: false,
+        treatmentId: target.id,
+        place: null,
+      })
+    })
   }
 
   return (
@@ -180,7 +318,12 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
             </p>
           </div>
           <div className="nearby-header-actions">
-            <a className="btn btn-gold" href={target.officialUrl} target="_blank" rel="sponsored noopener noreferrer">
+            <a
+              className="btn btn-gold"
+              href={target.officialUrl}
+              target={siteLink ? undefined : '_blank'}
+              rel={siteLink ? undefined : 'sponsored noopener noreferrer'}
+            >
               {target.ctaLabel}
             </a>
             <button ref={closeRef} className="btn btn-ghost" type="button" onClick={onClose}>
@@ -197,14 +340,30 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
             Postal code, city, or country
             <input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                persist({ query: event.target.value })
+              }}
               placeholder="75013, Paris, or Dubai"
               autoComplete="postal-code"
             />
           </label>
           <label className="nearby-country">
             Country
-            <select value={countryCode} onChange={(event) => setCountryCode(event.target.value)}>
+            <select
+              value={countryCode}
+              onChange={(event) => {
+                const next = event.target.value
+                countryChosenRef.current = true
+                setCountryCode(next)
+                if (!unitLocked) setUnit(usesMiles(next) || !next ? 'mi' : 'km')
+                persist({
+                  countryCode: next,
+                  countrySaved: true,
+                  unit: unitLocked ? unit : usesMiles(next) || !next ? 'mi' : 'km',
+                })
+              }}
+            >
               <option value="">Any country</option>
               {directoryRegions.map((region) => (
                 <option key={region.countryCode} value={region.countryCode}>
@@ -218,7 +377,9 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
             <select
               value={radius}
               onChange={(event) => {
-                setRadius(Number(event.target.value))
+                const next = Number(event.target.value)
+                setRadius(next)
+                persist({ radius: next })
               }}
             >
               {RADII.map((value) => (
@@ -233,8 +394,10 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
             <select
               value={unit}
               onChange={(event) => {
+                const next = event.target.value as DistanceUnit
                 setUnitLocked(true)
-                setUnit(event.target.value as DistanceUnit)
+                setUnit(next)
+                persist({ unit: next, unitLocked: true })
               }}
             >
               <option value="mi">Miles</option>
@@ -250,10 +413,20 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
           {message || 'Share a location or enter a postal code, city, or country to see clinics and studios on the map.'}
         </p>
         <p className="nearby-privacy">
-          Location and postal-code lookups use third-party map and directory services and are saved only in
-          the current browser session (<code>sessionStorage</code>). See the{' '}
+          Find Nearby settings, including country, location text, and radius, stay in this browser’s
+          local storage. The country may be preselected from a country-only lookup. See the{' '}
           <a href={legalHref('privacy')} onClick={onClose}>Privacy Policy</a>.
         </p>
+        <p className="nearby-actions">
+          <button className="btn btn-ghost" type="button" onClick={clearSavedSettings}>
+            Clear my saved settings
+          </button>
+        </p>
+        {prefsNote && (
+          <p className="nearby-privacy" role="status">
+            {prefsNote}
+          </p>
+        )}
         <p className="nearby-privacy">
           FTC affiliate disclosure: shop and booking links may earn The Glam Affair Luxury a
           commission, at no extra cost to you. Some clinic listings are paid placements, labeled
@@ -426,27 +599,6 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
       </aside>
     </div>
   )
-}
-
-function readSavedPlace(): GeoPoint | null {
-  if (typeof sessionStorage === 'undefined') return null
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as GeoPoint
-    if (!Number.isFinite(parsed.lat) || !Number.isFinite(parsed.lon) || !parsed.label) return null
-    return parsed
-  } catch {
-    return null
-  }
-}
-
-function savePlace(place: GeoPoint) {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(place))
-  } catch {
-    // Ignore private-mode storage failures.
-  }
 }
 
 function cssEscape(value: string): string {

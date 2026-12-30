@@ -4,6 +4,7 @@ import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
 import { FeaturedClinics } from './FeaturedClinics'
+import { FindNearbyButton } from './FindNearbyButton'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily }) {
@@ -52,6 +53,9 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
               Compare products in <a href="/treatments/injectables/botox-vs-xeomin/">Botox vs. Xeomin</a>.
             </>
           )}
+        </p>
+        <p>
+          <FindNearbyButton />
         </p>
       </div>
 

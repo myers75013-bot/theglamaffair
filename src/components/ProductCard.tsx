@@ -25,6 +25,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
       </p>
       {item.size && <p className="product-size">{item.size}</p>}
       {item.couponCode && <p className="product-coupon">Coupon {item.couponCode}</p>}
+      {item.soldOut && <p className="product-sold-out">Currently sold out at retailer</p>}
       <p>{item.summary}</p>
       <ul className="active-list">
         {item.actives.map((active) => (

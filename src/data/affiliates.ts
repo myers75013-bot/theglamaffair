@@ -68,6 +68,8 @@ export interface CatalogItem {
   affiliateUrl: string
   /** Shown on the card when the merchant issued a checkout code. */
   couponCode?: string
+  /** Shown on the card when the retailer page is sold out. The shop link stays in place. */
+  soldOut?: boolean
   ctaLabel:
     | 'Shop Now'
     | 'View Treatment'
@@ -794,6 +796,7 @@ export const catalog: CatalogItem[] = [
     officialUrl: 'https://mixsoon.us/products/mixsoon-bean-essence-50ml',
     affiliateUrl: 'https://mixsoon.us/products/mixsoon-bean-essence-50ml?sca_ref=13045594.qlWUrY2HwOHaeFys',
     couponCode: 'JENNIFERMYERS10',
+    soldOut: true,
     ctaLabel: 'Shop Now',
     kind: 'product',
   },

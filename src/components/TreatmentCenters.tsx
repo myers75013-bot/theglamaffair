@@ -7,6 +7,7 @@ import { treatments } from '../data/treatments'
 import { telHref } from '../lib/nearby'
 import { activeSponsors, httpsUrl, sponsorCoversTreatment, sponsorTierLabel } from '../lib/sponsors'
 import { DirectoryFilters, readDirectoryQuery, type DirectoryFilterState } from './DirectoryFilters'
+import { FindNearbyButton } from './FindNearbyButton'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 
 function treatmentLabel(id: string): string {
@@ -77,6 +78,9 @@ export function TreatmentCenters() {
             how to choose an aesthetic doctor and check their credentials
           </a>
           .
+        </p>
+        <p>
+          <FindNearbyButton />
         </p>
       </div>
 
