@@ -86,7 +86,7 @@ export function Footer() {
         FTC affiliate disclosure: The Glam Affair Luxury is an editorial affiliate site. We may earn a
         commission when you buy through links to Obagi Medical, Le Mieux, IMAGE Skincare, mixsoon, ShapewearUSA,
         Alastin Skincare, EltaMD, Revision Skincare, SkinCeuticals, Dermlane, Skin Cabinet, DermAvenue, SkinMedica, iS CLINICAL,
-        Epicutis, skinbetter science, Pavise, True Beauty Lashes, LaserAway, Advanced Dermatology, OVME, or other brands and clinics, at
+        Epicutis, skinbetter science, Pavise, True Beauty Lashes, Modern Age Skin, LaserAway, Advanced Dermatology, OVME, or other brands and clinics, at
         no additional cost to you.
         Recommendations are based on published product information and skin-profile matching. They are
         not medical advice, a diagnosis, or a substitute for care from a licensed clinician. Prices
@@ -97,6 +97,7 @@ export function Footer() {
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®, IMAGE Skincare®,
         mixsoon, ShapewearUSA, ContourMD, Clearpoint Medical, Caromed, Fajas M & D,
         SkinMedica®, iS CLINICAL®, Epicutis®, skinbetter science®, Pavise®, True Beauty Lashes, True Glue,
+        Modern Age Skin,
         Dermlane, Skin Cabinet, DermAvenue,
         LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, Juvéderm®, Ultherapy®,
         Sofwave®, Morpheus8®, Sculptra®, Radiesse®, Profhilo®, Rejuran®, PicoWay®, BBL® HEROic, and

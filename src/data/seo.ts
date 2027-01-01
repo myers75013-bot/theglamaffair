@@ -44,7 +44,7 @@ export const seoRoutes: SeoRoute[] = [
       'Compare medical-grade cleansers, serums, moisturizers, and sunscreens from SkinCeuticals, Obagi, Alastin, EltaMD, Revision, and Le Mieux.',
     h1: 'Medical-grade skincare',
     breadcrumbs: crumbs({ name: 'Medical-grade skincare', path: '/medical-grade-skincare/' }),
-    lastmod: '2026-12-30',
+    lastmod: '2027-01-01',
   },
   {
     path: '/regimen-finder/',
@@ -181,7 +181,7 @@ export const seoRoutes: SeoRoute[] = [
       'Meet The Glam Affair Luxury, an independent editorial publisher owned by Jennifer Michelle Myers, and learn how we select products, clinics, and doctors.',
     h1: 'About The Glam Affair Luxury',
     breadcrumbs: crumbs({ name: 'About', path: '/about/' }),
-    lastmod: SEO_UPDATED,
+    lastmod: '2027-01-01',
   },
   {
     path: '/privacy/',
@@ -190,7 +190,7 @@ export const seoRoutes: SeoRoute[] = [
       'Read how The Glam Affair Luxury handles location searches, saved device settings, newsletter and partner forms, hosting data, email, and third-party sites.',
     h1: 'Privacy Policy',
     breadcrumbs: crumbs({ name: 'Privacy Policy', path: '/privacy/' }),
-    lastmod: '2026-12-30',
+    lastmod: '2027-01-01',
   },
   {
     path: '/terms/',
@@ -199,7 +199,7 @@ export const seoRoutes: SeoRoute[] = [
       'Read the terms for using The Glam Affair Luxury, including our medical disclaimer, affiliate disclosure, and trademark information.',
     h1: 'Terms of Service',
     breadcrumbs: crumbs({ name: 'Terms of Service', path: '/terms/' }),
-    lastmod: '2026-12-30',
+    lastmod: '2027-01-01',
   },
 ]
 

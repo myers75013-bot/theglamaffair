@@ -46,7 +46,8 @@ export function Shop() {
         <p>
           Obagi Medical, Le Mieux, IMAGE Skincare, mixsoon, Alastin, EltaMD, Revision Skincare, SkinCeuticals,
           SkinMedica, iS CLINICAL, Epicutis, skinbetter science, Pavise, True Beauty Lashes, LaserAway,
-          Advanced Dermatology, OVME, and additional aesthetic treatments. Filter by ritual step,
+          Advanced Dermatology, OVME, and additional aesthetic treatments. Modern Age Skin is luxury
+          cosmetic skincare for peri- and post-menopausal skin. Filter by ritual step,
           treatment type, or the concern you want to address. EltaMD UV Clear is a hybrid sunscreen
           with zinc oxide and octinoxate, not a mineral-only formula. mixsoon cards show coupon
           JENNIFERMYERS10. Several clinical products open at Dermlane, Skin Cabinet, or DermAvenue, and lash

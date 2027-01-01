@@ -7,7 +7,7 @@ export function LegalPage({ view }: { view: LegalView }) {
       <p className="eyebrow">{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</p>
       <h1>{view === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</h1>
       <p className="legal-updated">
-        Last updated December 30, 2026
+        Last updated January 1, 2027
       </p>
       {view === 'privacy' ? <PrivacyCopy /> : <TermsCopy />}
       <p className="legal-switch">
@@ -221,6 +221,7 @@ function TermsCopy() {
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®, IMAGE Skincare®,
         mixsoon, ShapewearUSA, ContourMD, Clearpoint Medical, Caromed, Fajas M & D,
         SkinMedica®, iS CLINICAL®, Epicutis®, skinbetter science®, Pavise®, True Beauty Lashes, True Glue,
+        Modern Age Skin,
         Dermlane, Skin Cabinet, DermAvenue,
         LaserAway®, Advanced Dermatology®, OVME®, Botox® Cosmetic, Xeomin®, Juvéderm®, Ultherapy®,
         Sofwave®, Morpheus8®, Sculptra®, Radiesse®, Profhilo®, Rejuran®, PicoWay®, BBL® HEROic, and

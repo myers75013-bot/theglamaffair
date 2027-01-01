@@ -8,7 +8,7 @@ export function AboutPage() {
       <MedicalDisclaimer />
       <p className="eyebrow">Editorial standards</p>
       <h1>About The Glam Affair Luxury</h1>
-      <p className="legal-updated">Updated December 29, 2026</p>
+      <p className="legal-updated">Updated January 1, 2027</p>
       <div className="legal-copy">
         <p>
           The Glam Affair Luxury, owned by Jennifer Michelle Myers, is an independent editorial and
@@ -19,7 +19,8 @@ export function AboutPage() {
         <h2>How products are selected</h2>
         <p>
           The curated shop includes published medical-grade and clinical skincare from brands whose
-          official product pages we can verify. Each listing keeps the product name, size, typical
+          official product pages we can verify. Modern Age Skin listings are luxury cosmetic
+          skincare for peri- and post-menopausal skin. Each listing keeps the product name, size, typical
           retail price, and active ingredients from those sources. Prices can change. We do not
           invent ratings, reviews, or clinical results.
         </p>
