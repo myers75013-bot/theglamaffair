@@ -26,6 +26,12 @@
  *
  * Example, after approval:
  *   affiliateUrl: "https://www.example-network.com/click?id=YOUR_ID&url=..."
+ *
+ * Legal rule for affiliate and shop links: service chains get product links only,
+ * never booking, consult, or treatment pages. Skin Cabinet: product pages only.
+ * Groupon: Goods deals only, never Local deals for medical-aesthetic treatments.
+ * LaserAway: retail skincare shop only, never treatment booking pages.
+ * This rule does not apply to non-affiliate Book a consult clinic links.
  */
 
 import { httpsUrl } from '../lib/outbound'

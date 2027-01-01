@@ -3,6 +3,14 @@ import type { BagItem } from '../lib/bag'
 /** Off until dropship checkout is ready. When false, the bag hides Checkout. */
 export const DROPSHIP_CHECKOUT_ENABLED = false
 
+/**
+ * Shopify Storefront API. Public token only — never an Admin API token.
+ * Leave the domain and token empty until launch. See docs/shopify-launch.md.
+ */
+export const SHOPIFY_STORE_DOMAIN = ''
+export const SHOPIFY_STOREFRONT_PUBLIC_TOKEN = ''
+export const SHOPIFY_API_VERSION = '2026-10'
+
 export interface CheckoutItem {
   id: string
   sku: string
@@ -10,12 +18,6 @@ export interface CheckoutItem {
   priceCents: number
   variant?: string
   shopifyVariantId?: string
-}
-
-/** Payment is not wired. Dropship checkout stays unavailable while the flag is off. */
-export function startCheckout(items: CheckoutItem[]): never {
-  void items
-  throw new Error('checkout disabled')
 }
 
 export function checkoutItems(items: BagItem[]): CheckoutItem[] {

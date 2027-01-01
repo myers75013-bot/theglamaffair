@@ -2256,6 +2256,11 @@ legend {
   color: #cbbfb2;
 }
 
+.bag-checkout-error {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
 .bag-qty {
   display: inline-flex;
   align-items: center;

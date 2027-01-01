@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useBag } from '../context/BagContext'
-import { DROPSHIP_CHECKOUT_ENABLED, checkoutItems, startCheckout } from '../data/commerce'
+import { checkoutItems } from '../data/commerce'
+import { dropshipCheckoutReady, startCheckout } from '../lib/shopifyCart'
 import {
   DROPSHIP_GROUP,
   consultBagItems,
@@ -23,6 +24,9 @@ export function BagView({ heading = true }: { heading?: boolean }) {
   const products = useMemo(() => productBagItems(items), [items])
   const [walkIndex, setWalkIndex] = useState<number | null>(null)
   const [visited, setVisited] = useState<string[]>([])
+  const [checkoutError, setCheckoutError] = useState('')
+  const [checkingOut, setCheckingOut] = useState(false)
+  const checkoutReady = dropshipCheckoutReady()
   const total = products.every((item) => lineTotal(item) !== null)
     ? products.reduce((sum, item) => sum + (lineTotal(item) ?? 0), 0)
     : null
@@ -50,7 +54,11 @@ export function BagView({ heading = true }: { heading?: boolean }) {
           {dropship.length > 0 && (
             <section className="bag-group bag-dropship" aria-labelledby="bag-dropship">
               <h3 id="bag-dropship">{DROPSHIP_GROUP}</h3>
-              <p className="bag-dropship-note">Ships directly from each brand's partner.</p>
+              <p className="bag-dropship-note">
+                {checkoutReady
+                  ? 'Secure checkout by Shopify. Each partner ships your items directly.'
+                  : "Ships directly from each brand's partner."}
+              </p>
               <ul>
                 {dropship.map((item) => (
                   <li key={item.id} className="bag-item">
@@ -93,14 +101,29 @@ export function BagView({ heading = true }: { heading?: boolean }) {
               <p className="bag-subtotal">
                 Subtotal {houseSubtotal === null ? 'unavailable' : formatMoney(houseSubtotal)}
               </p>
-              {DROPSHIP_CHECKOUT_ENABLED && (
-                <button
-                  className="btn btn-gold"
-                  type="button"
-                  onClick={() => startCheckout(checkoutItems(dropship))}
-                >
-                  Checkout
-                </button>
+              {checkoutReady && (
+                <>
+                  <button
+                    className="btn btn-gold"
+                    type="button"
+                    disabled={checkingOut}
+                    onClick={() => {
+                      setCheckoutError('')
+                      setCheckingOut(true)
+                      void startCheckout(checkoutItems(dropship)).catch((error: unknown) => {
+                        setCheckoutError(error instanceof Error ? error.message : 'Checkout could not start. Please try again.')
+                        setCheckingOut(false)
+                      })
+                    }}
+                  >
+                    Checkout
+                  </button>
+                  {checkoutError && (
+                    <p className="bag-checkout-error" role="alert">
+                      {checkoutError}
+                    </p>
+                  )}
+                </>
               )}
             </section>
           )}
