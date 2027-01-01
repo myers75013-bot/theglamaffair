@@ -1,5 +1,6 @@
 import { sponsorTierLabel, activeSponsors, httpsUrl } from '../lib/sponsors'
 import type { ClinicSponsor } from '../data/sponsors'
+import { OutboundLink } from './OutboundLink'
 
 export function FeaturedClinics({ treatmentIds }: { treatmentIds: string[] }) {
   const clinics = activeSponsors().filter(
@@ -47,14 +48,14 @@ function SponsorMention({ clinic }: { clinic: ClinicSponsor }) {
       </p>
       <div className="card-actions">
         {bookingUrl && (
-          <a className="btn btn-gold" href={bookingUrl} target="_blank" rel="sponsored noopener noreferrer">
+          <OutboundLink className="btn btn-gold" href={bookingUrl} kind="sponsored">
             Book now
-          </a>
+          </OutboundLink>
         )}
         {website && (
-          <a className="btn btn-ghost" href={website} target="_blank" rel="sponsored noopener noreferrer">
+          <OutboundLink className="btn btn-ghost" href={website} kind="sponsored">
             Clinic website
-          </a>
+          </OutboundLink>
         )}
       </div>
     </article>

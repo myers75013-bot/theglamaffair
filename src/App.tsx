@@ -12,6 +12,7 @@ import { NotFound } from './components/NotFound'
 import { Partner } from './components/Partner'
 import { Quiz } from './components/Quiz'
 import { RecoveryCompression } from './components/RecoveryCompression'
+import { ReturnNotice } from './components/ReturnNotice'
 import { Shop } from './components/Shop'
 import { TreatmentCenters } from './components/TreatmentCenters'
 import { Treatments } from './components/Treatments'
@@ -138,6 +139,7 @@ export default function App({ url }: { url?: string }) {
         {!route && <NotFound />}
       </main>
       <Footer />
+      <ReturnNotice />
     </FindNearbyProvider>
   )
 }

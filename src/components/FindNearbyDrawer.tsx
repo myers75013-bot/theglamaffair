@@ -28,6 +28,7 @@ import {
   type NearbyPrefs,
 } from '../lib/prefs'
 import { NearbyMap } from './NearbyMap'
+import { OutboundLink } from './OutboundLink'
 
 const RADII = [10, 25, 50]
 
@@ -318,14 +319,15 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
             </p>
           </div>
           <div className="nearby-header-actions">
-            <a
-              className="btn btn-gold"
-              href={target.officialUrl}
-              target={siteLink ? undefined : '_blank'}
-              rel={siteLink ? undefined : 'sponsored noopener noreferrer'}
-            >
-              {target.ctaLabel}
-            </a>
+            {siteLink ? (
+              <a className="btn btn-gold" href={target.officialUrl}>
+                {target.ctaLabel}
+              </a>
+            ) : (
+              <OutboundLink className="btn btn-gold" href={target.officialUrl} kind="sponsored" buyNotice>
+                {target.ctaLabel}
+              </OutboundLink>
+            )}
             <button ref={closeRef} className="btn btn-ghost" type="button" onClick={onClose}>
               Close
             </button>
@@ -506,22 +508,17 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                       {item.phone && telHref(item.phone) && <a href={telHref(item.phone)}>{item.phone}</a>}
                       {item.kind === 'sponsor' && item.bookingUrl ? (
                         <>
-                          <a
-                            className="btn btn-gold"
-                            href={item.bookingUrl}
-                            target="_blank"
-                            rel="sponsored noopener noreferrer"
-                          >
+                          <OutboundLink className="btn btn-gold" href={item.bookingUrl} kind="sponsored">
                             Book now
-                          </a>
-                          <a href={item.href} target="_blank" rel="sponsored noopener noreferrer">
+                          </OutboundLink>
+                          <OutboundLink href={item.href} kind="sponsored">
                             Clinic website
-                          </a>
+                          </OutboundLink>
                         </>
                       ) : (
-                        <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        <OutboundLink href={item.href} kind="external">
                           {item.kind === 'center' ? 'Center website' : 'Doctor profile'}
-                        </a>
+                        </OutboundLink>
                       )}
                     </div>
                   </article>
@@ -556,18 +553,13 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                       </a>
                     )}
                     {provider.website && (
-                      <a href={provider.website} target="_blank" rel="noopener noreferrer">
+                      <OutboundLink href={provider.website} kind="external">
                         Website
-                      </a>
+                      </OutboundLink>
                     )}
-                    <a
-                      className="btn btn-gold"
-                      href={googleMapsDirectionsUrl(provider)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <OutboundLink className="btn btn-gold" href={googleMapsDirectionsUrl(provider)} kind="external">
                       Directions
-                    </a>
+                    </OutboundLink>
                   </div>
                 </article>
               )
@@ -579,13 +571,13 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                   OpenStreetMap listings can be thin in some areas. Search the same request in Google Maps, or use the
                   brand’s official locator.
                 </p>
-                <a className="btn btn-gold" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                <OutboundLink className="btn btn-gold" href={mapsUrl} kind="external">
                   Search {target.mapsQuery} near {place.zip || place.label} in Google Maps
-                </a>
+                </OutboundLink>
                 {target.locator && (
-                  <a className="btn btn-ghost" href={target.locator.url} target="_blank" rel="noopener noreferrer">
+                  <OutboundLink className="btn btn-ghost" href={target.locator.url} kind="external">
                     {target.locator.label}
-                  </a>
+                  </OutboundLink>
                 )}
               </div>
             )}

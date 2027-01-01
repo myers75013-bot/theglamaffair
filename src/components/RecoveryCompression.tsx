@@ -1,4 +1,6 @@
 import { productUrl, recoveryGarments } from '../data/affiliates'
+import { BackToGlam } from './BackToGlam'
+import { OutboundLink } from './OutboundLink'
 
 export function RecoveryCompression() {
   return (
@@ -19,7 +21,8 @@ export function RecoveryCompression() {
       <p className="inline-disclosure">
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you buy through
         these ShapewearUSA links, at no extra cost to you. Coupon JENNIFERMYERS is shown on each
-        garment.
+        garment.{' '}
+        <BackToGlam />
       </p>
       <div className="product-grid">
         {recoveryGarments.map((item) => (
@@ -42,9 +45,9 @@ export function RecoveryCompression() {
               ))}
             </ul>
             <div className="card-actions">
-              <a className="btn btn-gold" href={productUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
+              <OutboundLink className="btn btn-gold" href={productUrl(item)} kind="sponsored" buyNotice>
                 Shop Now
-              </a>
+              </OutboundLink>
             </div>
           </article>
         ))}

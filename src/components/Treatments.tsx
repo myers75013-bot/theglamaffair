@@ -3,9 +3,11 @@ import { TREATMENT_FAMILIES, familyLabel, getItem, productUrl, type TreatmentFam
 import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
+import { BackToGlam } from './BackToGlam'
 import { FeaturedClinics } from './FeaturedClinics'
 import { FindNearbyButton } from './FindNearbyButton'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+import { OutboundLink } from './OutboundLink'
 
 export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily }) {
   const { openFindNearby } = useFindNearby()
@@ -77,7 +79,8 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
 
       <p className="inline-disclosure">
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you book or buy
-        through the treatment and aftercare links below, at no extra cost to you.
+        through the treatment and aftercare links below, at no extra cost to you.{' '}
+        <BackToGlam />
       </p>
 
       <FeaturedClinics treatmentIds={visible.map((treatment) => treatment.id)} />
@@ -115,22 +118,17 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
                         const product = getItem(id)
                         return (
                           <li key={id}>
-                            <a href={productUrl(product)} target="_blank" rel="sponsored noopener noreferrer">
+                            <OutboundLink href={productUrl(product)} kind="sponsored" buyNotice>
                               {product.brand} {product.name}
-                            </a>
+                            </OutboundLink>
                           </li>
                         )
                       })}
                     </ul>
                     <div className="card-actions">
-                      <a
-                        className="btn btn-gold"
-                        href={treatmentUrl(treatment)}
-                        target="_blank"
-                        rel="sponsored noopener noreferrer"
-                      >
+                      <OutboundLink className="btn btn-gold" href={treatmentUrl(treatment)} kind="sponsored" buyNotice>
                         {treatment.ctaLabel}
-                      </a>
+                      </OutboundLink>
                       <button
                         className="btn btn-ghost"
                         type="button"

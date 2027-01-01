@@ -1,3 +1,4 @@
+import { httpsUrl } from '../lib/outbound'
 import type { TreatmentFamily } from './affiliates'
 
 export interface TreatmentSpotlight {
@@ -320,18 +321,6 @@ export const treatments: TreatmentSpotlight[] = [
   },
 ]
 
-function asHttpsUrl(value: string): string | undefined {
-  const candidate = value.trim()
-  if (!candidate) return undefined
-  try {
-    const url = new URL(candidate)
-    if (url.protocol === 'https:') return url.toString()
-  } catch {
-    return undefined
-  }
-  return undefined
-}
-
 export function treatmentUrl(treatment: TreatmentSpotlight): string {
-  return asHttpsUrl(treatment.affiliateUrl) ?? asHttpsUrl(treatment.officialUrl) ?? 'https://theglamaffair.com/'
+  return httpsUrl(treatment.affiliateUrl) ?? httpsUrl(treatment.officialUrl) ?? 'https://theglamaffair.com/'
 }

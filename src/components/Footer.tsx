@@ -1,7 +1,9 @@
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact'
 import { legalHref } from '../lib/legalRoute'
+import { BackToGlam } from './BackToGlam'
 import { Monogram } from './Monogram'
 import { NewsletterForm } from './NewsletterForm'
+import { OutboundLink } from './OutboundLink'
 
 const socialLinks = [
   {
@@ -60,15 +62,9 @@ export function Footer() {
       <NewsletterForm source="footer" />
       <nav className="footer-social" aria-label="Social media">
         {socialLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={link.label}
-          >
+          <OutboundLink key={link.href} href={link.href} kind="external" aria-label={link.label}>
             {link.icon}
-          </a>
+          </OutboundLink>
         ))}
       </nav>
       <nav className="footer-links" aria-label="Site, legal, and contact">
@@ -91,7 +87,8 @@ export function Footer() {
         Recommendations are based on published product information and skin-profile matching. They are
         not medical advice, a diagnosis, or a substitute for care from a licensed clinician. Prices
         shown are typical retail figures and may change. Always read the product label and follow your
-        provider’s instructions, especially after an aesthetic treatment.
+        provider’s instructions, especially after an aesthetic treatment.{' '}
+        <BackToGlam />
       </p>
       <p className="trademark-notice">
         Obagi Medical®, SkinCeuticals®, Alastin Skincare®, EltaMD®, Revision Skincare®, Le Mieux®, IMAGE Skincare®,

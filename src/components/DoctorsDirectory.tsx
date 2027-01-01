@@ -5,6 +5,7 @@ import { countryName } from '../data/regions'
 import { treatments } from '../data/treatments'
 import { DirectoryFilters, readDirectoryQuery, type DirectoryFilterState } from './DirectoryFilters'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+import { OutboundLink } from './OutboundLink'
 
 function treatmentLabel(id: string): string {
   return treatments.find((treatment) => treatment.id === id)?.name ?? id
@@ -121,9 +122,9 @@ export function DoctorsDirectory() {
                   </p>
                 )}
                 <div className="card-actions">
-                  <a className="btn btn-gold" href={doctor.profileUrl} target="_blank" rel="noopener noreferrer">
+                  <OutboundLink className="btn btn-gold" href={doctor.profileUrl} kind="external">
                     View profile
-                  </a>
+                  </OutboundLink>
                 </div>
               </article>
             )

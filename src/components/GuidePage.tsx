@@ -7,7 +7,9 @@ import {
   type GuideInline,
 } from '../data/guides'
 import { treatmentArticleBySlug } from '../data/treatmentArticles'
+import { BackToGlam } from './BackToGlam'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+import { OutboundLink } from './OutboundLink'
 
 function RichText({ content }: { content: GuideInline[] }) {
   return (
@@ -15,17 +17,20 @@ function RichText({ content }: { content: GuideInline[] }) {
       {content.map((part, index) => {
         if (typeof part === 'string') return <span key={index}>{part}</span>
         const outbound = part.external || part.sponsored
+        if (outbound) {
+          return (
+            <OutboundLink
+              key={`${part.href}-${index}`}
+              href={part.href}
+              kind={part.sponsored ? 'sponsored' : 'external'}
+              buyNotice={Boolean(part.sponsored)}
+            >
+              {part.text}
+            </OutboundLink>
+          )
+        }
         return (
-          <a
-            key={`${part.href}-${index}`}
-            href={part.href}
-            {...(outbound
-              ? {
-                  target: '_blank',
-                  rel: part.sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer',
-                }
-              : {})}
-          >
+          <a key={`${part.href}-${index}`} href={part.href}>
             {part.text}
           </a>
         )
@@ -122,9 +127,9 @@ function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                       {item.brand} {item.name}
                     </a>
                     {' · '}
-                    <a href={productUrl(item)} target="_blank" rel="sponsored noopener noreferrer">
+                    <OutboundLink href={productUrl(item)} kind="sponsored" buyNotice>
                       {item.ctaLabel}
-                    </a>
+                    </OutboundLink>
                   </li>
                 )
               })}
@@ -154,7 +159,8 @@ export function GuidePage({ slug }: { slug: string }) {
           Disclosure: The Glam Affair Luxury may earn a commission if you buy or book through some
           links on this page, at no extra cost to you. Read{' '}
           <a href="/about/">our editorial standards</a> or the{' '}
-          <a href="/terms/">Terms of Service</a>.
+          <a href="/terms/">Terms of Service</a>.{' '}
+          <BackToGlam />
         </p>
       )}
       <p className="dek">
@@ -183,9 +189,9 @@ export function GuidePage({ slug }: { slug: string }) {
         <ul>
           {guide.sources.map((source) => (
             <li key={source.href}>
-              <a href={source.href} target="_blank" rel="noopener noreferrer">
+              <OutboundLink href={source.href} kind="external">
                 {source.label}
-              </a>
+              </OutboundLink>
             </li>
           ))}
         </ul>

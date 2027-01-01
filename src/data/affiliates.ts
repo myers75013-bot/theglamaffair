@@ -28,6 +28,8 @@
  *   affiliateUrl: "https://www.example-network.com/click?id=YOUR_ID&url=..."
  */
 
+import { httpsUrl } from '../lib/outbound'
+
 export type Category =
   | 'cleansers'
   | 'serums'
@@ -2005,21 +2007,9 @@ export function getItem(id: string): CatalogItem {
   return item
 }
 
-function asHttpsUrl(value: string): string | undefined {
-  const candidate = value.trim()
-  if (!candidate) return undefined
-  try {
-    const url = new URL(candidate)
-    if (url.protocol === 'https:') return url.toString()
-  } catch {
-    return undefined
-  }
-  return undefined
-}
-
 /** Prefer a pasted affiliate URL; otherwise use the official page. https only. */
 export function productUrl(item: Pick<CatalogItem, 'affiliateUrl' | 'officialUrl'>): string {
-  return asHttpsUrl(item.affiliateUrl) ?? asHttpsUrl(item.officialUrl) ?? 'https://theglamaffair.com/'
+  return httpsUrl(item.affiliateUrl) ?? httpsUrl(item.officialUrl) ?? 'https://theglamaffair.com/'
 }
 
 export function categoryLabel(category: Category): string {

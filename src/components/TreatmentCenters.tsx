@@ -6,9 +6,11 @@ import type { ClinicSponsor } from '../data/sponsors'
 import { treatments } from '../data/treatments'
 import { telHref } from '../lib/nearby'
 import { activeSponsors, httpsUrl, sponsorCoversTreatment, sponsorTierLabel } from '../lib/sponsors'
+import { BackToGlam } from './BackToGlam'
 import { DirectoryFilters, readDirectoryQuery, type DirectoryFilterState } from './DirectoryFilters'
 import { FindNearbyButton } from './FindNearbyButton'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
+import { OutboundLink } from './OutboundLink'
 
 function treatmentLabel(id: string): string {
   return treatments.find((treatment) => treatment.id === id)?.name ?? id
@@ -93,7 +95,8 @@ export function TreatmentCenters() {
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you book through
         links on this page, at no extra cost to you. Center websites are official practice pages.
         Some clinic listings are paid placements. Those listings are labeled Sponsored/Featured
-        Partner and are not endorsements or medical recommendations.
+        Partner and are not endorsements or medical recommendations.{' '}
+        <BackToGlam />
       </p>
 
       {listingCount === 0 ? (
@@ -136,9 +139,9 @@ export function TreatmentCenters() {
                   </p>
                 )}
                 <div className="card-actions">
-                  <a className="btn btn-gold" href={center.website} target="_blank" rel="noopener noreferrer">
+                  <OutboundLink className="btn btn-gold" href={center.website} kind="external">
                     Visit center
-                  </a>
+                  </OutboundLink>
                   {phone && (
                     <a className="btn btn-ghost" href={phone}>
                       {center.phone}
@@ -185,14 +188,14 @@ function SponsorDirectoryCard({ sponsor }: { sponsor: ClinicSponsor }) {
       </ul>
       <div className="card-actions">
         {bookingUrl && (
-          <a className="btn btn-gold" href={bookingUrl} target="_blank" rel="sponsored noopener noreferrer">
+          <OutboundLink className="btn btn-gold" href={bookingUrl} kind="sponsored">
             Book now
-          </a>
+          </OutboundLink>
         )}
         {website && (
-          <a className="btn btn-ghost" href={website} target="_blank" rel="sponsored noopener noreferrer">
+          <OutboundLink className="btn btn-ghost" href={website} kind="sponsored">
             Clinic website
-          </a>
+          </OutboundLink>
         )}
       </div>
     </article>

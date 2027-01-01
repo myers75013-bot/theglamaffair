@@ -4,9 +4,14 @@ import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
 import { clearAllPrefs, clearRegimenPrefs, readRegimenPrefs, saveRegimenPrefs } from '../lib/prefs'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
+import { readRoutineParam } from '../lib/routineShare'
+import { BackToGlam } from './BackToGlam'
+import { EmailRoutineForm } from './EmailRoutineForm'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
 import { NewsletterForm } from './NewsletterForm'
+import { OutboundLink } from './OutboundLink'
 import { ProductVisual } from './ProductVisual'
+import { SaveRoutine } from './SaveRoutine'
 
 const steps = ['Skin type', 'Primary concern', 'Routine'] as const
 
@@ -42,14 +47,9 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
             </p>
             <p>{step.why}</p>
             <div className="card-actions">
-              <a
-                className="btn btn-gold"
-                href={productUrl(step.product)}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-              >
+              <OutboundLink className="btn btn-gold" href={productUrl(step.product)} kind="sponsored" buyNotice>
                 {step.product.ctaLabel}
-              </a>
+              </OutboundLink>
               <button
                 className="btn btn-ghost"
                 type="button"
@@ -76,13 +76,22 @@ export function Quiz() {
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
-    const saved = readRegimenPrefs()
-    if (saved) {
-      setSkinType(saved.skinType)
-      setConcern(saved.concern)
-      setRoutine(saved.routine)
-      setStep(saved.complete ? 2 : saved.step)
-      setComplete(saved.complete)
+    const shared = readRoutineParam(window.location.search)
+    if (shared) {
+      setSkinType(shared.skinType)
+      setConcern(shared.concern)
+      setRoutine(shared.routine)
+      setStep(2)
+      setComplete(true)
+    } else {
+      const saved = readRegimenPrefs()
+      if (saved) {
+        setSkinType(saved.skinType)
+        setConcern(saved.concern)
+        setRoutine(saved.routine)
+        setStep(saved.complete ? 2 : saved.step)
+        setComplete(saved.complete)
+      }
     }
     setHydrated(true)
   }, [])
@@ -107,6 +116,7 @@ export function Quiz() {
     setComplete(false)
     setPrefsNote('')
     clearRegimenPrefs()
+    if (window.location.search) window.history.replaceState(null, '', '/regimen-finder/')
   }
 
   function clearSavedSettings() {
@@ -257,12 +267,19 @@ export function Quiz() {
                 Clear my saved settings
               </button>
             </div>
+            {skinType && concern && routine && (
+              <SaveRoutine answers={{ skinType, concern, routine }} />
+            )}
+            {skinType && concern && routine && (
+              <EmailRoutineForm answers={{ skinType, concern, routine }} plan={plan} />
+            )}
             {prefsNote && <p role="status">{prefsNote}</p>}
           </div>
           <NewsletterForm source="regimen-finder" />
           <p className="inline-disclosure">
             FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you buy through
-            the recommendation links below, at no extra cost to you.
+            the recommendation links below, at no extra cost to you.{' '}
+            <BackToGlam />
           </p>
           <div className="regimen-grid">
             <StepList title="Morning" steps={plan.am} />

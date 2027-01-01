@@ -101,6 +101,16 @@ function PrivacyCopy() {
         still work for the current visit and simply do not remember the choices. Use Clear my saved
         settings on either feature, or clear site data for this page, to remove them.
       </p>
+      <p>
+        Save my routine can put the quiz answers in the page address, as skin type, concern, and
+        routine length. That share link contains only those quiz answers. It does not include a name,
+        email address, or other personal data, and it is not stored on a Glam Affair server.
+      </p>
+      <p>
+        When you follow a buy link, this site can show a short return notice. A flag that the notice
+        has already appeared is kept in this browser’s <code>sessionStorage</code> for the current
+        visit only. It stays on your device and is not a cookie.
+      </p>
 
       <h2>Hosting and technical data</h2>
       <p>
@@ -128,8 +138,34 @@ function PrivacyCopy() {
         If you join The Glam Affair Luxury newsletter, we collect your email address, a record of
         consent, the page you signed up from, and whether the signup came from the footer or the Skin
         Regimen Finder. We use that information only to send skincare guides, curated edits, and news,
-        and to keep a record of the signup. You can unsubscribe at any time by writing to{' '}
-        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+        and to keep a record of the signup. You can unsubscribe at any time using the unsubscribe
+        link in any newsletter email or by writing to{' '}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>; we honor requests within 10 business days. We
+        keep newsletter signups while you're subscribed, and after you unsubscribe we keep only your
+        email address on a do-not-email list so we don't email you again.
+      </p>
+
+      <h2>Email me my routine</h2>
+      <p>
+        If you ask us to email your Skin Regimen Finder routine, we collect your email address, the
+        date and time of your request, and whether you also opted in to the newsletter. We send you
+        one email with a summary of the picks you chose (such as skin type, concern, and routine
+        length) and a link to reopen them. Your quiz answers are carried in that link and in the
+        email itself; they are not saved in our signup records. Skin type and concerns are
+        preferences you choose to share, not a medical diagnosis, and we use them only to send the
+        email you asked for.
+      </p>
+      <p>
+        The email is sent with Google (Gmail and Google Apps Script) from The Glam Affair Luxury's
+        Google account, and your email address is logged in that account's Google Sheet. Google acts
+        as our service provider and processes this data on our behalf. We use the address only to
+        send the routine you requested and to prevent misuse, such as repeated requests. We do not
+        add you to any mailing list unless you check the separate newsletter box, and we never sell
+        your data or use it for targeted advertising.
+      </p>
+      <p>
+        We delete routine-email records, including our sent copy, within 90 days, unless you also
+        joined the newsletter. This feature is for adults 18 and older.
       </p>
 
       <h2>Form submissions</h2>
@@ -177,7 +213,7 @@ function PrivacyCopy() {
         above and may be kept in saved settings on your device. To make a request, email{' '}
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. We will respond within 45 days. If we decline
         a request, you may appeal by replying to our decision, and you may contact the Texas
-        Attorney General.
+        Attorney General. You can also ask us to delete a routine email request at any time.
       </p>
 
       <h2>Changes</h2>
@@ -253,6 +289,13 @@ function TermsCopy() {
         incomplete or out of date. Confirm services, hours, and credentials with the provider before
         you book. Location lookups use third-party map and directory services, as described in the{' '}
         <a href={legalHref('privacy')}>Privacy Policy</a>.
+      </p>
+
+      <h2>Email me my routine</h2>
+      <p>
+        If you email yourself your Skin Regimen Finder routine, you confirm you are 18 or older and
+        that the email address is yours. The routine is informational only and is subject to the
+        Medical &amp; Skincare Disclaimer above.
       </p>
 
       <h2>Partner form</h2>
