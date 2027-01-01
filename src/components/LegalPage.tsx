@@ -213,7 +213,7 @@ function PrivacyCopy() {
         above and may be kept in saved settings on your device. To make a request, email{' '}
         <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>. We will respond within 45 days. If we decline
         a request, you may appeal by replying to our decision, and you may contact the Texas
-        Attorney General. You can also ask us to delete a routine email request at any time.
+        Attorney General. You can also ask us to delete a routine email request at any time. If you are in the EU or UK, we rely on your consent to send the routine; you may withdraw it, and request access or deletion, at hello@theglamaffair.com, and you may complain to your local data protection authority.
       </p>
 
       <h2>Changes</h2>
