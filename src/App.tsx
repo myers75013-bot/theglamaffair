@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { BagDrawer } from './components/BagDrawer'
+import { BagPage } from './components/BagPage'
 import { AboutPage } from './components/AboutPage'
 import { Breadcrumbs } from './components/Breadcrumbs'
 import { DoctorsDirectory } from './components/DoctorsDirectory'
@@ -16,6 +18,7 @@ import { ReturnNotice } from './components/ReturnNotice'
 import { Shop } from './components/Shop'
 import { TreatmentCenters } from './components/TreatmentCenters'
 import { Treatments } from './components/Treatments'
+import { BagProvider } from './context/BagContext'
 import { FindNearbyProvider } from './context/FindNearbyContext'
 import { normalizePath, seoForPath } from './data/seo'
 import { legacyHashTarget } from './lib/legacyHash'
@@ -46,6 +49,7 @@ export default function App({ url }: { url?: string }) {
 
   return (
     <FindNearbyProvider>
+      <BagProvider>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -134,12 +138,23 @@ export default function App({ url }: { url?: string }) {
           </>
         )}
         {path === '/about/' && <AboutPage />}
+        {path === '/bag/' && (
+          <>
+            <header className="page-intro">
+              <p className="eyebrow">Your edit</p>
+              <h1>{route?.h1}</h1>
+            </header>
+            <BagPage />
+          </>
+        )}
         {path === '/privacy/' && <LegalPage view="privacy" />}
         {path === '/terms/' && <LegalPage view="terms" />}
         {!route && <NotFound />}
       </main>
       <Footer />
       <ReturnNotice />
+      <BagDrawer />
+      </BagProvider>
     </FindNearbyProvider>
   )
 }

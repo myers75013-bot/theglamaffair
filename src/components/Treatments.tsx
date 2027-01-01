@@ -3,6 +3,7 @@ import { TREATMENT_FAMILIES, familyLabel, getItem, productUrl, type TreatmentFam
 import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromTreatment } from '../lib/findTarget'
+import { AddToBagButton } from './AddToBagButton'
 import { BackToGlam } from './BackToGlam'
 import { FeaturedClinics } from './FeaturedClinics'
 import { FindNearbyButton } from './FindNearbyButton'
@@ -121,6 +122,7 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
                             <OutboundLink href={productUrl(product)} kind="sponsored" buyNotice>
                               {product.brand} {product.name}
                             </OutboundLink>
+                            {product.kind === 'product' && <AddToBagButton id={product.id} />}
                           </li>
                         )
                       })}

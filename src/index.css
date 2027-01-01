@@ -2085,6 +2085,204 @@ legend {
   gap: 6px;
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.header-bag,
+.btn-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-bag {
+  position: relative;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--gold-soft);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.header-bag-count {
+  min-width: 1.2em;
+  color: var(--ivory);
+  font-size: 0.78rem;
+}
+
+.bag-glyph {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-bag {
+  border: 1px solid var(--line);
+  background: #14110e;
+  color: var(--gold-soft);
+}
+
+.btn-bag.is-added {
+  border-color: var(--blush);
+  color: var(--blush-soft);
+}
+
+.bag-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(12, 11, 10, 0.62);
+}
+
+.bag-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(440px, 100%);
+  height: 100%;
+  overflow: auto;
+  padding: 20px;
+  background: #161310;
+  color: var(--ivory);
+  border-left: 1px solid var(--line);
+}
+
+.bag-drawer-bar,
+.bag-item,
+.bag-shop-links,
+.bag-walk-step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bag-drawer-bar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.bag-group,
+.bag-share,
+.bag-walk {
+  margin-top: 18px;
+}
+
+.bag-item {
+  align-items: flex-start;
+  margin: 10px 0;
+}
+
+.bag-item > div {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.bag-item .btn {
+  margin-left: auto;
+}
+
+.bag-item img,
+.bag-item-fallback {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  background: #221c18;
+}
+
+.bag-item-name,
+.bag-total {
+  margin: 0;
+}
+
+.bag-price-note,
+.bag-shop-links p {
+  color: var(--muted);
+}
+
+.bag-page .bag-price-note,
+.bag-page .bag-shop-links p,
+.section-cream .bag-price-note {
+  color: var(--muted);
+}
+
+.bag-drawer .bag-price-note,
+.bag-drawer .bag-shop-links p,
+.bag-drawer .inline-disclosure {
+  color: #cbbfb2;
+}
+
+.bag-walk-status {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.bag-dropship-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.bag-drawer .bag-dropship-note {
+  color: #cbbfb2;
+}
+
+.bag-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bag-qty .btn {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  margin-left: 0;
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand-lockup,
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-lockup {
+    flex: 1 1 auto;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 32px;
+  }
+
+  .brand-name {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-tools {
+    flex: none;
+    margin-left: 0;
+    gap: 6px;
+  }
+
+  .header-bag,
+  .nav-toggle {
+    padding: 8px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

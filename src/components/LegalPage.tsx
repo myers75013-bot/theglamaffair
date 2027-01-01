@@ -87,8 +87,8 @@ function PrivacyCopy() {
 
       <h2>Saved settings on this device</h2>
       <p>
-        The Skin Regimen Finder and Find Nearby can save your choices in this browser’s{' '}
-        <code>localStorage</code> under the key <code>ga:prefs:v1</code>. Finder settings can include
+        The Skin Regimen Finder, Find Nearby and the Glam Bag can save your choices in this browser’s{' '}
+        <code>localStorage</code> under the keys <code>ga:prefs:v1</code> and <code>ga:bag:v1</code>. Finder settings can include
         skin type, concern, routine length, the current step, and whether results were shown. Find
         Nearby settings can include country, location text, the treatment or product the search was
         opened for, radius, units, and the resolved place. A resolved place can include coordinates, a

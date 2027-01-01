@@ -5,6 +5,7 @@ import { targetFromCatalog } from '../lib/findTarget'
 import { clearAllPrefs, clearRegimenPrefs, readRegimenPrefs, saveRegimenPrefs } from '../lib/prefs'
 import { buildRegimen, type QuizAnswers, type RegimenStep, type RoutineLength } from '../lib/regimen'
 import { readRoutineParam } from '../lib/routineShare'
+import { AddToBagButton } from './AddToBagButton'
 import { BackToGlam } from './BackToGlam'
 import { EmailRoutineForm } from './EmailRoutineForm'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
@@ -57,6 +58,7 @@ function StepList({ title, steps: regimenSteps }: { title: string; steps: Regime
               >
                 Find Nearby
               </button>
+              <AddToBagButton id={step.product.id} />
             </div>
           </li>
           )

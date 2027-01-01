@@ -47,6 +47,44 @@ export type CatalogKind = 'product' | 'treatment'
 
 export type TreatmentFamily = 'facials' | 'lasers' | 'prp' | 'injectables'
 
+/** Omitted fulfillment means the item is sold by an affiliate brand or retailer. */
+export type Fulfillment = 'affiliate' | 'dropship'
+
+export interface AffiliateSale {
+  fulfillment?: 'affiliate'
+}
+
+export interface DropshipSale {
+  fulfillment: 'dropship'
+  sku: string
+  /** Integer cents. Dropship prices are set for The Glam Affair checkout, not a retailer label. */
+  priceCents: number
+  /** Null until a later supplier sync fills the count. */
+  supplierStock: number | null
+  supplier: string
+  shipsFrom: 'supplier'
+  variant?: string
+  shopifyVariantId?: string
+}
+
+export type SaleFields = AffiliateSale | DropshipSale
+
+export function isDropshipSale(item: object): item is DropshipSale {
+  const sale = item as Partial<DropshipSale>
+  return (
+    sale.fulfillment === 'dropship' &&
+    typeof sale.sku === 'string' &&
+    sale.sku.length > 0 &&
+    typeof sale.priceCents === 'number' &&
+    Number.isInteger(sale.priceCents) &&
+    sale.priceCents >= 0 &&
+    (sale.supplierStock === null || (typeof sale.supplierStock === 'number' && Number.isInteger(sale.supplierStock))) &&
+    typeof sale.supplier === 'string' &&
+    sale.supplier.length > 0 &&
+    sale.shipsFrom === 'supplier'
+  )
+}
+
 export interface CatalogItem {
   id: string
   brand: string
@@ -83,6 +121,8 @@ export interface CatalogItem {
   kind: CatalogKind
 }
 
+export type CatalogProduct = CatalogItem & SaleFields
+
 export interface RecoveryGarment {
   id: string
   brand: string
@@ -97,6 +137,8 @@ export interface RecoveryGarment {
   affiliateUrl: string
   couponCode: string
 }
+
+export type RecoveryProduct = RecoveryGarment & SaleFields
 
 export const CATEGORIES: { id: Category | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -135,7 +177,7 @@ export const SKIN_TYPES: { id: SkinType; label: string; detail: string }[] = [
   { id: 'normal', label: 'Normal', detail: 'Balanced, with concerns rather than extremes.' },
 ]
 
-export const catalog: CatalogItem[] = [
+export const catalog: CatalogProduct[] = [
   {
     id: 'obagi-gentle-cleanser',
     brand: 'Obagi Medical',
@@ -1938,7 +1980,7 @@ export const catalog: CatalogItem[] = [
   },
 ]
 
-export const recoveryGarments: RecoveryGarment[] = [
+export const recoveryGarments: RecoveryProduct[] = [
   {
     id: 'shapewear-contourmd-facial-wrap',
     brand: 'ContourMD',

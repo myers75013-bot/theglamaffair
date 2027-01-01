@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { HeaderBagButton } from './HeaderBagButton'
 import { Monogram } from './Monogram'
 
 const links = [
@@ -28,15 +29,6 @@ export function Header() {
             </span>
           </span>
         </a>
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
         <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Primary">
           {links.map((link) => (
             <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
@@ -44,6 +36,18 @@ export function Header() {
             </a>
           ))}
         </nav>
+        <div className="header-tools">
+          <HeaderBagButton />
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
     </header>
   )

@@ -174,10 +174,12 @@ export function clearAllPrefs() {
   if (!store) return
   try {
     store.removeItem(PREFS_KEY)
+    store.removeItem('ga:bag:v1')
   } catch {
     // Ignore blocked storage.
   }
   dropLegacyNearbyPlace()
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('ga:bag-change'))
 }
 
 function dropLegacyNearbyPlace() {

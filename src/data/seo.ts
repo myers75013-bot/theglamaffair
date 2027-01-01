@@ -184,6 +184,15 @@ export const seoRoutes: SeoRoute[] = [
     lastmod: '2027-01-01',
   },
   {
+    path: '/bag/',
+    title: 'Glam Bag | The Glam Affair Luxury',
+    description:
+      'Collect products from several brands in one Glam Bag, then check out on each brand or retailer site.',
+    h1: 'Glam Bag',
+    breadcrumbs: crumbs({ name: 'Glam Bag', path: '/bag/' }),
+    lastmod: '2027-01-01',
+  },
+  {
     path: '/privacy/',
     title: 'Privacy Policy | The Glam Affair Luxury',
     description:

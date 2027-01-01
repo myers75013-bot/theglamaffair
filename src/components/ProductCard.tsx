@@ -1,6 +1,7 @@
 import { categoryLabel, familyLabel, productUrl, type CatalogItem } from '../data/affiliates'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
+import { AddToBagButton } from './AddToBagButton'
 import { OutboundLink } from './OutboundLink'
 import { ProductVisual } from './ProductVisual'
 
@@ -40,6 +41,7 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         <button className="btn btn-ghost" type="button" onClick={(event) => openFindNearby(target, event.currentTarget)}>
           Find Nearby
         </button>
+        {item.kind === 'product' && <AddToBagButton id={item.id} />}
       </div>
     </article>
   )

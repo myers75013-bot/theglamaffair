@@ -1,4 +1,5 @@
 import { productUrl, recoveryGarments } from '../data/affiliates'
+import { AddToBagButton } from './AddToBagButton'
 import { BackToGlam } from './BackToGlam'
 import { OutboundLink } from './OutboundLink'
 
@@ -48,6 +49,7 @@ export function RecoveryCompression() {
               <OutboundLink className="btn btn-gold" href={productUrl(item)} kind="sponsored" buyNotice>
                 Shop Now
               </OutboundLink>
+              <AddToBagButton id={item.id} />
             </div>
           </article>
         ))}
