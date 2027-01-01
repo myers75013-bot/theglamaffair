@@ -3,23 +3,28 @@ import { useBag } from '../context/BagContext'
 import { DROPSHIP_CHECKOUT_ENABLED, checkoutItems, startCheckout } from '../data/commerce'
 import {
   DROPSHIP_GROUP,
+  consultBagItems,
   dropshipBagItems,
   dropshipSubtotal,
   formatMoney,
   groupBagItems,
   lineTotal,
+  productBagItems,
 } from '../lib/bag'
 import { BagShare } from './BagShare'
+import { BookConsult, ConsultDisclaimer } from './BookConsult'
 import { OutboundLink } from './OutboundLink'
 
 export function BagView({ heading = true }: { heading?: boolean }) {
   const { items, lines, remove, setQuantity } = useBag()
   const groups = useMemo(() => groupBagItems(items), [items])
   const dropship = useMemo(() => dropshipBagItems(items), [items])
+  const consults = useMemo(() => consultBagItems(items), [items])
+  const products = useMemo(() => productBagItems(items), [items])
   const [walkIndex, setWalkIndex] = useState<number | null>(null)
   const [visited, setVisited] = useState<string[]>([])
-  const total = items.every((item) => lineTotal(item) !== null)
-    ? items.reduce((sum, item) => sum + (lineTotal(item) ?? 0), 0)
+  const total = products.every((item) => lineTotal(item) !== null)
+    ? products.reduce((sum, item) => sum + (lineTotal(item) ?? 0), 0)
     : null
   const current = walkIndex === null ? null : groups[walkIndex]
   const next = walkIndex === null ? null : groups[walkIndex + 1]
@@ -37,8 +42,9 @@ export function BagView({ heading = true }: { heading?: boolean }) {
         FTC affiliate disclosure: The Glam Affair Luxury may earn a commission if you buy through links
         in this bag, at no extra cost to you.
       </p>
+      {consults.length > 0 && <ConsultDisclaimer />}
       {items.length === 0 ? (
-        <p className="empty-state">Your Glam Bag is empty. Add products from the shop or your regimen.</p>
+        <p className="empty-state">Your Glam Bag is empty. Add products, treatments, or clinics from the shop, treatment pages, or directories.</p>
       ) : (
         <>
           {dropship.length > 0 && (
@@ -98,6 +104,31 @@ export function BagView({ heading = true }: { heading?: boolean }) {
               )}
             </section>
           )}
+          {consults.length > 0 && (
+            <section className="bag-group bag-consults" aria-labelledby="bag-consults">
+              <h3 id="bag-consults">Treatments and clinics</h3>
+              <ul>
+                {consults.map((item) => (
+                  <li key={item.id} className="bag-item">
+                    {item.image ? (
+                      <img src={item.image} alt={item.imageAlt} width={72} height={72} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="bag-item-fallback" aria-hidden="true" />
+                    )}
+                    <div>
+                      <p className="eyebrow">{item.brand}</p>
+                      <p className="bag-item-name">{item.name}</p>
+                      <p>{item.priceLabel}</p>
+                      <BookConsult href={item.href} />
+                    </div>
+                    <button className="btn btn-ghost" type="button" onClick={() => remove(item.id)}>
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {groups.map((entry) => (
             <section key={entry.group} className="bag-group" aria-labelledby={`bag-${entry.group}`}>
               <h3 id={`bag-${entry.group}`}>{entry.group}</h3>
@@ -148,10 +179,14 @@ export function BagView({ heading = true }: { heading?: boolean }) {
               </div>
             </section>
           ))}
-          <p className="bag-total">Estimated total {total === null ? 'unavailable' : formatMoney(total)}</p>
-          <p className="bag-price-note">
-            Prices set by each retailer; final price, tax and shipping are shown at checkout.
-          </p>
+          {products.length > 0 && (
+            <>
+              <p className="bag-total">Estimated total {total === null ? 'unavailable' : formatMoney(total)}</p>
+              <p className="bag-price-note">
+                Prices set by each retailer; final price, tax and shipping are shown at checkout.
+              </p>
+            </>
+          )}
           {groups.length > 0 && (
             <div className="bag-walk">
               {walkIndex === null ? (

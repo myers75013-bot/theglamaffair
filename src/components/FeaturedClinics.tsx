@@ -1,6 +1,9 @@
+import { consultHref } from '../lib/consult'
 import { sponsorTierLabel, activeSponsors, httpsUrl } from '../lib/sponsors'
 import type { ClinicSponsor } from '../data/sponsors'
+import { BookConsult } from './BookConsult'
 import { OutboundLink } from './OutboundLink'
+import { PaidListingLabel } from './PaidListingLabel'
 
 export function FeaturedClinics({ treatmentIds }: { treatmentIds: string[] }) {
   const clinics = activeSponsors().filter(
@@ -40,24 +43,20 @@ function SponsorMention({ clinic }: { clinic: ClinicSponsor }) {
         loading="lazy"
         decoding="async"
       />
-      <p className="sponsor-label">Sponsored/Featured Partner</p>
+      <PaidListingLabel tier={clinic.tier} />
       <p className="sponsor-badge">{sponsorTierLabel(clinic.tier)}</p>
       <h4>{clinic.clinicName}</h4>
       <p className="muted">
         {clinic.city}, {clinic.country}
       </p>
       <div className="card-actions">
-        {bookingUrl && (
-          <OutboundLink className="btn btn-gold" href={bookingUrl} kind="sponsored">
-            Book now
-          </OutboundLink>
-        )}
         {website && (
-          <OutboundLink className="btn btn-ghost" href={website} kind="sponsored">
+          <OutboundLink className="btn btn-ghost" href={website} kind="external">
             Clinic website
           </OutboundLink>
         )}
       </div>
+      <BookConsult href={consultHref(bookingUrl, website)} />
     </article>
   )
 }

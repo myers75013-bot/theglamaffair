@@ -19,6 +19,7 @@ import {
 import { curatedNearby, type CuratedNearbyItem } from '../lib/curatedNearby'
 import { directoryRegions, usesMiles } from '../data/regions'
 import { legalHref } from '../lib/legalRoute'
+import { PAID_LISTING_SHORT } from '../lib/consult'
 import { sponsorTierLabel } from '../lib/sponsors'
 import { detectVisitorCountry, listedCountry } from '../lib/countryDetect'
 import {
@@ -27,8 +28,10 @@ import {
   saveNearbyPrefs,
   type NearbyPrefs,
 } from '../lib/prefs'
+import { BookConsult } from './BookConsult'
 import { NearbyMap } from './NearbyMap'
 import { OutboundLink } from './OutboundLink'
+import { PaidListingLabel } from './PaidListingLabel'
 
 const RADII = [10, 25, 50]
 
@@ -432,7 +435,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
         <p className="nearby-privacy">
           FTC affiliate disclosure: shop and booking links may earn The Glam Affair Luxury a
           commission, at no extra cost to you. Some clinic listings are paid placements, labeled
-          Sponsored/Featured Partner, and are not endorsements or medical recommendations.
+          {PAID_LISTING_SHORT}, and are not endorsements or medical recommendations.
         </p>
 
         <div className="nearby-body">
@@ -478,10 +481,12 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                         decoding="async"
                       />
                     )}
-                    {item.kind === 'sponsor' && (
+                    {item.sponsored && (
                       <>
-                        <p className="sponsor-label">Sponsored/Featured Partner</p>
-                        {item.tier && <p className="sponsor-badge">{sponsorTierLabel(item.tier)}</p>}
+                        <PaidListingLabel tier={item.tier} compact />
+                        {item.tier && (item.tier === 'featured' || item.tier === 'spotlight') && (
+                          <p className="sponsor-badge">{sponsorTierLabel(item.tier)}</p>
+                        )}
                       </>
                     )}
                     <button className="nearby-card-select" type="button" onClick={() => selectProvider(item.id)}>
@@ -506,21 +511,17 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                     <p>{item.note}</p>
                     <div className="nearby-card-actions">
                       {item.phone && telHref(item.phone) && <a href={telHref(item.phone)}>{item.phone}</a>}
-                      {item.kind === 'sponsor' && item.bookingUrl ? (
-                        <>
-                          <OutboundLink className="btn btn-gold" href={item.bookingUrl} kind="sponsored">
-                            Book now
-                          </OutboundLink>
-                          <OutboundLink href={item.href} kind="sponsored">
-                            Clinic website
-                          </OutboundLink>
-                        </>
+                      {item.kind === 'sponsor' ? (
+                        <OutboundLink href={item.href} kind="external">
+                          Clinic website
+                        </OutboundLink>
                       ) : (
                         <OutboundLink href={item.href} kind="external">
                           {item.kind === 'center' ? 'Center website' : 'Doctor profile'}
                         </OutboundLink>
                       )}
                     </div>
+                    <BookConsult href={item.consultUrl} />
                   </article>
                 ))}
               </section>
@@ -561,6 +562,7 @@ export function FindNearbyDrawer({ target, onClose }: FindNearbyDrawerProps) {
                       Directions
                     </OutboundLink>
                   </div>
+                  <BookConsult href={provider.consultUrl} />
                 </article>
               )
             })}

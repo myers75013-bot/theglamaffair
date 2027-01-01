@@ -34,10 +34,11 @@ export function AboutPage() {
         </p>
         <h2>Paid clinic placements</h2>
         <p>
-          Some clinic listings are paid placements. A paid listing is labeled Sponsored/Featured
-          Partner, and a Featured or Spotlight badge may also appear. Paid placement can affect
-          order and map display. It is not an endorsement or a medical recommendation, and it does
-          not mean The Glam Affair Luxury has evaluated clinical results.
+          Some clinic listings are paid placements. A paid listing is labeled Featured Partner – Paid
+          Listing, or Sponsored in tight spaces, and a Featured or Spotlight badge may also appear.
+          A paid tier does not change order unless that label is shown. Labeled paid cards may sit in
+          a labeled section. Paid placement is not an endorsement or a medical recommendation, and it
+          does not mean The Glam Affair Luxury has evaluated clinical results.
         </p>
         <h2>How affiliate links work</h2>
         <p>

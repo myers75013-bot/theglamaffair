@@ -1,3 +1,5 @@
+import type { ListingTier } from '../lib/consult'
+
 export interface TreatmentCenter {
   id: string
   name: string
@@ -10,6 +12,10 @@ export interface TreatmentCenter {
   lat: number
   lon: number
   website: string
+  /** Clinic booking page, when one is known. Leave unset to use the official website. */
+  bookingUrl?: string
+  /** listed is editorial. featured and spotlight are paid and must show the paid-listing label. */
+  tier?: ListingTier
   phone?: string
   treatmentIds: string[]
   notes?: string

@@ -1,7 +1,9 @@
 import { categoryLabel, familyLabel, productUrl, type CatalogItem } from '../data/affiliates'
 import { useFindNearby } from '../context/findNearby'
 import { targetFromCatalog } from '../lib/findTarget'
+import { consultHref } from '../lib/consult'
 import { AddToBagButton } from './AddToBagButton'
+import { BookConsult } from './BookConsult'
 import { OutboundLink } from './OutboundLink'
 import { ProductVisual } from './ProductVisual'
 
@@ -41,8 +43,11 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         <button className="btn btn-ghost" type="button" onClick={(event) => openFindNearby(target, event.currentTarget)}>
           Find Nearby
         </button>
-        {item.kind === 'product' && <AddToBagButton id={item.id} />}
+        <AddToBagButton id={item.id} />
       </div>
+      {item.kind === 'treatment' && (
+        <BookConsult href={consultHref(undefined, item.officialUrl)} affiliateUrl={item.affiliateUrl} />
+      )}
     </article>
   )
 }

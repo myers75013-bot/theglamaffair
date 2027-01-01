@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import type { GeoPoint } from '../lib/geo'
 import type { CuratedNearbyItem } from '../lib/curatedNearby'
 import { formatDistance, type DistanceUnit, type NearbyProvider } from '../lib/nearby'
+import { PAID_LISTING_LABEL } from '../lib/consult'
 import { sponsorTierLabel } from '../lib/sponsors'
 
 interface NearbyMapProps {
@@ -337,8 +338,8 @@ function curatedIcon(kind: CuratedNearbyItem['kind'], selected: boolean) {
 
 function curatedPopup(item: CuratedNearbyItem, unit: DistanceUnit): string {
   const distance = formatDistance(item.distanceMi, unit)
-  if (item.kind === 'sponsor' && item.tier) {
-    return `<strong>${escapeHtml(item.name)}</strong><br>Sponsored/Featured Partner · ${escapeHtml(sponsorTierLabel(item.tier))}<br>${distance}`
+  if (item.sponsored && (item.tier === 'featured' || item.tier === 'spotlight')) {
+    return `<strong>${escapeHtml(item.name)}</strong><br>${escapeHtml(PAID_LISTING_LABEL)} · ${escapeHtml(sponsorTierLabel(item.tier))}<br>${distance}`
   }
   return `<strong>${escapeHtml(item.name)}</strong><br>Curated · ${distance}`
 }

@@ -1,3 +1,4 @@
+import { osmConsultUrl } from './consult'
 import type { FindTarget } from './findTarget'
 import { boundingBox, haversineMiles, type GeoPoint } from './geo'
 
@@ -15,6 +16,8 @@ export interface NearbyProvider {
   relevance: string
   phone?: string
   website?: string
+  /** HTTPS clinic URL from OSM website or contact:website only. */
+  consultUrl?: string
   score: number
 }
 
@@ -322,6 +325,7 @@ function buildProvider(
     relevance,
     phone: raw.tags.phone || raw.tags['contact:phone'] || raw.tags['contact:mobile'],
     website: safeWebsite(raw.tags.website || raw.tags['contact:website'] || raw.tags.url),
+    consultUrl: osmConsultUrl(raw.tags),
     score: scoreFor(raw.name, raw.tags, target, distanceMi),
   }
 }

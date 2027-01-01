@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { TREATMENT_FAMILIES, familyLabel, getItem, productUrl, type TreatmentFamily } from '../data/affiliates'
 import { treatmentUrl, treatments } from '../data/treatments'
 import { useFindNearby } from '../context/findNearby'
+import { consultHref } from '../lib/consult'
 import { targetFromTreatment } from '../lib/findTarget'
 import { AddToBagButton } from './AddToBagButton'
 import { BackToGlam } from './BackToGlam'
+import { BookConsult } from './BookConsult'
 import { FeaturedClinics } from './FeaturedClinics'
 import { FindNearbyButton } from './FindNearbyButton'
 import { MedicalDisclaimer } from './MedicalDisclaimer'
@@ -144,7 +146,12 @@ export function Treatments({ family: lockedFamily }: { family?: TreatmentFamily 
                       <a className="btn btn-ghost" href="/doctors/">
                         Doctors
                       </a>
+                      <AddToBagButton id={treatment.id} />
                     </div>
+                    <BookConsult
+                      href={consultHref(undefined, treatment.officialUrl)}
+                      affiliateUrl={treatment.affiliateUrl}
+                    />
                   </article>
                   )
                 })}

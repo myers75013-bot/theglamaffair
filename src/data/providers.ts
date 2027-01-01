@@ -1,3 +1,5 @@
+import type { ListingTier } from '../lib/consult'
+
 export interface DirectoryProvider {
   id: string
   name: string
@@ -10,6 +12,10 @@ export interface DirectoryProvider {
   lat: number
   lon: number
   profileUrl: string
+  /** Clinic booking page, when one is known. Leave unset to use the clinic or profile website. */
+  bookingUrl?: string
+  /** listed is editorial. featured and spotlight are paid and must show the paid-listing label. */
+  tier?: ListingTier
   treatmentIds: string[]
   credentialNote: string
   treatmentScope: string

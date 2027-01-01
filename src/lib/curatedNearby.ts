@@ -1,6 +1,7 @@
 import { treatmentCenters, type TreatmentCenter } from '../data/centers'
 import { directoryProviders, type DirectoryProvider } from '../data/providers'
 import type { ClinicSponsor, SponsorTier } from '../data/sponsors'
+import { consultHref, firstConsultHref, isPaidListing, listingTier, type ListingTier } from './consult'
 import { haversineMiles, type GeoPoint } from './geo'
 import type { FindTarget } from './findTarget'
 import { activeSponsors, httpsUrl, sameCity, sponsorCoversTreatment, sponsorTierLabel } from './sponsors'
@@ -33,9 +34,10 @@ export interface CuratedNearbyItem {
   detail: string
   note: string
   href: string
+  consultUrl?: string
   phone?: string
   sponsored?: boolean
-  tier?: SponsorTier
+  tier?: SponsorTier | ListingTier
   photo?: string
   photoAlt?: string
   bookingUrl?: string
@@ -44,6 +46,7 @@ export interface CuratedNearbyItem {
 
 export function spotlightIdForTarget(target: FindTarget): string | undefined {
   if (target.kind !== 'treatment') return undefined
+  if (target.id === 'find-nearby') return undefined
   if (target.id.startsWith('treatment-')) return target.id.slice('treatment-'.length)
   return CATALOG_TREATMENT_IDS[target.id] ?? target.id
 }
@@ -73,8 +76,10 @@ export function curatedNearby(
   const editorial = [...centers, ...doctors].sort(
     (a, b) => a.distanceMi - b.distanceMi || a.name.localeCompare(b.name),
   )
+  const paidEditorial = editorial.filter((item) => item.sponsored)
+  const listedEditorial = editorial.filter((item) => !item.sponsored)
 
-  return [...sponsors, ...editorial]
+  return [...sponsors, ...paidEditorial, ...listedEditorial]
 }
 
 function compareSponsors(a: CuratedNearbyItem, b: CuratedNearbyItem, city: string | undefined): number {
@@ -102,6 +107,7 @@ function toSponsorItem(sponsor: ClinicSponsor, origin: GeoPoint): CuratedNearbyI
     detail: `${sponsor.city}, ${sponsor.region}`,
     note: `${sponsorTierLabel(sponsor.tier)} paid placement. Not an endorsement or medical recommendation.`,
     href: website,
+    consultUrl: consultHref(bookingUrl, website),
     sponsored: true,
     tier: sponsor.tier,
     photo: sponsor.photo,
@@ -112,6 +118,8 @@ function toSponsorItem(sponsor: ClinicSponsor, origin: GeoPoint): CuratedNearbyI
 }
 
 function toCenterItem(center: TreatmentCenter, origin: GeoPoint): CuratedNearbyItem {
+  const tier = listingTier(center.tier)
+  const paid = isPaidListing(tier)
   return {
     id: `center-${center.id}`,
     kind: 'center',
@@ -122,11 +130,20 @@ function toCenterItem(center: TreatmentCenter, origin: GeoPoint): CuratedNearbyI
     detail: `${center.city}, ${center.region}`,
     note: center.notes || center.address,
     href: center.website,
+    consultUrl: consultHref(center.bookingUrl, center.website),
     phone: center.phone,
+    sponsored: paid,
+    tier: paid ? tier : undefined,
   }
 }
 
 function toDoctorItem(provider: DirectoryProvider, origin: GeoPoint): CuratedNearbyItem {
+  const tier = listingTier(provider.tier)
+  const paid = isPaidListing(tier)
+  const centerSites = provider.centerIds.flatMap((id) => {
+    const center = treatmentCenters.find((entry) => entry.id === id)
+    return center ? [center.bookingUrl, center.website] : []
+  })
   return {
     id: `doctor-${provider.id}`,
     kind: 'doctor',
@@ -137,5 +154,8 @@ function toDoctorItem(provider: DirectoryProvider, origin: GeoPoint): CuratedNea
     detail: `${provider.credentials} · ${provider.city}`,
     note: provider.credentialNote,
     href: provider.profileUrl,
+    consultUrl: firstConsultHref(provider.bookingUrl, ...centerSites, provider.profileUrl),
+    sponsored: paid,
+    tier: paid ? tier : undefined,
   }
 }

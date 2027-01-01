@@ -5,6 +5,10 @@ import {
   recoveryGarments,
   type DropshipSale,
 } from '../data/affiliates'
+import { treatmentCenters } from '../data/centers'
+import { directoryProviders } from '../data/providers'
+import { treatments } from '../data/treatments'
+import { consultHref, firstConsultHref } from './consult'
 
 export const BAG_KEY = 'ga:bag:v1'
 export const BAG_EVENT = 'ga:bag-change'
@@ -31,6 +35,7 @@ export interface BagItem {
   href: string
   ctaLabel: string
   fulfillment: 'affiliate' | 'dropship'
+  kind: 'product' | 'treatment' | 'clinic'
   qty: number
   sku?: string
   priceCents?: number
@@ -88,6 +93,7 @@ export function bagItem(id: string, qty = 1): BagItem | null {
       href: productUrl(product),
       ctaLabel: product.ctaLabel,
       fulfillment: dropship ? 'dropship' : 'affiliate',
+      kind: 'product',
       qty: clampQty(qty, dropship?.supplierStock),
       sku: dropship?.sku,
       priceCents: dropship?.priceCents,
@@ -99,7 +105,7 @@ export function bagItem(id: string, qty = 1): BagItem | null {
     }
   }
   const garment = recoveryGarments.find((item) => item.id === id)
-  if (!garment) return null
+  if (!garment) return consultBagItem(id, qty)
   if (garment.fulfillment === 'dropship' && !isDropshipSale(garment)) return null
   const dropship = isDropshipSale(garment) ? dropshipFields(garment) : null
   return {
@@ -114,6 +120,7 @@ export function bagItem(id: string, qty = 1): BagItem | null {
     href: productUrl(garment),
     ctaLabel: 'Shop Now',
     fulfillment: dropship ? 'dropship' : 'affiliate',
+    kind: 'product',
     qty: clampQty(qty, dropship?.supplierStock),
     sku: dropship?.sku,
     priceCents: dropship?.priceCents,
@@ -122,6 +129,92 @@ export function bagItem(id: string, qty = 1): BagItem | null {
     shipsFrom: dropship?.shipsFrom,
     variant: dropship?.variant,
     shopifyVariantId: dropship?.shopifyVariantId,
+  }
+}
+
+function consultBagItem(id: string, qty: number): BagItem | null {
+  const catalogTreatment = catalog.find((item) => item.id === id && item.kind === 'treatment')
+  if (catalogTreatment) {
+    const href = consultHref(undefined, catalogTreatment.officialUrl)
+    if (!href) return null
+    return {
+      id: catalogTreatment.id,
+      brand: catalogTreatment.brand,
+      group: catalogTreatment.brand,
+      name: catalogTreatment.name,
+      priceLabel: catalogTreatment.priceLabel,
+      price: null,
+      image: catalogTreatment.image,
+      imageAlt: catalogTreatment.imageAlt || `${catalogTreatment.brand} ${catalogTreatment.name}`,
+      href,
+      ctaLabel: 'Book a consult',
+      fulfillment: 'affiliate',
+      kind: 'treatment',
+      qty: clampQty(qty),
+    }
+  }
+
+  const treatment = treatments.find((item) => item.id === id)
+  if (treatment) {
+    const href = consultHref(undefined, treatment.officialUrl)
+    if (!href) return null
+    return {
+      id: treatment.id,
+      brand: 'Treatment',
+      group: 'Treatments',
+      name: treatment.name,
+      priceLabel: 'Clinic pricing',
+      price: null,
+      imageAlt: treatment.name,
+      href,
+      ctaLabel: 'Book a consult',
+      fulfillment: 'affiliate',
+      kind: 'treatment',
+      qty: clampQty(qty),
+    }
+  }
+
+  const center = treatmentCenters.find((item) => item.id === id)
+  if (center) {
+    const href = consultHref(center.bookingUrl, center.website)
+    if (!href) return null
+    return {
+      id: center.id,
+      brand: center.name,
+      group: center.name,
+      name: center.name,
+      priceLabel: 'Clinic pricing',
+      price: null,
+      imageAlt: center.name,
+      href,
+      ctaLabel: 'Book a consult',
+      fulfillment: 'affiliate',
+      kind: 'clinic',
+      qty: clampQty(qty),
+    }
+  }
+
+  const doctor = directoryProviders.find((item) => item.id === id)
+  if (!doctor) return null
+  const centerSites = doctor.centerIds.flatMap((centerId) => {
+    const center = treatmentCenters.find((entry) => entry.id === centerId)
+    return center ? [center.bookingUrl, center.website] : []
+  })
+  const href = firstConsultHref(doctor.bookingUrl, ...centerSites, doctor.profileUrl)
+  if (!href) return null
+  return {
+    id: doctor.id,
+    brand: doctor.name,
+    group: doctor.name,
+    name: doctor.name,
+    priceLabel: 'Clinic pricing',
+    price: null,
+    imageAlt: doctor.name,
+    href,
+    ctaLabel: 'Book a consult',
+    fulfillment: 'affiliate',
+    kind: 'clinic',
+    qty: clampQty(qty),
   }
 }
 
@@ -234,7 +327,7 @@ export function lineTotal(item: BagItem): number | null {
 export function groupBagItems(items: BagItem[]): { group: string; items: BagItem[]; subtotal: number | null }[] {
   const groups: { group: string; items: BagItem[]; subtotal: number | null }[] = []
   for (const item of items) {
-    if (item.fulfillment === 'dropship') continue
+    if (item.fulfillment === 'dropship' || item.kind !== 'product') continue
     const existing = groups.find((entry) => entry.group === item.group)
     if (existing) existing.items.push(item)
     else groups.push({ group: item.group, items: [item], subtotal: 0 })
@@ -249,6 +342,14 @@ export function groupBagItems(items: BagItem[]): { group: string; items: BagItem
 
 export function dropshipBagItems(items: BagItem[]): BagItem[] {
   return items.filter((item) => item.fulfillment === 'dropship')
+}
+
+export function consultBagItems(items: BagItem[]): BagItem[] {
+  return items.filter((item) => item.kind === 'treatment' || item.kind === 'clinic')
+}
+
+export function productBagItems(items: BagItem[]): BagItem[] {
+  return items.filter((item) => item.kind === 'product')
 }
 
 export function dropshipSubtotal(items: BagItem[]): number | null {

@@ -278,9 +278,12 @@ function TermsCopy() {
       <h2>Paid clinic placements</h2>
       <p>
         Some clinic listings in the treatment-center directory, Find Nearby, and on treatment pages
-        are paid placements. Those listings are labeled Sponsored/Featured Partner. A paid placement
-        is not an endorsement or a medical recommendation. Confirm services, credentials, and
-        suitability with the clinic before you book.
+        are paid placements. Those listings are labeled Featured Partner – Paid Listing, or Sponsored
+        in tight spaces. A paid tier does not change order unless that label is shown. A paid
+        placement is not an endorsement or a medical recommendation. Confirm services, credentials,
+        and suitability with the clinic before you book. Book a consult opens the clinic's own
+        booking page or official website. The Glam Affair Luxury isn't a medical provider, doesn't
+        receive any payment per booking or patient, and doesn't endorse any provider.
       </p>
 
       <h2>Find Nearby</h2>
