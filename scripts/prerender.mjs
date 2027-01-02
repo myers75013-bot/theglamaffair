@@ -43,6 +43,7 @@ function pageHtml(route, body) {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="mitgo-verification" content="db018ce3-e985-4c3c-be0c-949d3b5b1df5" />
+    <meta name="impact-site-verification" value="93697174-ecb9-4c6d-b678-ebf2b9167b45">
     <title>${escapeHtml(route.title)}</title>
     <meta name="description" content="${escapeHtml(route.description)}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
